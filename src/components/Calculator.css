@@ -127,7 +127,7 @@
 .address-requared {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 16px;
 }
 
@@ -926,6 +926,10 @@
   justify-content: center;
 }
 
+.payment-image img {
+  width: 71px;
+}
+
 .payment-text {
   display: flex;
   flex-direction: column;
@@ -944,7 +948,7 @@
 .payment-text .details {
   font-family: var(--font-inter-tight);
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.48px;
   color: #050200;
   margin: 0;
