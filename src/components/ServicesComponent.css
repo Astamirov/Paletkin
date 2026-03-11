@@ -147,6 +147,9 @@
   .service-all {
     padding: 56px 0;
   }
+  .service-all h2 {
+  font-size: 48px;
+}
   .service-all-body {
     padding: 24px 16px;
   }

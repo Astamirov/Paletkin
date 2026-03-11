@@ -218,9 +218,20 @@
   .reviews-buttons {
     display: none;
   }
+  .review-button {
+    padding: 12px 65px;
+  }
   .review-card {
     min-width: 309px;
   }
+  .reviews-title {
+    font-size: 32px;
+  }
+  .review-footer {
+    margin-top: 16px;
+    display: grid;
+    gap: 30px
+}
 }
 
 /* 360px — вид как на макете: тёмный фон, одна карточка почти на всю ширину, полоска следующей, пагинация-линии */
