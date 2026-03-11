@@ -1292,9 +1292,6 @@
   .regular-supplies {
     padding: 0;
   }
-  .main-content img {
-    margin-right: 16px;
-  }
 
   .marketplace-delivery  .delivery-section {
     padding: 0;
@@ -1352,6 +1349,10 @@
 
   .marketplace-sections {
     padding-bottom: 48px;
+  }
+
+  .main-content img {
+    margin-right: 0;
   }
 
   .focus-clients__top h2,

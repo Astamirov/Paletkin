@@ -216,15 +216,11 @@
 
 /* ========== Адаптив ========== */
 
-@media (max-width: 1024px) {
+@media (max-width: 1560px) {
   .tariff-section-header {
     flex-direction: column;
     gap: 24px;
     margin-bottom: 28px;
-  }
-
-  .tariff-section-marketplaces {
-    width: 100%;
   }
 
   .tariff-section-data {
@@ -234,7 +230,18 @@
   .tariff-section-warehouses {
     border-right: none;
     border-bottom: 1px solid var(--tariff-border);
+    padding: 0 0 25px;
+
   }
+  .tariff-section-marketplaces {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  
+ 
 }
 
 /* 960px — вид как на макете: одна колонка, теги переносятся, активный блок с оранжевой рамкой */
@@ -269,7 +276,6 @@
   }
 
   .tariff-section-warehouses {
-    padding: 24px 28px;
     gap: 12px;
     border-bottom: 1px solid var(--tariff-border);
   }
@@ -332,7 +338,6 @@
     padding: 8px 14px;
   }
 
-  .tariff-section-warehouses,
   .tariff-section-prices-header {
     padding: 20px 24px;
   }

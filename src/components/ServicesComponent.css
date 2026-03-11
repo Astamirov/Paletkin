@@ -90,6 +90,13 @@
   min-height: 0;
   overflow: hidden;
 }
+.service-item-text h3 {
+  font-family: var(--font-tilda);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.48px;
+}
 .service-item-text p {
   overflow: hidden;
   display: -webkit-box;

@@ -17,8 +17,8 @@
 
 .different-title {
   font-family: var(--font-tilda);
-  font-size: 36px;
-  font-weight: 700;
+  font-size: 56px;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -1.12px;
   text-align: left;
@@ -127,7 +127,6 @@
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);

@@ -7,7 +7,7 @@
 }
 
 .logo img {
-  height: 24px;
+  height: 36px;
   width: auto;
   display: block;
 }
@@ -22,7 +22,7 @@
   margin: 0;
   padding: 16px 0;
   align-items: center;
-  gap: 24px;
+  gap: 32px;
 }
 
 .main-nav li {
@@ -386,7 +386,7 @@
   transform: scale(0.98);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1150px) {
   .main-nav ul {
     gap: 18px;
     padding: 10px 0;
@@ -405,14 +405,13 @@
     display: block !important;
     height: 24px !important;
   }
+}
 
+@media (max-width: 960px) {
   .header-actions {
     gap: 12px;
   }
-  .burger-toggle {
-    display: inline-flex;
-    margin-left: 16px;
-  }
+  
   .order-btn {
     width: 38px;
     height: 38px;
@@ -486,6 +485,11 @@
 }
 
 @media (max-width: 768px) {
+  .burger-toggle {
+    display: inline-flex;
+    margin-left: 16px;
+  }
+  
   .main-nav ul {
     gap: 10px;
     flex-wrap: nowrap;

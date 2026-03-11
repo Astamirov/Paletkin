@@ -652,9 +652,9 @@
 }
 
 .steps-number {
-  font-family: var(--font-inter-tight);
-  font-size: 18px;
-  font-weight: 500;
+  font-family: var(--font-tilda);
+  font-size: 32px;
+  font-weight: 600;
   color: #9ca3af;
 }
 
@@ -667,15 +667,16 @@
 
 .steps-heading {
   font-family: var(--font-inter-tight);
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 600;
   color: #050200;
+  letter-spacing: -2%;
   margin: 0 0 12px;
 }
 
 .steps-text {
   font-family: var(--font-inter-tight);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.5;
   color: #6b7280;
   margin: 0;
@@ -755,7 +756,6 @@ email-link:hover {
   font-family: var(--font-inter-tight);
   color: #666;
   max-width: 370px;
-  margin-bottom: 12px;
 }
 
 .offer-input::placeholder {

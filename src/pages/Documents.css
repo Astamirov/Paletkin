@@ -169,8 +169,8 @@
 }
 
 .faq-intro h2 {
-  font-size: 28px;
-  font-weight: 700;
+  font-size: 56px;
+  font-weight: 600;
   margin: 0 0 15px;
   color: #333;
 }
@@ -178,7 +178,7 @@
 .faq-intro p {
   color: #666;
   margin: 0 0 30px;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .learn-more-btn {
@@ -188,8 +188,8 @@
   padding: 10px 16px;
   border-radius: 4px;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: 500;
+  font-size: 18px;
   transition: background 0.3s ease;
 }
 
@@ -266,11 +266,10 @@
 /* Title (question) sits on its own line so it won't move when the answer opens */
 .faq-title {
   display: block;
-  font-weight: 700;
-  font-size: 18px;
+  font-family: var(--font-tilda);
+  font-weight: 600;
+  font-size: 32px;
   color: #111;
-  /* small top offset so it visually aligns with the round icon */
-  padding-top: 6px;
   line-height: 1.1;
 }
 
@@ -449,6 +448,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .doc-card:last-child:nth-child(3n+1) {
     grid-column: auto;
   }
@@ -470,11 +473,6 @@
   .docs-grid {
     grid-template-columns: 1fr;
     margin-bottom: 40px;
-  }
-
-  .faq-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
   }
 
   .cta-grid {

@@ -142,6 +142,8 @@
   display: flex;
   width: 114px;
   height: 114px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
   justify-content: center;
   align-items: center;
 }
@@ -310,7 +312,6 @@
   }
   .home-blocks-image {
     width: 76px;
-    height: 76px;
     padding: 7px;
   }
   .home-blocks-image img {
@@ -322,7 +323,7 @@
   }
   .home-blog,
   .home-tariff {
-    padding: 80px 0;
+    /* padding: 80px 0; */
   }
   .home-video {
     padding-bottom: 80px;
@@ -344,7 +345,6 @@
   }
   .home-blocks-image {
     width: 64px;
-    height: 64px;
   }
   .home-blocks-text {
     font-size: 16px;
@@ -441,7 +441,6 @@
   }
   .home-blocks-image {
     width: 56px;
-    height: 56px;
   }
   .home-blocks-text {
     font-size: 14px;
