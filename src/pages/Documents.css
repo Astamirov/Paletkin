@@ -499,6 +499,10 @@
   .cta-card h3 {
     font-size: 28px;
   }
+
+  .faq-intro h2 {
+  font-size: 32px;
+}
 }
 
 @media (max-width: 480px) {
@@ -536,4 +540,8 @@
   .cta-input {
     max-width: none;
   }
+  .learn-more-btn {
+  width: 100%;
+  text-align: center;
+}
 }

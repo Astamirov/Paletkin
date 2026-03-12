@@ -1,4 +1,4 @@
-function OfferSection({ title = 'Начните доставку прямо сейчас' }) {
+function OfferSection({ title = 'Готовы отправить груз?' }) {
   return (
     <section className="offer">
       <h3>{title}</h3>

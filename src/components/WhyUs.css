@@ -52,6 +52,9 @@
 }
 
 @media (max-width: 1150px) {
+  .whyus {
+    padding: 100px 0;
+  }
   .whyus-top {
     display: grid;
     gap: 30px;
@@ -62,9 +65,6 @@
 }
 
 @media (max-width: 1024px) {
-  .whyus-top h2 {
-    font-size: 40px;
-  }
   .whyus-top p {
     font-size: 15px;
   }

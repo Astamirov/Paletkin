@@ -29,3 +29,20 @@
     color: #353332;
     max-width: 587px;
 }
+
+@media (max-width: 768px) {
+    .top-text h1 {
+        font-size: 48px;
+        line-height: 1.2;
+        letter-spacing: -0.96px;
+    }
+}
+
+@media (max-width: 360px) {
+    .top-text h1 {
+        font-size: 36px;
+    }
+    .top-text p {
+        font-size: 16px;
+    }
+}

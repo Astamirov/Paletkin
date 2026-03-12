@@ -834,6 +834,9 @@ email-link:hover {
   .offer-input {
     max-width: none;
   }
+  .order-offer-btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 1024px) {

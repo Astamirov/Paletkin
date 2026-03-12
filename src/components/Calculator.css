@@ -1180,8 +1180,17 @@
     font-size: 16px;
   }
 
+  .cargo-type {
+    line-height: normal;
+    width: 100%;
+  }
+
   .cargo-type button {
     font-size: 16px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.2;
+    padding: 10px 15px;
   }
 
   .quick-dates button {

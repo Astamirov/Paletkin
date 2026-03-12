@@ -763,6 +763,10 @@
     height: 22px !important;
   }
 
+  .logo-compact {
+    display: none !important;
+  }
+
   .header-actions .phone,
   .header-actions .order-btn {
     display: none;
