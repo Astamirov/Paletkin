@@ -68,6 +68,12 @@
   }
 }
 
+@media (max-width: 960px) {
+  .service-offer {
+      font-size: 32px;
+    }
+}
+
 @media (max-width: 768px) {
   .services-top h1 {
     font-size: 36px;
@@ -97,6 +103,7 @@
     font-size: 22px;
   }
   .service-offer img {
+    max-width: 395px;
     height: 28px;
   }
 }

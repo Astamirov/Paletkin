@@ -559,11 +559,20 @@
   .doc-desc {
     font-size: 15px;
   }
+  .faq-title {
+    font-size: 24px;
+  }
+  .faq-answer-inner {
+    font-size: 16px;
+  }
   .cta-card {
     padding: 24px 20px;
   }
   .cta-card h3 {
-    font-size: 22px;
+    font-size: 26px;
+  }
+  .cta-card p {
+    font-size: 16px;
   }
   .cta-form {
     flex-direction: column;
