@@ -292,7 +292,7 @@ function About() {
 
       <ReviewsSection />
       
-      <OfferSection />
+      <OfferSection title="Начните доставку прямо сейчас" />
 
     </div>
       </div>

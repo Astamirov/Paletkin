@@ -59,7 +59,7 @@
 
 
 .partner-about-image img {
-  width: 100%;
+  width: 300px;
   height: auto;
   display: block;
   object-fit: contain;
@@ -73,7 +73,7 @@
 
 .statistic-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
@@ -241,23 +241,6 @@
 .slider-btn:hover {
   background: #ff8c20;
   color: white;
-}
-
-@media (max-width: 1024px) {
-  .about-page {
-    gap: 96px;
-  }
-  
-  .steps-body {
-    gap: 32px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .different-buttons,
-  .specialist-controls {
-    display: none;
-  }
 }
 
 .specialist-content {
@@ -454,98 +437,6 @@
   max-width: 260px;
 }
 
-
-@media (max-width: 1500px) {
-  .specialist-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 16px;
-  }
-
-  .specialist-item,
-  .specialist-placeholder {
-    flex: 0 0 80%;
-    min-height: 360px;
-    scroll-snap-align: start;
-  }
-
-  .specialist-controls {
-    display: flex;
-  }
-}
-
-@media (max-width: 1024px) {
-  .statistic-content {
-    grid-template-columns: repeat(2, minmax(250px, 1fr));
-  }
-}
-
-@media (max-width: 960px) {
-
-  .partner-about-title {
-    font-size: 32px;
-  }
-
-}
-
-@media (max-width: 768px) {
-  .specialist {
-    padding: 80px 0;
-  }
-
-  .specialist-title {
-    font-size: 36px;
-  }
-
-  .specialist-subtitle {
-    font-size: 16px;
-  }
-
-  .specialist-item {
-    min-height: 300px;
-  }
-}
-
-@media (max-width: 480px) {
-  .about-page {
-    gap: 64px;
-  }
-  .specialist-item,
-  .specialist-placeholder {
-    flex: 0 0 90%;
-    min-height: 260px;
-  }
-}
-
-
-@keyframes partner-aboutsScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@media (max-width: 768px) {
-  .partner-abouts-title {
-    font-size: 32px;
-  }
-
-  .partner-abouts-band {
-    padding: 24px 0;
-  }
-
-  .partner-abouts-track {
-    gap: 48px;
-  }
-
-  .partner-abouts-logo img {
-    height: 44px;
-  }
-}
 
 /* Steps Section */
 .steps-section {
@@ -773,20 +664,91 @@ email-link:hover {
   white-space: nowrap;
 }
 
+
+  /* Animations */
+
+@keyframes partner-aboutsScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+   /* Adaptive */
+
+@media (max-width: 1500px) {
+  .specialist-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px;
+  }
+
+  .specialist-item,
+  .specialist-placeholder {
+    flex: 0 0 80%;
+    min-height: 360px;
+    scroll-snap-align: start;
+  }
+
+  .specialist-controls {
+    display: flex;
+  }
+}
+
 @media (max-width: 1400px) {
   .partner-about-title {
     font-size: 32px;
   }
+
   .delivery-content {
     flex-direction: column;
   }
+}
 
+@media (max-width: 1024px) {
+  .about-page {
+    gap: 96px;
+  }
+
+  .statistic-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps-section {
+    padding: 0;
+  }
+
+  .steps-content {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .steps-title {
+    max-width: none;
+  }
+
+  .steps-body {
+    gap: 32px !important;
+  }
+
+  .steps-timeline {
+    min-height: auto;
+  }
 }
 
 @media (max-width: 960px) {
+  .partner-about-title {
+    font-size: 32px;
+  }
+
   .delivery-content {
     flex-direction: column;
   }
+
   .delivery-idea {
     align-self: start;
     max-width: 100% !important;
@@ -798,65 +760,43 @@ email-link:hover {
 }
 
 @media (max-width: 768px) {
-  .offer {
-    padding: 32px 24px;
-    min-height: auto;
+  .different-buttons,
+  .specialist-controls {
+    display: none;
   }
-  .offer h3 {
+
+  .specialist {
+    padding: 80px 0;
+  }
+
+  .specialist-title {
     font-size: 36px;
   }
-  .offer p {
+
+  .specialist-subtitle {
     font-size: 16px;
-    margin-bottom: 24px;
   }
-  .offer-form {
-    flex-wrap: wrap;
-  }
-  .offer-input {
-    max-width: 100%;
-  }
-}
 
-@media (max-width: 480px) {
-  .offer {
-    padding: 24px 20px;
+  .specialist-item {
+    min-height: 300px;
   }
-  .offer h3 {
-    font-size: 28px;
-  }
-  .offer p {
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-  .offer-form {
-    flex-direction: column;
-  }
-  .offer-input {
-    max-width: none;
-  }
-  .order-offer-btn {
-    width: 100%;
-  }
-}
 
-@media (max-width: 1024px) {
-  .steps-section {
-    padding: 0;
+  .partner-abouts-title {
+    font-size: 32px;
   }
-  .steps-content {
-    flex-direction: column;
+
+  .partner-abouts-band {
+    padding: 24px 0;
+  }
+
+  .partner-abouts-track {
     gap: 48px;
   }
 
-  .steps-title {
-    max-width: none;
+  .partner-abouts-logo img {
+    height: 44px;
   }
-  .steps-timeline {
-    min-height: auto;
-  }
-}
 
-@media (max-width: 768px) {
   .steps-section {
     padding: 80px 0;
   }
@@ -877,21 +817,13 @@ email-link:hover {
   .steps-text {
     font-size: 15px;
   }
-}
 
-/* Responsive Design */
-@media (max-width: 768px) {
   .intro-section h1 {
     font-size: 32px;
   }
 
   .intro-section p {
     font-size: 14px;
-  }
-
-  .partner-about-content {
-    flex-direction: column;
-    gap: 40px;
   }
 
   .partner-about-title {
@@ -906,14 +838,12 @@ email-link:hover {
 
   .statistic-content {
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 16px;
   }
 
   .statistic-item {
-    padding: 30px 20px;
+    padding: 20px 20px;
   }
-
-
 
   .delivery-content {
     grid-template-columns: 1fr;
@@ -921,7 +851,7 @@ email-link:hover {
   }
 
   .delivery-title {
-    font-size: 28px;
+    font-size: 46px;
   }
 
   .delivery-image-placeholder {
@@ -931,19 +861,56 @@ email-link:hover {
   .delivery-button {
     align-self: center;
   }
+
+  .offer {
+    padding: 32px 24px;
+    min-height: auto;
+  }
+
+  .offer h3 {
+    font-size: 36px;
+  }
+
+  .offer p {
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .offer-form {
+    flex-wrap: wrap;
+  }
+
+  .offer-input {
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
+  .about-page {
+    gap: 64px;
+  }
+
+  .specialist-item,
+  .specialist-placeholder {
+    flex: 0 0 90%;
+    min-height: 260px;
+  }
+
   .intro-section {
     padding: 40px 0;
   }
 
   .intro-section h1 {
-    font-size: 24px;
+    font-size: 36px;
+  }
+
+  .partner-about-content {
+    flex-direction: column;
+    gap: 40px;
   }
 
   .partner-about {
-    padding: 40px 0;
+    padding: 0;
   }
 
   .statistic {
@@ -951,11 +918,62 @@ email-link:hover {
   }
 
   .statistic-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr
   }
 
   .delivery {
     padding: 40px 0;
+  }
+
+  .delivery-title {
+    font-size: 32px;
+  }
+
+  .delivery-idea p {
+    font-size: 16px;
+  }
+
+  .delivery-list span {
+    font-size: 18px;
+  }
+
+  .statistic-item {
+    height: auto;
+    padding: 12px;
+  }
+
+  .statistic-title {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .statistic-count {
+    font-size: 32px;
+  }
+
+  .offer {
+    padding: 24px 20px;
+  }
+
+  .offer h3 {
+    font-size: 28px;
+  }
+
+  .offer p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .offer-form {
+    flex-direction: column;
+  }
+
+  .offer-input {
+    max-width: none;
+  }
+
+  .order-offer-btn {
+    width: 100%;
   }
 }
 

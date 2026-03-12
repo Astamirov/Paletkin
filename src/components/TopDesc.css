@@ -30,6 +30,12 @@
     max-width: 587px;
 }
 
+@media (max-width: 960px) {
+    .top-text h1 {
+        font-size: 56px;
+    }
+}
+
 @media (max-width: 768px) {
     .top-text h1 {
         font-size: 48px;
