@@ -6,6 +6,7 @@ import FaqSection from '../components/FaqSection'
 import OfferSection from '../components/OfferSection'
 import Breadcrumbs from '../components/Breadcrumbs'
 import arrowIcon from '../assets/image/icons/arrow.svg'
+import vehicleIcon from '../assets/image/cars/vehicle-image-container.png'
 
 const popularRoutes = [
   { id: 'all', label: 'Все' },
@@ -481,8 +482,11 @@ function OnlineTable() {
             </div>
             {pageItems.map((s) => (
               <div key={s.id} className="shipments-row">
-                <div className="cell-deadline">{s.deadline}</div>
-                <div className="cell-vehicle">{s.vehicle}</div>
+                <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
+                <div className="cell-vehicle">
+                  <img src={vehicleIcon} alt="" className="cell-vehicle-icon" />
+                  <span>{s.vehicle}</span>
+                </div>
                 <div className="cell-code">{s.id}</div>
                 <div className="cell-customer">
                   <div className="customer-name">{s.customer}</div>

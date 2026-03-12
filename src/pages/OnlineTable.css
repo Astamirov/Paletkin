@@ -264,6 +264,10 @@
   font-weight: 500;
 }
 
+.cell-vehicle-icon {
+  display: none;
+}
+
 .cell-customer .customer-name {
   font-weight: 600;
 }
@@ -552,9 +556,84 @@
     align-items: center;
   }
 
+  /* Скрыть шапку таблицы */
+  .shipments-row--head {
+    display: none !important;
+  }
+
+  /* Каждая строка — карточка */
   .shipments-row {
-    grid-template-columns: 1.2fr 1.6fr 1.6fr 1.2fr;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 2fr 1.2fr;
     grid-template-rows: auto auto;
+    gap: 0 12px;
+    row-gap: 24px;
+    padding: 24px 20px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Ряд 1: дедлайн · ID · дата отправки · статус */
+  .shipments-row > :nth-child(1) { order: 1; } /* deadline */
+  .shipments-row > :nth-child(3) { order: 2; } /* code */
+  .shipments-row > :nth-child(7) { order: 3; } /* datetime */
+  .shipments-row > :nth-child(8) { order: 4; justify-self: end; align-self: center; } /* status */
+
+  /* Ряд 2: тип авто · заказчик · направление · заполненность */
+  .shipments-row > :nth-child(2) { order: 5; } /* vehicle */
+  .shipments-row > :nth-child(4) { order: 6; } /* customer */
+  .shipments-row > :nth-child(5) { order: 7; } /* route */
+  .shipments-row > :nth-child(6) { order: 8; } /* fill */
+
+  /* Лейблы сверху для ряда 1 */
+  .shipments-row > :nth-child(1)::before,
+  .shipments-row > :nth-child(3)::before,
+  .shipments-row > :nth-child(7)::before {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    margin-bottom: 6px;
+  }
+
+  .shipments-row > :nth-child(1)::before { content: 'Дедлайн'; }
+  .shipments-row > :nth-child(3)::before { content: 'ID Заказа'; }
+  .shipments-row > :nth-child(7)::before { content: 'Дата отправки'; }
+
+  /* Дедлайн — оранжевый пилл только для времени */
+  .cell-deadline {
+    background: none;
+    color: inherit;
+    border-radius: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    display: block;
+  }
+
+  .deadline-pill {
+    display: inline-block;
+    background: #f87f07;
+    color: #fff;
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* Иконка грузовика */
+  .cell-vehicle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cell-vehicle-icon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
   }
 }
 
@@ -579,19 +658,15 @@
     margin: 32px 0 24px;
   }
 
-  .shipments-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .shipments-header-controls {
-    align-items: center;
-  }
-
+  /* Карточки продолжают выглядеть как на 960px */
   .shipments-row {
-    grid-template-columns: 1.4fr 2.3fr;
-    grid-template-rows: auto auto;
-    row-gap: 4px;
+    grid-template-columns: 1.2fr 1fr 2fr 1.2fr;
+    padding: 20px 16px;
+  }
+
+  .deadline-pill {
+    font-size: 13px;
+    padding: 4px 12px;
   }
 }
 
