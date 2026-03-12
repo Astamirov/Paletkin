@@ -718,6 +718,7 @@
 
 .marketplace-double-cta__card {
   min-height: 220px;
+  max-height: 290px;
   border-radius: 8px;
   padding: 28px 28px 28px 32px;
   background-color: #f5f5f5;
@@ -762,9 +763,7 @@
   object-fit: contain;
   object-position: right center;
   z-index: 1;
-  margin-right: 16px;
   margin-bottom: 8px;
-  margin-top: 8px;
 }
 
 .marketplace-double-cta__card button {
@@ -982,6 +981,10 @@
   .regular-supplies__market-count {
     font-size: 40px;
   }
+  
+  .marketplace-double-cta__grid {
+  grid-template-columns: repeat(1, minmax(300px, 1fr));
+}
 }
 
 /* ≤1400: скрываем изображение, контент на всю ширину */
@@ -1029,12 +1032,15 @@
   }
 
   .marketplace-related-services__card {
-    min-width: 340px;
-    max-width: 340px;
+    min-width: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
   }
 
   .marketplace-related-services__card h3 {
     font-size: 36px;
+  }
+  .marketplace-double-cta__card button {
+    width: max-content;
   }
 }
 
@@ -1060,37 +1066,21 @@
   }
 }
 
-/* ≤1100: промежуточные экраны — карточки CTA вертикально */
+/* ≤1100: промежуточные экраны  */
 @media (max-width: 1100px) {
-  .marketplace-double-cta__card {
-    min-height: 280px;
-    padding: 24px 24px 28px;
-    flex-direction: column;
-    align-items: stretch;
+  .marketplace-double-cta__grid {
     gap: 16px;
   }
-  .marketplace-double-cta__card-body {
-    display: contents;
+  .marketplace-double-cta__card {
+    min-height: 220px;
+    max-height: 240px;
+    padding: 24px 24px 28px;
   }
   .marketplace-double-cta__card h3 {
-    order: 1;
-    max-width: 100%;
-    font-size: 40px;
     line-height: 1.05;
   }
   .marketplace-double-cta__card-img {
-    order: 2;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: 160px;
-    margin: 0;
-    object-fit: contain;
-    object-position: center;
-  }
-  .marketplace-double-cta__card button {
-    order: 3;
-    align-self: flex-start;
+    height: 140px;
   }
 }
 
@@ -1246,8 +1236,8 @@
   }
 
   .marketplace-related-services__card {
-    min-width: 300px;
-    max-width: 300px;
+    min-width: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
   }
 }
 
@@ -1418,7 +1408,7 @@
     font-size: 34px;
   }
   .marketplace-double-cta__card-img {
-    max-height: 140px;
+    max-height: 240px;
   }
   .marketplace-related-services__top h2 {
     font-size: 38px;
@@ -1431,9 +1421,10 @@
   }
 
   .marketplace-related-services__card {
-    min-width: min(86vw, 300px);
-    max-width: min(86vw, 300px);
+    min-width: calc((100% - 12px) / 2);
+    max-width: calc((100% - 12px) / 2);
     min-height: 280px;
+    padding: 32px 24px;
   }
 
   .marketplace-related-services__card h3 {
@@ -1447,6 +1438,10 @@
   .marketplace-info-card,
   .marketplace-media-card {
     padding: 24px 18px;
+  }
+
+  .marketplace-double-cta__card {
+    max-height: 185px;
   }
 
   .marketplace-schemes-block,
@@ -1464,13 +1459,22 @@
   }
 }
 
+@media (max-width: 660px) {
+  .marketplace-double-cta__card-img {
+    margin-right: -100px !important;
+  }
+}
+
 /* ≤600: малые экраны — без кнопок слайдеров, меньше текст */
 @media (max-width: 600px) {
   .regular-supplies__header-controls,
   .general-block-buttons {
     display: none;
   }
-
+  .marketplace-double-cta__card {
+    min-height: 120px;
+    max-height: 185px;
+  }
   .marketplace-top {
     padding: 24px 0 32px;
   }
@@ -1479,6 +1483,10 @@
   }
   .marketplace-top p {
     font-size: 14px;
+  }
+  .marketplace-double-cta__card-img {
+    margin-right: -150px !important;
+    height: 185px !important;
   }
 
   .regular-supplies {
@@ -1639,8 +1647,8 @@
     gap: 16px;
   }
   .marketplace-double-cta__card {
-    min-height: 320px;
     padding: 24px 20px 28px;
+    min-height: 450px;
     flex-direction: column;
     align-items: stretch;
   }
@@ -1664,6 +1672,7 @@
   .marketplace-double-cta__card button {
     order: 3;
     align-self: center;
+    width: 100%;
   }
   .marketplace-double-cta__card h3,
   .marketplace-related-services__top h2 {
