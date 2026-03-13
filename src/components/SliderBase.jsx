@@ -22,6 +22,7 @@ function SliderBase({ items = [], initialStep = 0, children }) {
 
   const sliderRef = useRef(null)
   const trackRef = useRef(null)
+  const progressRef = useRef(null)
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0 })
   const offsetRef = useRef(0)
   const velocityRef = useRef(0)
@@ -116,6 +117,14 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     return nearest
   }
 
+  const updateProgressBar = (px) => {
+    if (!progressRef.current) return
+    const max = getMaxOffset()
+    const pct = max > 0 ? (px / max) * 75 : 0
+    progressRef.current.style.left = pct + '%'
+    progressRef.current.style.transition = 'none'
+  }
+
   const startDrag = useCallback((clientX) => {
     if (momentumRaf.current) cancelAnimationFrame(momentumRaf.current)
     dragRef.current = { active: true, startX: clientX, startOffset: offsetRef.current }
@@ -141,6 +150,7 @@ function SliderBase({ items = [], initialStep = 0, children }) {
       trackRef.current.style.transform = `translateX(-${next}px)`
     }
     offsetRef.current = next
+    updateProgressBar(next)
   }, [])
 
   const endDrag = useCallback(() => {
@@ -167,6 +177,7 @@ function SliderBase({ items = [], initialStep = 0, children }) {
         trackRef.current.style.transition = 'none'
         trackRef.current.style.transform = `translateX(-${next}px)`
       }
+      updateProgressBar(next)
       momentumRaf.current = requestAnimationFrame(animate)
     }
 
@@ -200,6 +211,23 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     transition: isDragging ? 'none' : 'transform 0.45s cubic-bezier(.25,.46,.45,.94)'
   }
 
+  const maxOff = getMaxOffset()
+  const progressStyle = {
+    left: maxOff > 0 ? `${(offset / maxOff) * 75}%` : '0%',
+    transition: isDragging ? 'none' : 'left 0.45s cubic-bezier(.25,.46,.45,.94)'
+  }
+
+  const onProgressClick = (e) => {
+    const bar = e.currentTarget
+    const rect = bar.getBoundingClientRect()
+    const clickX = e.clientX - rect.left
+    const pct = clickX / rect.width
+    const maxOffset = getMaxOffset()
+    const targetOffset = pct * maxOffset
+    const nearest = findNearestStep(targetOffset)
+    goTo(nearest)
+  }
+
   return children({
     items,
     step,
@@ -208,8 +236,11 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     goTo,
     sliderRef,
     trackRef,
+    progressRef,
     swipeHandlers,
-    trackStyle
+    trackStyle,
+    progressStyle,
+    onProgressClick
   })
 }
 

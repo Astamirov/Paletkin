@@ -61,11 +61,7 @@
   gap: 16px;
 }
 
-.different .slider-range {
-  width: 100%;
-  -webkit-appearance: none;
-  background: transparent;
-  height: 4px;
+.different .slider-progress {
   margin-top: 16px;
 }
 

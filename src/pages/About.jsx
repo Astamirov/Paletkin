@@ -162,7 +162,7 @@ function About() {
           <div className="specialist-content">
             {useSpecialistSlider ? (
               <SliderBase items={specialists}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
                   <>
                     <div className="specialist-header">
                       <div className="specialist-header-text">
@@ -219,14 +219,9 @@ function About() {
                         </div>
                       </div>
                     </div>
-                    <input
-                      type="range"
-                      min="0"
-                      max={maxStep}
-                      value={step}
-                      onChange={(e) => goTo(Number(e.target.value))}
-                      className="specialist-slider-range"
-                    />
+                    <div className="slider-progress" onClick={onProgressClick}>
+                      <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                    </div>
                   </>
                 )}
               </SliderBase>

@@ -3,6 +3,10 @@
   background: #ffffff;
 }
 
+.reviews-content .slider-progress {
+  margin-top: -24px;
+}
+
 .reviews-content {
   display: flex;
   flex-direction: column;

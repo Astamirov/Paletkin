@@ -247,7 +247,7 @@ function Marketplace() {
         <div className="container">
           {useSuppliesSlider ? (
             <SliderBase items={marketplaceWarehouses}>
-              {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+              {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
                 <>
                   <div className="regular-supplies__header regular-supplies__header--slider">
                     <div className="regular-supplies__header-text">
@@ -303,15 +303,9 @@ function Marketplace() {
                     </div>
                   </div>
 
-                  <input
-                    type="range"
-                    min="0"
-                    max={maxStep}
-                    value={step}
-                    onChange={(e) => goTo(Number(e.target.value))}
-                    className="regular-supplies__range"
-                    aria-label="Позиция слайдера"
-                  />
+                  <div className="slider-progress" onClick={onProgressClick}>
+                    <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                  </div>
                 </>
               )}
             </SliderBase>
@@ -437,7 +431,7 @@ function Marketplace() {
           <div className="packaging-block general-block">
             {useGeneralBlockSlider ? (
               <SliderBase items={packagingItems}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
                   <>
                     <div className="general-block-top">
                       <h2 className="general-block-title">Упаковочные материалы</h2>
@@ -457,7 +451,9 @@ function Marketplace() {
                         ))}
                       </div>
                     </div>
-                    <input type="range" min="0" max={maxStep} value={step} onChange={(e) => goTo(Number(e.target.value))} className="general-block-slider-range" aria-label="Позиция слайдера" />
+                    <div className="slider-progress" onClick={onProgressClick}>
+                      <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                    </div>
                   </>
                 )}
               </SliderBase>
@@ -482,7 +478,7 @@ function Marketplace() {
           <div className="storage-block general-block">
             {useGeneralBlockSlider ? (
               <SliderBase items={palletItems}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
                   <>
                     <div className="general-block-top">
                       <h2 className="general-block-title">Хранение товара во время перевозки</h2>
@@ -503,7 +499,9 @@ function Marketplace() {
                         ))}
                       </div>
                     </div>
-                    <input type="range" min="0" max={maxStep} value={step} onChange={(e) => goTo(Number(e.target.value))} className="general-block-slider-range" aria-label="Позиция слайдера" />
+                    <div className="slider-progress" onClick={onProgressClick}>
+                      <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                    </div>
                   </>
                 )}
               </SliderBase>
@@ -557,7 +555,7 @@ function Marketplace() {
       <section className="marketplace-related-services">
         <div className="container">
           <SliderBase items={relatedServiceSlides}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
               <>
                 <div className="marketplace-related-services__top">
                   <h2>Сопутствующие услуги</h2>
@@ -606,14 +604,9 @@ function Marketplace() {
                   </div>
                 </div>
 
-                <input
-                  type="range"
-                  min="0"
-                  max={maxStep}
-                  value={step}
-                  onChange={(e) => goTo(Number(e.target.value))}
-                  className="marketplace-related-services__range"
-                />
+                <div className="slider-progress" onClick={onProgressClick}>
+                  <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                </div>
 
                 <button type="button" className="marketplace-related-services__all-btn">
                   Смотреть все услуги

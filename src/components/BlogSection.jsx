@@ -41,7 +41,7 @@ export default function BlogSection({
 }) {
   return (
     <SliderBase items={posts}>
-      {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+      {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
         <section className="blog-section">
           <div className="blog-section-top">
             <h2 className="blog-section-title">{title}</h2>
@@ -83,16 +83,10 @@ export default function BlogSection({
                 </article>
               ))}
             </div>
+          </div>
 
-            <input
-            type="range"
-            min="0"
-            max={maxStep}
-            value={step}
-            onChange={(e) => goTo(Number(e.target.value))}
-            className="blog-slider-range"
-          />
-              
+          <div className="slider-progress" onClick={onProgressClick}>
+            <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
           </div>
           <a href={telegramLink} className="blog-section-tg-btn">
             Перейти в наш телеграм

@@ -48,7 +48,9 @@
   transition: transform 0.4s ease;
 }
 
-/* Card */
+.blog-section .slider-progress {
+  margin-top: -24px;
+}
 
 .blog-card {
   width: 436px;

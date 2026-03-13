@@ -36,7 +36,7 @@ function DifferentSection() {
       <div className="container">
         <div className="different-content">
           <SliderBase items={slidesData}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
+            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
               <>
                 <div className="different-top">
                   <h2 className="different-title">Что отличает нас</h2>
@@ -73,14 +73,9 @@ function DifferentSection() {
                     ))}
                   </div>
                 </div>
-                <input
-                  type="range"
-                  min="0"
-                  max={maxStep}
-                  value={step}
-                  onChange={(e) => goTo(Number(e.target.value))}
-                  className="slider-range"
-                />
+                <div className="slider-progress" onClick={onProgressClick}>
+                  <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
+                </div>
               </>
             )}
           </SliderBase>
