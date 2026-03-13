@@ -726,6 +726,7 @@
   }
 
   .newsletter-content h2 {
+    text-align: left;
     font-size: 32px;
     letter-spacing: -0.3px;
   }
