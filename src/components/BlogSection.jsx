@@ -41,7 +41,7 @@ export default function BlogSection({
 }) {
   return (
     <SliderBase items={posts}>
-      {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+      {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
         <section className="blog-section">
           <div className="blog-section-top">
             <h2 className="blog-section-title">{title}</h2>
@@ -67,7 +67,7 @@ export default function BlogSection({
             <div
               ref={trackRef}
               className="blog-section-track"
-              style={{ transform: `translateX(-${offset}px)` }}
+              style={trackStyle}
               {...swipeHandlers}
             >
               {posts.map((post, idx) => (

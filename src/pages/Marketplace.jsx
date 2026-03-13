@@ -247,7 +247,7 @@ function Marketplace() {
         <div className="container">
           {useSuppliesSlider ? (
             <SliderBase items={marketplaceWarehouses}>
-              {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+              {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
                 <>
                   <div className="regular-supplies__header regular-supplies__header--slider">
                     <div className="regular-supplies__header-text">
@@ -280,7 +280,7 @@ function Marketplace() {
                     <div
                       className="regular-supplies__track"
                       ref={trackRef}
-                      style={{ transform: `translateX(-${offset}px)` }}
+                      style={trackStyle}
                       {...swipeHandlers}
                     >
                       {marketplaceWarehouses.map((marketplace) => (
@@ -437,7 +437,7 @@ function Marketplace() {
           <div className="packaging-block general-block">
             {useGeneralBlockSlider ? (
               <SliderBase items={packagingItems}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
                   <>
                     <div className="general-block-top">
                       <h2 className="general-block-title">Упаковочные материалы</h2>
@@ -447,7 +447,7 @@ function Marketplace() {
                       </div>
                     </div>
                     <div className="general-block-slider" ref={sliderRef}>
-                      <div className="general-block-track" ref={trackRef} style={{ transform: `translateX(-${offset}px)` }} {...swipeHandlers}>
+                      <div className="general-block-track" ref={trackRef} style={trackStyle} {...swipeHandlers}>
                         {packagingItems.map((item) => (
                           <article className="general-block-card general-block-card--slide" key={item.title}>
                             <img src={item.image} alt={item.title} />
@@ -482,7 +482,7 @@ function Marketplace() {
           <div className="storage-block general-block">
             {useGeneralBlockSlider ? (
               <SliderBase items={palletItems}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
                   <>
                     <div className="general-block-top">
                       <h2 className="general-block-title">Хранение товара во время перевозки</h2>
@@ -492,7 +492,7 @@ function Marketplace() {
                       </div>
                     </div>
                     <div className="general-block-slider" ref={sliderRef}>
-                      <div className="general-block-track" ref={trackRef} style={{ transform: `translateX(-${offset}px)` }} {...swipeHandlers}>
+                      <div className="general-block-track" ref={trackRef} style={trackStyle} {...swipeHandlers}>
                         {palletItems.map((item) => (
                           <article className="general-block-card general-block-card--slide" key={item.title}>
                             <img src={item.image} alt={item.title} />
@@ -557,7 +557,7 @@ function Marketplace() {
       <section className="marketplace-related-services">
         <div className="container">
           <SliderBase items={relatedServiceSlides}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
               <>
                 <div className="marketplace-related-services__top">
                   <h2>Сопутствующие услуги</h2>
@@ -585,7 +585,7 @@ function Marketplace() {
                   <div
                     className="marketplace-related-services__track"
                     ref={trackRef}
-                    style={{ transform: `translateX(-${offset}px)` }}
+                    style={trackStyle}
                     {...swipeHandlers}
                   >
                     {relatedServiceSlides.map((item) => (

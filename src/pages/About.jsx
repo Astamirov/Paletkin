@@ -162,7 +162,7 @@ function About() {
           <div className="specialist-content">
             {useSpecialistSlider ? (
               <SliderBase items={specialists}>
-                {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+                {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
                   <>
                     <div className="specialist-header">
                       <div className="specialist-header-text">
@@ -194,7 +194,7 @@ function About() {
                       <div
                         className="specialist-track"
                         ref={trackRef}
-                        style={{ transform: `translateX(-${offset}px)` }}
+                        style={trackStyle}
                         {...swipeHandlers}
                       >
                         {specialists.map((s, i) => (

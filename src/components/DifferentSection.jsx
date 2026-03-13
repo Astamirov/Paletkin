@@ -36,7 +36,7 @@ function DifferentSection() {
       <div className="container">
         <div className="different-content">
           <SliderBase items={slidesData}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
               <>
                 <div className="different-top">
                   <h2 className="different-title">Что отличает нас</h2>
@@ -61,7 +61,7 @@ function DifferentSection() {
                   <div
                     className="slider-track"
                     ref={trackRef}
-                    style={{ transform: `translateX(-${offset}px)` }}
+                    style={trackStyle}
                     {...swipeHandlers}
                   >
                     {slidesData.map((slide, idx) => (

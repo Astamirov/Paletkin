@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-
 /**
  * Универсальная логика слайдера.
  *
@@ -13,14 +11,21 @@ import { useCallback, useEffect, useRef, useState } from 'react'
  * Это позволяет в каждом блоке делать свои уникальные карточки и разметку,
  * при этом логика пролистывания и range‑ползунка одна на весь проект.
  */
+
+import { useCallback, useEffect, useRef, useState } from 'react'
+
 function SliderBase({ items = [], initialStep = 0, children }) {
   const [step, setStep] = useState(initialStep)
   const [maxStep, setMaxStep] = useState(0)
   const [offset, setOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
 
   const sliderRef = useRef(null)
   const trackRef = useRef(null)
-  const swipeStartXRef = useRef(null)
+  const dragRef = useRef({ active: false, startX: 0, startOffset: 0 })
+  const offsetRef = useRef(0)
+
+  useEffect(() => { offsetRef.current = offset }, [offset])
 
   const measure = useCallback(() => {
     if (!trackRef.current || !sliderRef.current) return
@@ -29,10 +34,8 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     const viewWidth = sliderRef.current.offsetWidth
     const overflow = trackWidth - viewWidth
 
-    // Если трек полностью помещается, шаг один — без прокрутки
     if (overflow <= 0) {
-      const singleStepOffsets = [0]
-      trackRef.current._stepOffsets = singleStepOffsets
+      trackRef.current._stepOffsets = [0]
       setMaxStep(0)
       setOffset(0)
       setStep(0)
@@ -93,43 +96,84 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     setOffset(offsets[clamped])
   }
 
-  const handleSwipeStart = (clientX) => {
-    swipeStartXRef.current = clientX
+  const getMaxOffset = () => {
+    const offsets = trackRef.current?._stepOffsets
+    return offsets ? offsets[offsets.length - 1] : 0
   }
 
-  const handleSwipeEnd = (clientX) => {
-    if (swipeStartXRef.current == null) return
-    const deltaX = clientX - swipeStartXRef.current
-    const threshold = 40
-
-    if (Math.abs(deltaX) > threshold) {
-      if (deltaX < 0) {
-        goTo(step + 1)
-      } else {
-        goTo(step - 1)
-      }
+  const findNearestStep = (px) => {
+    const offsets = trackRef.current?._stepOffsets
+    if (!offsets) return 0
+    let nearest = 0
+    let minDist = Infinity
+    for (let i = 0; i < offsets.length; i++) {
+      const d = Math.abs(px - offsets[i])
+      if (d < minDist) { minDist = d; nearest = i }
     }
+    return nearest
+  }
 
-    swipeStartXRef.current = null
+  const startDrag = (clientX) => {
+    dragRef.current = { active: true, startX: clientX, startOffset: offsetRef.current }
+    setIsDragging(true)
+  }
+
+  const moveDrag = (clientX) => {
+    if (!dragRef.current.active) return
+    const delta = dragRef.current.startX - clientX
+    const max = getMaxOffset()
+    const next = Math.max(0, Math.min(dragRef.current.startOffset + delta, max))
+    if (trackRef.current) {
+      trackRef.current.style.transition = 'none'
+      trackRef.current.style.transform = `translateX(-${next}px)`
+    }
+    offsetRef.current = next
+  }
+
+  const endDrag = () => {
+    if (!dragRef.current.active) return
+    dragRef.current.active = false
+    setIsDragging(false)
+
+    const cur = offsetRef.current
+    const nearest = findNearestStep(cur)
+    const offsets = trackRef.current?._stepOffsets
+    if (!offsets) return
+
+    const snapOffset = offsets[nearest]
+    if (trackRef.current) {
+      trackRef.current.style.transition = 'transform 0.45s cubic-bezier(.25,.46,.45,.94)'
+      trackRef.current.style.transform = `translateX(-${snapOffset}px)`
+    }
+    setStep(nearest)
+    setOffset(snapOffset)
   }
 
   const swipeHandlers = {
-    onTouchStart: (event) => {
-      if (event.touches && event.touches.length > 0) {
-        handleSwipeStart(event.touches[0].clientX)
+    onTouchStart: (e) => {
+      if (e.touches?.length > 0) startDrag(e.touches[0].clientX)
+    },
+    onTouchMove: (e) => {
+      if (e.touches?.length > 0) moveDrag(e.touches[0].clientX)
+    },
+    onTouchEnd: () => endDrag(),
+    onMouseDown: (e) => {
+      e.preventDefault()
+      startDrag(e.clientX)
+      const onMove = (ev) => moveDrag(ev.clientX)
+      const onUp = () => {
+        endDrag()
+        document.removeEventListener('mousemove', onMove)
+        document.removeEventListener('mouseup', onUp)
       }
-    },
-    onTouchEnd: (event) => {
-      if (event.changedTouches && event.changedTouches.length > 0) {
-        handleSwipeEnd(event.changedTouches[0].clientX)
-      }
-    },
-    onMouseDown: (event) => {
-      handleSwipeStart(event.clientX)
-    },
-    onMouseUp: (event) => {
-      handleSwipeEnd(event.clientX)
+      document.addEventListener('mousemove', onMove)
+      document.addEventListener('mouseup', onUp)
     }
+  }
+
+  const trackStyle = {
+    transform: `translateX(-${offset}px)`,
+    transition: isDragging ? 'none' : 'transform 0.45s cubic-bezier(.25,.46,.45,.94)'
   }
 
   return children({
@@ -140,7 +184,8 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     goTo,
     sliderRef,
     trackRef,
-    swipeHandlers
+    swipeHandlers,
+    trackStyle
   })
 }
 

@@ -153,7 +153,7 @@ function CarsSection() {
             {/* Слайдер — скрыт при ширине >600px через CSS */}
             <div className="cars-view cars-view--slider">
               <SliderBase items={cars}>
-                {({ step, sliderRef, trackRef, offset, swipeHandlers }) => {
+                {({ step, sliderRef, trackRef, trackStyle, swipeHandlers }) => {
                   const currentCar = cars[step] ?? cars[0]
                   return (
                     <>
@@ -188,7 +188,7 @@ function CarsSection() {
                           <div
                             className="cars-slider-track"
                             ref={trackRef}
-                            style={{ transform: `translateX(-${offset}px)` }}
+                            style={trackStyle}
                             {...swipeHandlers}
                           >
                             {cars.map((car) => (

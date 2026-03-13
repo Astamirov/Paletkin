@@ -46,7 +46,7 @@ function ReviewsSection() {
       <div className="container">
         <div className="reviews-content">
           <SliderBase items={reviewsData}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, offset, swipeHandlers }) => (
+            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers }) => (
               <>
                 <div className="reviews-top">
                   <div>
@@ -75,7 +75,7 @@ function ReviewsSection() {
                   <div
                     className="reviews-track"
                     ref={trackRef}
-                    style={{ transform: `translateX(-${offset}px)` }}
+                    style={trackStyle}
                     {...swipeHandlers}
                   >
                     {reviewsData.map((review, idx) => (
