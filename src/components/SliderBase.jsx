@@ -24,6 +24,9 @@ function SliderBase({ items = [], initialStep = 0, children }) {
   const trackRef = useRef(null)
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0 })
   const offsetRef = useRef(0)
+  const velocityRef = useRef(0)
+  const lastMoveRef = useRef({ x: 0, time: 0 })
+  const momentumRaf = useRef(null)
 
   useEffect(() => { offsetRef.current = offset }, [offset])
 
@@ -113,13 +116,23 @@ function SliderBase({ items = [], initialStep = 0, children }) {
     return nearest
   }
 
-  const startDrag = (clientX) => {
+  const startDrag = useCallback((clientX) => {
+    if (momentumRaf.current) cancelAnimationFrame(momentumRaf.current)
     dragRef.current = { active: true, startX: clientX, startOffset: offsetRef.current }
+    velocityRef.current = 0
+    lastMoveRef.current = { x: clientX, time: Date.now() }
     setIsDragging(true)
-  }
+  }, [])
 
-  const moveDrag = (clientX) => {
+  const moveDrag = useCallback((clientX) => {
     if (!dragRef.current.active) return
+    const now = Date.now()
+    const dt = now - lastMoveRef.current.time
+    if (dt > 0) {
+      velocityRef.current = (lastMoveRef.current.x - clientX) / dt
+    }
+    lastMoveRef.current = { x: clientX, time: now }
+
     const delta = dragRef.current.startX - clientX
     const max = getMaxOffset()
     const next = Math.max(0, Math.min(dragRef.current.startOffset + delta, max))
@@ -128,26 +141,37 @@ function SliderBase({ items = [], initialStep = 0, children }) {
       trackRef.current.style.transform = `translateX(-${next}px)`
     }
     offsetRef.current = next
-  }
+  }, [])
 
-  const endDrag = () => {
+  const endDrag = useCallback(() => {
     if (!dragRef.current.active) return
     dragRef.current.active = false
     setIsDragging(false)
 
-    const cur = offsetRef.current
-    const nearest = findNearestStep(cur)
-    const offsets = trackRef.current?._stepOffsets
-    if (!offsets) return
+    const max = getMaxOffset()
+    let vel = velocityRef.current * 1000 // px/s
+    const friction = 0.95
 
-    const snapOffset = offsets[nearest]
-    if (trackRef.current) {
-      trackRef.current.style.transition = 'transform 0.45s cubic-bezier(.25,.46,.45,.94)'
-      trackRef.current.style.transform = `translateX(-${snapOffset}px)`
+    const animate = () => {
+      vel *= friction
+      if (Math.abs(vel) < 0.5) {
+        const cur = offsetRef.current
+        const nearest = findNearestStep(cur)
+        setStep(nearest)
+        setOffset(cur)
+        return
+      }
+      const next = Math.max(0, Math.min(offsetRef.current + vel * 0.016, max))
+      offsetRef.current = next
+      if (trackRef.current) {
+        trackRef.current.style.transition = 'none'
+        trackRef.current.style.transform = `translateX(-${next}px)`
+      }
+      momentumRaf.current = requestAnimationFrame(animate)
     }
-    setStep(nearest)
-    setOffset(snapOffset)
-  }
+
+    momentumRaf.current = requestAnimationFrame(animate)
+  }, [])
 
   const swipeHandlers = {
     onTouchStart: (e) => {

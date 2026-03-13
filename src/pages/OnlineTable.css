@@ -262,11 +262,9 @@
 
 .cell-vehicle {
   font-weight: 500;
+  text-align: center;
 }
 
-.cell-vehicle-icon {
-  display: none;
-}
 
 .cell-customer .customer-name {
   font-weight: 600;
@@ -364,6 +362,7 @@
 }
 
 .status-badge--мало-мест {
+  text-align: center;
   background: #fff7ed;
   color: #c2410c;
 }
@@ -634,6 +633,7 @@
     height: 48px;
     object-fit: contain;
     border-radius: 8px;
+    opacity: 0.75;
   }
 }
 
@@ -728,6 +728,61 @@
 
   .shipments-page-jump {
     font-size: 12px;
+  }
+
+  .shipments-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    row-gap: 20px;
+    padding: 16px 0;
+  }
+
+  .shipments-row > :nth-child(8) { order: unset; grid-column: 1 / -1; grid-row: 1; justify-self: stretch; align-self: start; }
+
+  .shipments-row > :nth-child(1) { order: unset; grid-column: 1; grid-row: 2; align-self: start; }
+  .shipments-row > :nth-child(3) { order: unset; grid-column: 2; grid-row: 2; align-self: start; }
+  .shipments-row > :nth-child(7) { order: unset; grid-column: 3; grid-row: 2; align-self: start; }
+
+  .shipments-row > :nth-child(1),
+  .shipments-row > :nth-child(3),
+  .shipments-row > :nth-child(7) {
+    padding: 10px 10px;
+    margin-top: 0;
+  }
+  .shipments-row > :nth-child(1) {
+    border-radius: 10px 0 0 10px;
+    padding-left: 12px;
+  }
+  .shipments-row > :nth-child(7) {
+    border-radius: 0 10px 10px 0;
+    padding-right: 12px;
+    font-size: 11px;
+  }
+
+  .shipments-row > :nth-child(2) { order: unset; grid-column: 1; grid-row: 3; }
+  .shipments-row > :nth-child(5) { order: unset; grid-column: 2 / 4; grid-row: 3; }
+
+  .shipments-row > :nth-child(4) { order: unset; grid-column: 1; grid-row: 4; }
+  .shipments-row > :nth-child(6) { order: unset; grid-column: 2 / 4; grid-row: 4; }
+
+  .shipments-row > :nth-child(8) .status-badge {
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  /* Иконка авто чуть крупнее под новый ряд */
+  .cell-vehicle-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+    opacity: 1;
+  }
+
+  .cell-vehicle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
   }
 }
 
