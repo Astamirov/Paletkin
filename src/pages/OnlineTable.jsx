@@ -78,7 +78,7 @@ const shipmentsMock = [
     toAddress: 'ул. Кремлевская, 4',
     fillLevel: '145 м³ / 3,5 паллета / 1050 кг',
     dateTime: '2026-09-03T18:00:00',
-    status: 'Закрыта'
+    status: 'Закрыт'
   },
   {
     id: 'M90L451P',
@@ -93,7 +93,7 @@ const shipmentsMock = [
     toAddress: 'ул. Декабристов, 1',
     fillLevel: '100 м³ / 2 паллеты / 780 кг',
     dateTime: '2026-09-02T09:00:00',
-    status: 'Открыта'
+    status: 'Открыт'
   }
 ]
 
@@ -371,9 +371,9 @@ function OnlineTable() {
       .filter((s) => (vehicleFilter ? s.vehicle.startsWith(vehicleFilter) : true))
       .filter((s) => {
         if (statusFilter === 'all') return true
-        if (statusFilter === 'open') return s.status === 'Открыта'
+        if (statusFilter === 'open') return s.status === 'Открыт'
         if (statusFilter === 'almost') return s.status === 'Почти заполнен'
-        if (statusFilter === 'closed') return s.status === 'Закрыта'
+        if (statusFilter === 'closed') return s.status === 'Закрыт'
         return true
       })
 
@@ -547,7 +547,7 @@ function OnlineTable() {
               <div>Статус</div>
             </div>
             {pageItems.map((s) => (
-              <div key={s.id} className={`shipments-row${s.status === 'Закрыта' ? ' shipments-row--closed' : ''}`}>
+              <div key={s.id} className={`shipments-row${s.status === 'Закрыт' ? ' shipments-row--closed' : ''}`}>
                 <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
                 <div className="cell-vehicle">
                   <img src={vehicleIcon} alt="" className="cell-vehicle-icon" />
