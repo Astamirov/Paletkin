@@ -490,8 +490,9 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
     const last = new Date(year, month + 1, 0)
     const weeks = []
     let week = []
-    // pad start
-    for (let i = 0; i < first.getDay(); i++) week.push(null)
+    // pad start — Monday-first (0=Пн … 6=Вс)
+    const padding = (first.getDay() + 6) % 7
+    for (let i = 0; i < padding; i++) week.push(null)
     for (let day = 1; day <= last.getDate(); day++) {
       week.push(new Date(year, month, day))
       if (week.length === 7) {
@@ -500,12 +501,14 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
       }
     }
     while (week.length < 7) week.push(null)
-    weeks.push(week)
+    if (week.some(Boolean)) weeks.push(week)
     return weeks
   }
 
-  const monthName = (d) =>
-    d.toLocaleDateString('ru-RU', { month: 'short', year: 'numeric' })
+  const monthName = (d) => {
+    const m = d.toLocaleDateString('ru-RU', { month: 'long' })
+    return m.charAt(0).toUpperCase() + m.slice(1) + ' ' + d.getFullYear()
+  }
 
   const handleDayClick = (day) => {
     if (!day) return
@@ -759,19 +762,19 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
               </div>
 
               {dateModalOpen && dateModalField === 'pickup' && (
-                <div className="date-modal">
+                <>
+                  <div className="date-modal-overlay" onClick={() => setDateModalOpen(false)} />
+                  <div className="date-modal">
                   <div className="modal-content">
                     <div className="modal-header">
-                      <div className="modal-month">
-                        {monthName(calendarDate)}
-                      </div>
-                      <div className="modal-nav">
+                      <div className="modal-header-left">
+                        <div className="modal-month">{monthName(calendarDate)}</div>
                         <button
                           type="button"
+                          className="modal-nav-btn"
                           onClick={() =>
                             setCalendarDate(
-                              (prev) =>
-                                new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+                              (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
                             )
                           }
                         >
@@ -779,14 +782,23 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                         </button>
                         <button
                           type="button"
+                          className="modal-nav-btn"
                           onClick={() =>
                             setCalendarDate(
-                              (prev) =>
-                                new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+                              (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
                             )
                           }
                         >
                           ›
+                        </button>
+                      </div>
+                      <div className="modal-header-right">
+                        <button
+                          type="button"
+                          className="modal-close"
+                          onClick={() => setDateModalOpen(false)}
+                        >
+                          ×
                         </button>
                       </div>
                     </div>
@@ -794,7 +806,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     <table className="calendar-table">
                       <thead>
                         <tr>
-                          {['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'].map((d) => (
+                          {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => (
                             <th key={d}>{d}</th>
                           ))}
                         </tr>
@@ -823,19 +835,15 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </table>
 
                     <div className="modal-quick">
-                      <button type="button" onClick={() => quickSet(0)}>
-                        Сегодня
-                      </button>
-                      <button type="button" onClick={() => quickSet(1)}>
-                        Завтра
-                      </button>
+                      <button type="button" onClick={() => quickSet(0)}>Сегодня</button>
+                      <button type="button" onClick={() => quickSet(1)}>Завтра</button>
                       <button type="button" onClick={() => quickSet(7)}>
                         {formatShortDate(week)}
                       </button>
                     </div>
 
                     <div className="modal-time">
-                      <label>Время *</label>
+                      <label>Время <span className="modal-time-required">*</span></label>
                       <div className="time-inputs">
                         <input
                           type="number"
@@ -844,7 +852,6 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                           value={String(tempDate.getHours()).padStart(2, '0')}
                           onChange={(e) => handleTimeChange('hours', e.target.value)}
                         />
-                        <span>:</span>
                         <input
                           type="number"
                           min="0"
@@ -856,8 +863,8 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </div>
 
                     <div className="modal-actions">
-                      <button type="button" onClick={() => setDateModalOpen(false)}>
-                        Закрыть
+                      <button type="button" onClick={() => { setPickupDate(''); setPickupQuickPreset(null); setDateModalOpen(false) }}>
+                        Сбросить
                       </button>
                       <button type="button" onClick={applyDate}>
                         Применить
@@ -865,6 +872,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </div>
                   </div>
                 </div>
+                </>
               )}
 
               <div className="quick-dates">
@@ -921,19 +929,19 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
               </div>
 
               {dateModalOpen && dateModalField === 'delivery' && (
-                <div className="date-modal">
+                <>
+                  <div className="date-modal-overlay" onClick={() => setDateModalOpen(false)} />
+                  <div className="date-modal">
                   <div className="modal-content">
                     <div className="modal-header">
-                      <div className="modal-month">
-                        {monthName(calendarDate)}
-                      </div>
-                      <div className="modal-nav">
+                      <div className="modal-header-left">
+                        <div className="modal-month">{monthName(calendarDate)}</div>
                         <button
                           type="button"
+                          className="modal-nav-btn"
                           onClick={() =>
                             setCalendarDate(
-                              (prev) =>
-                                new Date(prev.getFullYear(), prev.getMonth() - 1, 1),
+                              (prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
                             )
                           }
                         >
@@ -941,14 +949,23 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                         </button>
                         <button
                           type="button"
+                          className="modal-nav-btn"
                           onClick={() =>
                             setCalendarDate(
-                              (prev) =>
-                                new Date(prev.getFullYear(), prev.getMonth() + 1, 1),
+                              (prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
                             )
                           }
                         >
                           ›
+                        </button>
+                      </div>
+                      <div className="modal-header-right">
+                        <button
+                          type="button"
+                          className="modal-close"
+                          onClick={() => setDateModalOpen(false)}
+                        >
+                          ×
                         </button>
                       </div>
                     </div>
@@ -956,7 +973,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     <table className="calendar-table">
                       <thead>
                         <tr>
-                          {['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'].map((d) => (
+                          {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => (
                             <th key={d}>{d}</th>
                           ))}
                         </tr>
@@ -985,19 +1002,15 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </table>
 
                     <div className="modal-quick">
-                      <button type="button" onClick={() => quickSet(0)}>
-                        Сегодня
-                      </button>
-                      <button type="button" onClick={() => quickSet(1)}>
-                        Завтра
-                      </button>
+                      <button type="button" onClick={() => quickSet(0)}>Сегодня</button>
+                      <button type="button" onClick={() => quickSet(1)}>Завтра</button>
                       <button type="button" onClick={() => quickSet(7)}>
                         {formatShortDate(week)}
                       </button>
                     </div>
 
                     <div className="modal-time">
-                      <label>Время *</label>
+                      <label>Время <span className="modal-time-required">*</span></label>
                       <div className="time-inputs">
                         <input
                           type="number"
@@ -1017,8 +1030,8 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </div>
 
                     <div className="modal-actions">
-                      <button type="button" onClick={() => setDateModalOpen(false)}>
-                        Закрыть
+                      <button type="button" onClick={() => { setDeliveryDate(''); setDeliveryQuickPreset(null); setDateModalOpen(false) }}>
+                        Сбросить
                       </button>
                       <button type="button" onClick={applyDate}>
                         Применить
@@ -1026,6 +1039,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                     </div>
                   </div>
                 </div>
+                </>
               )}
 
               <div className="quick-dates">

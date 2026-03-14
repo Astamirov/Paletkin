@@ -105,7 +105,8 @@ function generateMonth(date) {
   const weeks = []
   let week = []
 
-  for (let i = 0; i < first.getDay(); i++) week.push(null)
+  const padding = (first.getDay() + 6) % 7
+  for (let i = 0; i < padding; i++) week.push(null)
   for (let day = 1; day <= last.getDate(); day++) {
     week.push(new Date(year, month, day))
     if (week.length === 7) {
@@ -119,7 +120,8 @@ function generateMonth(date) {
 }
 
 function monthName(d) {
-  return d.toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })
+  const m = d.toLocaleDateString('ru-RU', { month: 'long' })
+  return m.charAt(0).toUpperCase() + m.slice(1) + ' ' + d.getFullYear()
 }
 
 function formatDateTimeHuman(iso) {
@@ -144,7 +146,7 @@ function formatDateHuman(dateStr) {
   })
 }
 
-function DateFilter({ value, onChange }) {
+function DateFilter({ value, onChange, triggerLabel }) {
   const [open, setOpen] = useState(false)
   const [calendarDate, setCalendarDate] = useState(() =>
     value ? new Date(value) : new Date()
@@ -152,6 +154,7 @@ function DateFilter({ value, onChange }) {
   const [tempDate, setTempDate] = useState(() =>
     value ? new Date(value) : new Date()
   )
+  const [time, setTime] = useState({ h: '00', m: '00' })
 
   const today = new Date()
   const tomorrow = new Date()
@@ -179,107 +182,162 @@ function DateFilter({ value, onChange }) {
     setOpen(false)
   }
 
+  const handleTimeChange = (field, val) => {
+    const num = parseInt(val, 10)
+    if (isNaN(num)) return
+    const max = field === 'h' ? 23 : 59
+    setTime((prev) => ({ ...prev, [field]: String(Math.max(0, Math.min(num, max))).padStart(2, '0') }))
+  }
+
   return (
     <div className="shipments-date-control">
-      <label>Дата отправления</label>
       <div className="date-field">
         <div className="date-input-wrapper" onClick={() => setOpen(true)}>
-          <input
-            type="text"
-            className="field-input"
-            placeholder="Выбрать дату"
-            readOnly
-            value={value ? formatDateHuman(value) : ''}
-          />
-          <button type="button" className="calendar-btn">
-            📅
-          </button>
+          {triggerLabel ? (
+            <button type="button" className="schedule-open-btn">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="3" width="14" height="13" rx="2" stroke="currentColor" strokeWidth="1.6"/>
+                <path d="M2 7h14" stroke="currentColor" strokeWidth="1.6"/>
+                <path d="M6 1v3M12 1v3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+              </svg>
+              {triggerLabel}
+              {value && <span className="schedule-open-btn__dot" />}
+            </button>
+          ) : (
+            <>
+              <input
+                type="text"
+                className="field-input"
+                placeholder="Выбрать дату"
+                readOnly
+                value={value ? formatDateHuman(value) : ''}
+              />
+              <button type="button" className="calendar-btn">
+                📅
+              </button>
+            </>
+          )}
         </div>
 
         {open && (
-          <div className="date-modal">
-            <div className="modal-content">
-              <div className="modal-header">
-                <div className="modal-month">{monthName(calendarDate)}</div>
-                <div className="modal-nav">
+          <>
+            <div className="date-modal-overlay" onClick={() => setOpen(false)} />
+            <div className="date-modal">
+              <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal-header">
+                <div className="modal-header-left">
+
+                  <div className="modal-month">{monthName(calendarDate)}</div>
                   <button
-                    type="button"
-                    onClick={() =>
-                      setCalendarDate(
-                        (prev) =>
-                          new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
-                      )
-                    }
-                  >
-                    ‹
+                      type="button"
+                      className="modal-nav-btn"
+                      onClick={() =>
+                        setCalendarDate(
+                          (prev) =>
+                            new Date(prev.getFullYear(), prev.getMonth() - 1, 1)
+                        )
+                      }
+                    >
+                      ‹
+                    </button>
+                    <button
+                      type="button"
+                      className="modal-nav-btn"
+                      onClick={() =>
+                        setCalendarDate(
+                          (prev) =>
+                            new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
+                        )
+                      }
+                    >
+                      ›
+                    </button>
+                </div>
+                  <div className="modal-header-right">
+                    <button
+                      type="button"
+                      className="modal-close"
+                      onClick={() => setOpen(false)}
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+
+                <table className="calendar-table">
+                  <thead>
+                    <tr>
+                      {['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map((d) => (
+                        <th key={d}>{d}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {generateMonth(calendarDate).map((weekRow, wIdx) => (
+                      <tr key={wIdx}>
+                        {weekRow.map((day, dIdx) => {
+                          if (!day) return <td key={dIdx}></td>
+                          const isSelected =
+                            tempDate &&
+                            tempDate.toDateString() === day.toDateString()
+                          return (
+                            <td
+                              key={dIdx}
+                              className={isSelected ? 'selected' : ''}
+                              onClick={() => handleDayClick(day)}
+                            >
+                              {day.getDate()}
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                <div className="modal-quick">
+                  <button type="button" onClick={() => quickSet(0)}>
+                    Сегодня
                   </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCalendarDate(
-                        (prev) =>
-                          new Date(prev.getFullYear(), prev.getMonth() + 1, 1)
-                      )
-                    }
-                  >
-                    ›
+                  <button type="button" onClick={() => quickSet(1)}>
+                    Завтра
+                  </button>
+                  <button type="button" onClick={() => quickSet(7)}>
+                    {week.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' })}
+                  </button>
+                </div>
+
+                <div className="modal-time">
+                  <label>Время <span className='modal-time-required'>*</span></label>
+                  <div className="time-inputs">
+                    <input
+                      type="number"
+                      min="0"
+                      max="23"
+                      value={time.h}
+                      onChange={(e) => handleTimeChange('h', e.target.value)}
+                    />
+                    <input
+                      type="number"
+                      min="0"
+                      max="59"
+                      value={time.m}
+                      onChange={(e) => handleTimeChange('m', e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="modal-actions">
+                  <button type="button" onClick={() => { onChange(''); setTempDate(new Date()); setOpen(false) }}>
+                    Сбросить
+                  </button>
+                  <button type="button" onClick={apply}>
+                    Применить
                   </button>
                 </div>
               </div>
-
-              <table className="calendar-table">
-                <thead>
-                  <tr>
-                    {['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'].map((d) => (
-                      <th key={d}>{d}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {generateMonth(calendarDate).map((weekRow, wIdx) => (
-                    <tr key={wIdx}>
-                      {weekRow.map((day, dIdx) => {
-                        if (!day) return <td key={dIdx}></td>
-                        const isSelected =
-                          tempDate &&
-                          tempDate.toDateString() === day.toDateString()
-                        return (
-                          <td
-                            key={dIdx}
-                            className={isSelected ? 'selected' : ''}
-                            onClick={() => handleDayClick(day)}
-                          >
-                            {day.getDate()}
-                          </td>
-                        )
-                      })}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              <div className="modal-quick">
-                <button type="button" onClick={() => quickSet(0)}>
-                  Сегодня
-                </button>
-                <button type="button" onClick={() => quickSet(1)}>
-                  Завтра
-                </button>
-                <button type="button" onClick={() => quickSet(7)}>
-                  {formatDateHuman(week.toISOString().slice(0, 10))}
-                </button>
-              </div>
-
-              <div className="modal-actions">
-                <button type="button" onClick={() => setOpen(false)}>
-                  Закрыть
-                </button>
-                <button type="button" onClick={apply}>
-                  Применить
-                </button>
-              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
     </div>
@@ -296,6 +354,8 @@ function OnlineTable() {
   const [page, setPage] = useState(1)
   const [statusFilter, setStatusFilter] = useState('all')
   const [pageInput, setPageInput] = useState('1')
+
+  const filterCount = (sortBy !== 'popular' ? 1 : 0) + (vehicleFilter ? 1 : 0) + (selectedDate ? 1 : 0)
   const pageSize = 5
 
   const filteredShipments = useMemo(() => {
@@ -423,7 +483,6 @@ function OnlineTable() {
           <div className="shipments-header">
             <div className="shipments-header-text">
               <h2>Отправления</h2>
-              <p>Список ближайших рейсов с доступными местами для вашего груза</p>
             </div>
             <div className="shipments-header-right">
               <div className="shipments-status-tags">
@@ -451,20 +510,27 @@ function OnlineTable() {
                 ))}
               </div>
               <div className="shipments-header-controls">
+                <button
+                  type="button"
+                  className="shipments-filter-icon-btn"
+                  onClick={() => setFilterModalOpen(true)}
+                  aria-label="Фильтры"
+                >
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.5 3.5h15l-6 7v5l-3-1.5V10.5l-6-7z" fill="currentColor"/>
+                  </svg>
+                  {filterCount > 0 && (
+                    <span className="shipments-filter-badge">{filterCount}</span>
+                  )}
+                </button>
                 <DateFilter
                   value={selectedDate}
                   onChange={(val) => {
                     setSelectedDate(val)
                     setPage(1)
                   }}
+                  triggerLabel="Открыть расписание"
                 />
-                <button
-                  type="button"
-                  className="shipments-filter-btn"
-                  onClick={() => setFilterModalOpen(true)}
-                >
-                  Фильтры
-                </button>
               </div>
             </div>
           </div>
@@ -481,7 +547,7 @@ function OnlineTable() {
               <div>Статус</div>
             </div>
             {pageItems.map((s) => (
-              <div key={s.id} className="shipments-row">
+              <div key={s.id} className={`shipments-row${s.status === 'Закрыта' ? ' shipments-row--closed' : ''}`}>
                 <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
                 <div className="cell-vehicle">
                   <img src={vehicleIcon} alt="" className="cell-vehicle-icon" />

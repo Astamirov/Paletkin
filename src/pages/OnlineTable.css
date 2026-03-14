@@ -176,7 +176,8 @@
   border-radius: 999px;
   border: none;
   padding: 8px 14px;
-  background: #f3f4f6;
+  background: #F87F071A;
+  color: #EB7300;
   font-family: var(--font-inter-tight);
   font-size: 13px;
   cursor: pointer;
@@ -195,16 +196,85 @@
 
 .shipments-date-control label {
   font-family: var(--font-inter-tight);
-  font-size: 12px;
+  font-size: 16px;
+  color:  #050200;
+}
+.modal-time-required {
   color: #6b7280;
 }
-
 .shipments-date-control input[type='date'] {
   border-radius: 8px;
   border: 1px solid #e5e7eb;
   padding: 8px 10px;
   font-family: var(--font-inter-tight);
   font-size: 14px;
+}
+
+.shipments-filter-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: none;
+  background: #EDEDED;
+  color: #050200;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.shipments-filter-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #f87f07;
+  color: #ffffff;
+  font-family: var(--font-inter-tight);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.schedule-open-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  gap: 8px;
+  border: none;
+  background: #EDEDED;
+  color: #050200;
+  font-family: var(--font-inter-tight);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+}
+
+.schedule-open-btn svg {
+  color: #050200;
+  flex-shrink: 0;
+}
+
+.schedule-open-btn__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f87f07;
+  flex-shrink: 0;
+  margin-left: 2px;
 }
 
 .shipments-filter-btn {
@@ -229,7 +299,7 @@
 
 .shipments-row {
   display: grid;
-  grid-template-columns: 1.1fr 1.3fr 1.4fr 1.8fr 2.4fr 2.1fr 1.6fr 1.2fr;
+  grid-template-columns: 1.4fr 1.3fr 1.1fr 1.4fr 2.4fr 2.1fr 1.9fr 1.2fr;
   gap: 12px;
   padding: 14px 20px;
   align-items: center;
@@ -256,8 +326,16 @@
 
 .cell-deadline {
   font-family: var(--font-inter-tight);
+}
+
+.deadline-pill {
+  display: inline-block;
+  background: #f87f07;
+  color: #ffffff;
   font-weight: 600;
-  color: #f87f07;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
 }
 
 .cell-vehicle {
@@ -281,6 +359,7 @@
 
 .route-city {
   font-weight: 600;
+  color: #050200;
 }
 
 .route-stack {
@@ -330,7 +409,7 @@
 }
 
 .route-text > div:first-child {
-  color: #050200;
+  color: #9ca3af;
 }
 
 .route-text > div:last-child {
@@ -478,14 +557,29 @@
   color: #ffffff;
 }
 
+.shipments-row--closed {
+  opacity: 0.45;
+}
+
+.shipments-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  position: relative;
+}
+
 .shipments-pagination {
   display: flex;
   gap: 8px;
   align-items: center;
   justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
-
-.page-btn {
+.page-btn {  
   border-radius: 6px;
   border: 1px solid #e5e7eb;
   background: #ffffff;
@@ -499,14 +593,6 @@
   background: #f87f07;
   color: #ffffff;
   border-color: #f87f07;
-}
-
-.shipments-footer {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
 }
 
 .shipments-page-jump {
@@ -619,6 +705,17 @@
     font-weight: 600;
     line-height: 1.5;
   }
+
+  .shipments-footer {
+  justify-content: space-between;
+  position: ;
+}
+
+.shipments-pagination {
+  position: static;
+  left: auto;
+  transform: none;
+}
 
   /* Иконка грузовика */
   .cell-vehicle {
@@ -813,5 +910,58 @@
   .shipments-filter-btn {
     padding: 8px 14px;
     font-size: 13px;
+  }
+}
+
+.date-modal-overlay {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .date-modal-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 50;
+  }
+
+  .shipments-date-control .date-field {
+    position: static;
+  }
+
+  .shipments-date-control .date-modal {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    margin-top: 0;
+    z-index: 51;
+    animation: calDateSlideUp 0.3s ease forwards;
+  }
+
+  .shipments-date-control .modal-content {
+    border-radius: 20px 20px 0 0;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 -8px 32px rgba(5, 2, 0, 0.18);
+    animation: none;
+  }
+
+  .shipments-date-control .modal-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: normal;
+  }
+
+  /* Применить (last-child) — наверх, Сбросить (first-child) — вниз */
+  .shipments-date-control .modal-actions button:last-child {
+    order: -1;
+  }
+
+  @keyframes calDateSlideUp {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
   }
 }
