@@ -7,6 +7,11 @@ import OfferSection from '../components/OfferSection'
 import Breadcrumbs from '../components/Breadcrumbs'
 import arrowIcon from '../assets/image/icons/arrow.svg'
 import vehicleIcon from '../assets/image/cars/vehicle-image-container.png'
+import carKabluk from '../assets/image/cars/item-car5.png'
+import carFurgon from '../assets/image/cars/item-car4.png'
+import carGazel from '../assets/image/cars/item-car3.png'
+import carFura3 from '../assets/image/cars/item-car2.png'
+import carFura5 from '../assets/image/cars/item-car.png'
 
 const popularRoutes = [
   { id: 'all', label: 'Все' },
@@ -351,6 +356,7 @@ function OnlineTable() {
   const [filterModalOpen, setFilterModalOpen] = useState(false)
   const [sortBy, setSortBy] = useState('popular')
   const [vehicleFilter, setVehicleFilter] = useState(null)
+  const [cargoType, setCargoType] = useState('regular')
   const [page, setPage] = useState(1)
   const [statusFilter, setStatusFilter] = useState('all')
   const [pageInput, setPageInput] = useState('1')
@@ -692,7 +698,9 @@ function OnlineTable() {
                   { id: 'popular', label: 'Популярности' },
                   { id: 'few-seats', label: 'Мало мест' },
                   { id: 'many-seats', label: 'Много мест' },
-                  { id: 'soon', label: 'Ближайшая дата отправки' }
+                  { id: 'closed', label: 'Закрыт' },
+                  { id: 'soon', label: 'Ближайшая дата отправки' },
+                  { id: 'late', label: 'Дальняя дата отправки' }
                 ].map((opt) => (
                   <button
                     key={opt.id}
@@ -710,19 +718,48 @@ function OnlineTable() {
 
             <div className="filter-group">
               <h4>Тип авто</h4>
-              <div className="filter-chips">
-                {['Каблук', 'Газель 1,5 т', 'Фургон 3 т', 'Фура 5 т'].map((label) => (
+              <div className="filter-vehicles">
+                {[
+                  { id: 'Каблук', label: 'Каблук', img: carKabluk },
+                  { id: 'Фургон', label: 'Фургон', img: carFurgon },
+                  { id: 'Газель 1,5 т', label: 'Газель 1,5 т', img: carGazel },
+                  { id: 'Фура 3 т', label: 'Фура 3 т', img: carFura3 },
+                  { id: 'Фура 5 т', label: 'Фура 5 т', img: carFura5 }
+                ].map((v) => (
                   <button
-                    key={label}
+                    key={v.id}
                     type="button"
                     className={
-                      vehicleFilter === label ? 'filter-chip filter-chip--active' : 'filter-chip'
+                      vehicleFilter === v.id ? 'filter-vehicle filter-vehicle--active' : 'filter-vehicle'
                     }
                     onClick={() =>
-                      setVehicleFilter((prev) => (prev === label ? null : label))
+                      setVehicleFilter((prev) => (prev === v.id ? null : v.id))
                     }
                   >
-                    {label}
+                    <img src={v.img} alt={v.label} className="filter-vehicle-img" />
+                    <span>{v.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="filter-group">
+              <h4>Тип груза</h4>
+              <div className="filter-chips">
+                {[
+                  { id: 'regular', label: 'Обычный' },
+                  { id: 'fragile', label: 'Хрупкий' },
+                  { id: 'unknown', label: 'Не знаю' }
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    className={
+                      cargoType === opt.id ? 'filter-chip filter-chip--active' : 'filter-chip'
+                    }
+                    onClick={() => setCargoType(opt.id)}
+                  >
+                    {opt.label}
                   </button>
                 ))}
               </div>
@@ -731,21 +768,22 @@ function OnlineTable() {
             <div className="filter-actions">
               <button
                 type="button"
-                className="filter-reset"
-                onClick={() => {
-                  setSortBy('popular')
-                  setVehicleFilter(null)
-                  setSelectedDate('')
-                }}
-              >
-                Сбросить
-              </button>
-              <button
-                type="button"
                 className="filter-apply"
                 onClick={() => setFilterModalOpen(false)}
               >
                 Применить
+              </button>
+              <button
+                type="button"
+                className="filter-reset"
+                onClick={() => {
+                  setSortBy('popular')
+                  setVehicleFilter(null)
+                  setCargoType('regular')
+                  setSelectedDate('')
+                }}
+              >
+                Сбросить
               </button>
             </div>
           </div>
