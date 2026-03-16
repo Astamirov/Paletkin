@@ -1,3 +1,5 @@
+import linkIcon from '../assets/image/icons/link.svg'
+
 function DocumentsCtaSection() {
   return (
     <section className="bottom-ctas">
@@ -10,7 +12,8 @@ function DocumentsCtaSection() {
               свяжитесь с нашими специалистами
             </p>
             <a href="mailto:logistic@paletkin.pro" className="email-link">
-              logistic@paletkin.pro →
+              <span>logistic@paletkin.pro</span>
+              <img src={linkIcon} alt="" className="email-link__icon" aria-hidden="true" />
             </a>
           </div>
 

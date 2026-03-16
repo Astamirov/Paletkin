@@ -973,6 +973,22 @@
   display: none;
 }
 
+.shipments-date-control .date-field {
+  position: relative;
+}
+
+.shipments-date-control .date-modal {
+  left: auto;
+  right: 0;
+}
+
+@media (min-width: 481px) and (max-width: 960px) {
+  .shipments-date-control .date-modal {
+    left: 0;
+    right: auto;
+  }
+}
+
 @media (max-width: 480px) {
   .date-modal-overlay {
     display: block;
@@ -980,10 +996,6 @@
     inset: 0;
     background: rgba(0, 0, 0, 0.45);
     z-index: 50;
-  }
-
-  .shipments-date-control .date-field {
-    position: static;
   }
 
   .shipments-date-control .date-modal {
