@@ -9,30 +9,30 @@ const defaultMarketplaces = [
     warehouseGroups: [
       {
         label: 'Склады 1',
-        warehouses: ['Белые Столбы', 'Внуково', 'НевинномыссК', 'Обухово', 'Подольск', 'Рязань', 'Тула', 'Электросталь', 'Казань', 'Краснодар', 'Коледино'],
+        warehouses: ['Белые Столбы', 'Внуково', 'Невинномысск', 'Обухово', 'Подольск', 'Рязань', 'Тула', 'Электросталь', 'Казань', 'Краснодар', 'Коледино'],
         tariffs: [
-          { quantity: '1 Палет', price: '4200 P' },
-          { quantity: '2 Палет', price: '4200 P' },
-          { quantity: '3 Палет', price: '4200 P' },
-          { quantity: 'От 9 до 10 паллет', price: '4200 P' },
-          { quantity: 'От 11 до 15 паллет', price: '4200 P' }
+          { quantity: '1 Палет', price: '4200 ₽' },
+          { quantity: '2 Палет', price: '4200 ₽' },
+          { quantity: '3 Палет', price: '4200 ₽' },
+          { quantity: 'От 9 до 10 паллет', price: '4200 ₽' },
+          { quantity: 'От 11 до 15 паллет', price: '4200 ₽' }
         ]
       },
       {
         label: 'Склады 2',
         warehouses: ['Хабаровск', 'Новосибирск', 'Екатеринбург'],
         tariffs: [
-          { quantity: '1 Палет', price: '5800 P' },
-          { quantity: '2 Палет', price: '5500 P' },
-          { quantity: '3 Палет', price: '5200 P' }
+          { quantity: '1 Палет', price: '5800 ₽' },
+          { quantity: '2 Палет', price: '5500 ₽' },
+          { quantity: '3 Палет', price: '5200 ₽' }
         ]
       }
     ]
   },
-  { id: 'ozon', name: 'OZON', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Хоругвино', 'Пушкино', 'Тверь'], tariffs: [{ quantity: '1 Палет', price: '3900 P' }, { quantity: '2 Палет', price: '3700 P' }] }] },
-  { id: 'ym', name: 'Я.Маркет', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Софьино', 'Томилино'], tariffs: [{ quantity: '1 Палет', price: '4000 P' }] }] },
-  { id: 'lamoda', name: 'Lamoda', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Быково'], tariffs: [{ quantity: '1 Палет', price: '4500 P' }] }] },
-  { id: 'dm', name: 'Детский мир', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Котовск'], tariffs: [{ quantity: '1 Палет', price: '4100 P' }] }] },
+  { id: 'ozon', name: 'OZON', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Хоругвино', 'Пушкино', 'Тверь'], tariffs: [{ quantity: '1 Палет', price: '3900 ₽' }, { quantity: '2 Палет', price: '3700 ₽' }] }] },
+  { id: 'ym', name: 'Я.Маркет', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Софьино', 'Томилино'], tariffs: [{ quantity: '1 Палет', price: '4000 ₽' }] }] },
+  { id: 'lamoda', name: 'Lamoda', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Быково'], tariffs: [{ quantity: '1 Палет', price: '4500 ₽' }] }] },
+  { id: 'dm', name: 'Детский мир', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Котовск'], tariffs: [{ quantity: '1 Палет', price: '4100 ₽' }] }] },
   { id: 'magnit', name: 'Магнит маркет', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Краснодар'], tariffs: [{ quantity: '1 Палет', price: '3800 P' }] }] },
   { id: 'sber', name: 'СберМегаМаркет', warehouseGroups: [{ label: 'Склады 1', warehouses: ['Софьино'], tariffs: [{ quantity: '1 Палет', price: '4300 P' }] }] }
 ]

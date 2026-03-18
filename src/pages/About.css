@@ -130,7 +130,7 @@
   font-style: normal;
   line-height: 1;
   letter-spacing: -1.12px;
-  text-align: center;
+  text-align: left;
   color: #050200;
 }
 
@@ -389,27 +389,27 @@
 
 .specialist-name {
   font-family: var(--font-inter-tight);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 32px;
+  font-weight: 600;
   color: #050200;
   margin-bottom: 12px;
 }
 
 .specialist-job {
   font-family: var(--font-inter-tight);
-  font-size: 16px;
+  font-size: 18px;
   color: #353332;
 }
 
 .specialist-placeholder {
-  background-color: #ffffff;
+  background-color: #F5F5F5;
   background-image: none;
   justify-content: center;
 }
 
 .specialist-placeholder .specialist-info {
+  background-color: #F5F5F5;
   flex: 1;
-  width: 100%;
 }
 
 .specialist-info--center {
@@ -423,8 +423,8 @@
 
 .specialist-count {
   font-family: var(--font-tilda);
-  font-size: 72px;
-  font-weight: 700;
+  font-size: 56px;
+  font-weight: 600;
   color: #050200;
   margin-bottom: 16px;
 }
@@ -473,27 +473,27 @@
 .steps-timeline {
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
   position: relative;
   flex: 1;
   min-width: 0;
-  min-height: 1000px;
 }
 
 .steps-line {
   position: absolute;
   left: 13px;
-  top: 44px;
-  bottom: 44px;
-  width: 2px;
+  top: 0;
+  bottom: auto;
+  height: 0;
+  width: 1px;
   background: repeating-linear-gradient(
     to bottom,
-    #d1d5db 0,
-    #d1d5db 6px,
-    transparent 6px,
-    transparent 14px
+    rgba(5, 2, 0, 0.1) 0,
+    rgba(5, 2, 0, 0.1) 8px,
+    transparent 8px,
+    transparent 16px
   );
   border: none;
+  pointer-events: none;
 }
 
 .steps-item {
@@ -734,10 +734,8 @@ email-link:hover {
     gap: 32px !important;
   }
 
-  .steps-timeline {
-    min-height: auto;
-  }
 }
+
 
 @media (max-width: 960px) {
   .partner-about-title {
