@@ -15,7 +15,7 @@ import './App.css'
 
 function App() {
   return (
-    <Router>
+    <Router basename="/pltkn-demo">
       <div className="app">
         <Header />
         <main className="main-content">
