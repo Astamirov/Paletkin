@@ -81,8 +81,8 @@
 }
 
 .tab-btn:hover {
-  background: #ff9800;
-  color: #fff;
+  /* background: #ff9800;
+  color: #fff; */
 }
 
 /* Documents Grid */
@@ -183,11 +183,13 @@
 
 .learn-more-btn {
   display: inline-block;
-  background: var(--warning, #ff9800);
+  background: #F87F07;
   color: #fff;
-  padding: 10px 16px;
-  border-radius: 4px;
+  padding: 10px 24px;
+  border-radius: 8px;
   text-decoration: none;
+  line-height: 150%;
+  letter-spacing: -1px;
   font-weight: 500;
   font-size: 18px;
   transition: background 0.3s ease;
@@ -297,6 +299,8 @@
 .faq-answer-inner {
   color: #555;
   line-height: 1.6;
+  font-weight: 400;
+  font-family: var(--font-inter-tight);
 }
 
 
@@ -309,6 +313,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 30px;
+  padding-bottom: 60px;
 }
 
 .cta-card {

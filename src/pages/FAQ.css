@@ -5,6 +5,7 @@
 .faq-page .faq-grid {
     background: #f9f9f9 url('../assets/image/cta-vector/vector.svg') no-repeat left bottom;
     padding: 48px;
+    border-radius: 8px;
 }
 
 .faq-top {
@@ -34,17 +35,19 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-    align-items: flex-start;
+  align-items: flex-start;
 }
 
 /* Базовая капсула */
-.faq-top-item {
+.faq-top-items {
   padding: 10px 18px;
   border-radius: 999px;
   border-radius: 1000px;
+  white-space: nowrap;
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
   background-color: rgba(248, 127, 7, 0.1);
+  color: #eb7300;
   border: none;
   font-size: 14px;
   cursor: pointer;

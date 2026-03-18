@@ -631,9 +631,7 @@
   line-height: 1.2;
 }
 
-.footer-link-column li:first-child a {
-  font-weight: 600;
-}
+/* все ссылки в футере равнозначны, выделение первой убрано */
 
 .footer-legal a {
   height: 48px;

@@ -25,11 +25,47 @@ const stepsData = [
 
 function StepsSection() {
   const sectionRef = useRef(null)
+  const timelineRef = useRef(null)
+  const lineRef = useRef(null)
   const [visibleSteps, setVisibleSteps] = useState({})
+
+  const updateLine = () => {
+    const line = lineRef.current
+    const timeline = timelineRef.current
+    if (!line || !timeline) return
+
+    const markers = timeline.querySelectorAll('.steps-marker')
+    if (markers.length < 2) return
+
+    // Используем offsetTop вместо getBoundingClientRect,
+    // чтобы трансформы анимации (.steps-item translateY) не влияли на расчёт
+    const getOffsetFromTimeline = (el) => {
+      let top = 0
+      while (el && el !== timeline) {
+        top += el.offsetTop
+        el = el.offsetParent
+      }
+      return top
+    }
+
+    const firstCenter = getOffsetFromTimeline(markers[0]) + markers[0].offsetHeight / 2
+    const lastCenter =
+      getOffsetFromTimeline(markers[markers.length - 1]) +
+      markers[markers.length - 1].offsetHeight / 2
+
+    line.style.top = firstCenter + 'px'
+    line.style.height = lastCenter - firstCenter + 'px'
+    line.style.bottom = 'auto'
+  }
 
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
+
+    updateLine()
+
+    const resizeObserver = new ResizeObserver(updateLine)
+    resizeObserver.observe(section)
 
     const items = section.querySelectorAll('.steps-item')
     const observers = Array.from(items).map((el, i) => {
@@ -45,7 +81,10 @@ function StepsSection() {
       return obs
     })
 
-    return () => observers.forEach((obs) => obs.disconnect())
+    return () => {
+      resizeObserver.disconnect()
+      observers.forEach((obs) => obs.disconnect())
+    }
   }, [])
 
   const titleVisible = Object.keys(visibleSteps).length > 0
@@ -57,8 +96,8 @@ function StepsSection() {
           <h2 className={`steps-title ${titleVisible ? 'steps-title--visible' : ''}`}>
             Работа с нами проходит в 4 этапа
           </h2>
-          <div className="steps-timeline">
-            <div className="steps-line" />
+          <div ref={timelineRef} className="steps-timeline">
+            <div ref={lineRef} className="steps-line" />
             {stepsData.map((step, i) => (
               <div
                 key={i}

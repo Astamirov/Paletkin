@@ -24,11 +24,18 @@ const popularRoutes = [
   { id: 'msk-kaliningrad', from: 'Москва', to: 'Калининград' }
 ]
 
+//  { id: 'Каблук', label: 'Каблук', img: carKabluk },
+//                   { id: 'Фургон', label: 'Фургон', img: carFurgon },
+//                   { id: 'Газель 1,5 т', label: 'Газель 1,5 т', img: carGazel },
+//                   { id: 'Фура 3 т', label: 'Фура 3 т', img: carFura3 },
+//                   { id: 'Фура 5 т', label: 'Фура 5 т', img: carFura5 }
+
 const shipmentsMock = [
   {
     id: '2AD30X042',
     routeId: 'msk-spb',
     vehicle: 'Фургон',
+    img: carFurgon,
     deadline: '01:23:45:59',
     customer: 'ПКК EXPRESS',
     customerType: 'Логист. компания',
@@ -44,6 +51,7 @@ const shipmentsMock = [
     id: '4KHD9201',
     routeId: 'msk-kzn',
     vehicle: 'Фура 3 т',
+    img: carFura3,
     deadline: '15:32:59',
     customer: 'OZON',
     customerType: 'Маркетплейс',
@@ -59,6 +67,7 @@ const shipmentsMock = [
     id: 'R2D20877',
     routeId: 'spb-msk',
     vehicle: 'Фура 5 т',
+    img: carFura5,
     deadline: '23:45:59',
     customer: 'OZON',
     customerType: 'Маркетплейс',
@@ -74,6 +83,7 @@ const shipmentsMock = [
     id: 'BB79K2E2',
     routeId: 'msk-nn',
     vehicle: 'Фура 3 т',
+    img: carFura3,
     deadline: '00:00',
     customer: 'Я.Маркет',
     customerType: 'Маркетплейс',
@@ -89,6 +99,7 @@ const shipmentsMock = [
     id: 'M90L451P',
     routeId: 'msk-nn',
     vehicle: 'Газель 1,5 т',
+    img: carGazel,
     deadline: '00:00',
     customer: 'OZON',
     customerType: 'Маркетплейс',
@@ -550,13 +561,13 @@ function OnlineTable() {
               <div>Направление</div>
               <div>Уровень заполненности</div>
               <div>Дата отправки</div>
-              <div>Статус</div>
+              <div className='shipments-column-status'>Статус</div>
             </div>
             {pageItems.map((s) => (
               <div key={s.id} className={`shipments-row${s.status === 'Закрыт' ? ' shipments-row--closed' : ''}`}>
                 <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
                 <div className="cell-vehicle">
-                  <img src={vehicleIcon} alt="" className="cell-vehicle-icon" />
+                  <img src={s.img} alt="" className="cell-vehicle-icon" />
                   <span>{s.vehicle}</span>
                 </div>
                 <div className="cell-code">{s.id}</div>
@@ -583,7 +594,7 @@ function OnlineTable() {
                 </div>
                 <div className="cell-fill">{s.fillLevel}</div>
                 <div>{formatDateTimeHuman(s.dateTime)}</div>
-                <div>
+                <div className='cell-status'>
                   <span
                     className={`status-badge ${
                       s.status === 'Почти заполнен'
@@ -597,19 +608,29 @@ function OnlineTable() {
               </div>
             ))}
             {filteredShipments.length === 0 && (
-              <div className="shipments-empty">По выбранным фильтрам отправлений нет</div>
+              <div className="shipments-empty">
+                <div className="shipments-empty-icon">
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M48 8H16C11.6 8 8 11.6 8 16v32c0 4.4 3.6 8 8 8h32c4.4 0 8-3.6 8-8V16c0-4.4-3.6-8-8-8z" stroke="#D1D5DB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path d="M20 20h24M20 28h24M20 36h16" stroke="#D1D5DB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <p className="shipments-empty-text">По выбранным фильтрам отправлений нет</p>
+              </div>
             )}
           </div>
 
           <div className="shipments-footer">
+            <div className="shipments-footer-spacer" />
             <div className="shipments-pagination">
               <button
                 type="button"
-                className="page-btn"
-                disabled={currentPage === 1}
+                className="page-btn page-btn--prev"
+                // disabled={currentPage === 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
               >
-                Назад
+                <svg className="page-btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 15l-5-5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <span className="page-btn-label">Назад</span>
               </button>
               {Array.from({ length: totalPages }, (_, idx) => {
                 const pageNumber = idx + 1
@@ -630,13 +651,14 @@ function OnlineTable() {
               })}
               <button
                 type="button"
-                className="page-btn"
+                className="page-btn page-btn--next"
                 disabled={currentPage === totalPages}
                 onClick={() =>
                   setPage((p) => Math.min(totalPages, p + 1))
                 }
               >
-                Далее
+                <span className="page-btn-label">Далее</span>
+                <svg className="page-btn-arrow" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M8 5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </button>
             </div>
             <div className="shipments-page-jump">
@@ -648,9 +670,7 @@ function OnlineTable() {
                 value={pageInput}
                 onChange={(e) => setPageInput(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleJump(pageInput)
-                  }
+                  if (e.key === 'Enter') handleJump(pageInput)
                 }}
                 onBlur={() => handleJump(pageInput)}
               />

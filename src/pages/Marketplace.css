@@ -608,10 +608,11 @@
 }
 
 .scheme-tabs__item {
-  padding: 7px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
   font-family: var(--font-inter-tight);
-  font-size: 14px;
+  font-size: 18px;
+  line-height: 150%;
   font-weight: 500;
   color: #999;
   background: #e4e4e4;

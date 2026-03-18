@@ -35,7 +35,7 @@
 /* Slider */
 
 .blog-section-slider {
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   width: 100%;
   max-width: 100%;

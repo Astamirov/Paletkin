@@ -5,4 +5,5 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: '/pltkn-demo/',
   plugins: [react()],
+  base: '/pltkn-demo/',
 })
