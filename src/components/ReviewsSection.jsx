@@ -8,6 +8,9 @@ import ozon from '../assets/image/partners/review/ozon.svg'
 import avatar1 from '../assets/image/avatars/avatar1.png'
 import avatar2 from '../assets/image/avatars/avatar2.png'
 import avatar3 from '../assets/image/avatars/avatar3.png'
+
+import arrowLeft from '../assets/image/icons/arrow-left.svg'
+import arrowRight from '../assets/image/icons/arrow-right.svg'
 import SliderBase from './SliderBase'
 
 const reviewsData = [
@@ -59,14 +62,14 @@ function ReviewsSection() {
                       className="slider-btn prev"
                       disabled={step === 0}
                     >
-                      ❮
+                      <img src={arrowLeft} alt="Previous" />
                     </button>
                     <button
                       onClick={() => goTo(step + 1)}
                       className="slider-btn next"
                       disabled={step >= maxStep}
                     >
-                      ❯
+                      <img src={arrowRight} alt="Next" />
                     </button>
                   </div>
                 </div>

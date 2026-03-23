@@ -5,6 +5,8 @@ import gear from '../assets/image/different/gear.png'
 import van from '../assets/image/different/van.png'
 import box from '../assets/image/different/box.png'
 import folder from '../assets/image/different/folder.png'
+import arrowLeft from '../assets/image/icons/arrow-left.svg'
+import arrowRight from '../assets/image/icons/arrow-right.svg'
 import SliderBase from './SliderBase'
 
 const slidesData = [
@@ -46,14 +48,14 @@ function DifferentSection() {
                       className="slider-btn prev"
                       disabled={step === 0}
                     >
-                      ❮
+                      <img src={arrowLeft} alt="Previous" />
                     </button>
                     <button
                       onClick={() => goTo(step + 1)}
                       className="slider-btn next"
                       disabled={step >= maxStep}
                     >
-                      ❯
+                      <img src={arrowRight} alt="Next" />
                     </button>
                   </div>
                 </div>

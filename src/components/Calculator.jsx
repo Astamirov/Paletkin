@@ -8,6 +8,10 @@ import car3 from '../assets/image/cars/item-car3.png'
 import car4 from '../assets/image/cars/item-car4.png'
 import car5 from '../assets/image/cars/item-car5.png'
 
+import iconPlus from '../assets/image/icons/icon-plus.png'
+import iconMinus from '../assets/image/icons/icon-minus.png'
+
+
 // map marker images
 import defaultIconImg from '../assets/image/map/default.svg'
 import subpointIconImg from '../assets/image/map/subpoint.svg'
@@ -29,6 +33,7 @@ import fin_pallet from '../assets/image/pallet/fin-pallet.svg'
 import am_pallet from '../assets/image/pallet/amer-pallet.svg'
 
 import pen from '../assets/image/icons/pen.svg'
+import mapMarker from '../assets/image/map/vector.png'
 
 
 // import shared CTA form
@@ -562,15 +567,13 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
           routeCoords={routeData.coordinates}
         />
         <div className="map-hint">
+          <img src={mapMarker} alt="" className="map-hint-icon" />
           {routeData.distanceKm > 0 ? (
-            <>
-              <div>Расстояние: {routeData.distanceKm.toFixed(1)} км</div>
-              <div>В пути ≈ {formatDuration(routeData.durationMin)}</div>
-            </>
+            <span>Расстояние: {routeData.distanceKm.toFixed(1)} км · В пути ≈ {formatDuration(routeData.durationMin)}</span>
           ) : addingStop ? (
-            'Кликните, чтобы добавить дополнительную точку'
+            <span>Кликните, чтобы добавить дополнительную точку</span>
           ) : (
-            'Укажите точку на карте или в форме'
+            <span>Укажите точку на карте или в форме</span>
           )}
         </div>
         {/* overlay tools */}
@@ -589,6 +592,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
         <div className="zoom-controls-overlay">
           <button
             type="button"
+            title="Приблизить"
             onClick={() => {
               if (mapRef.current) {
                 mapRef.current.setZoom(mapRef.current.getZoom() + 1)
@@ -596,10 +600,11 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
               }
             }}
           >
-            +
+            <img src={iconPlus} alt="" className="iconPlus" />
           </button>
           <button
             type="button"
+            title="Отдалить"
             onClick={() => {
               if (mapRef.current) {
                 mapRef.current.setZoom(mapRef.current.getZoom() - 1)
@@ -607,7 +612,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
               }
             }}
           >
-            -
+            <img src={iconMinus} alt="" className="iconPlus" />
           </button>
           <span className="zoom-level">{zoomLevel * 10}%</span>
         </div>
@@ -1126,11 +1131,12 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
               <button
                   type="button"
                   className="manual-dims-btn"
-                  onClick={() => setManualDimensions(true)}
+                  onClick={() => setManualDimensions((prev) => !prev)}
                 >
                   Ввести габариты вручную
                   <img src={pen} alt="Edit" />
               </button>
+              {manualDimensions && (
               <div className="cargo-info">
                   <input className='field-input cargo-input' placeholder='Вес груза'
                     type="text"
@@ -1146,6 +1152,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                   />
                 
               </div>
+              )}
             </div>
           )}
 

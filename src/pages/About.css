@@ -293,7 +293,7 @@
 
 .specialist-item {
   position: relative;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   background-repeat: no-repeat;
   min-height: 430px;
@@ -301,6 +301,12 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  box-shadow: 0 0 0 2px transparent;
+  transition: box-shadow 0.6s;
+}
+
+.specialist-item:hover {
+  box-shadow: 0 0 0 2px #f87f07;
 }
 
 .specialist-slider {
@@ -462,7 +468,7 @@
   max-width: 40%;
   opacity: 0;
   transform: translateY(20px);
-  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.1s;
+  transition: opacity 0.6s ease 0.1s, transform 0.6s ease 0.6s;
 }
 
 .steps-title--visible {
@@ -605,6 +611,10 @@
   color: #353332;
   margin-bottom: 32px;
 }
+.offer-notice {
+  font-family: var(--font-inter-tight);
+  color: #898989;
+}
 email-link:hover {
   color: #f08000;
 }
@@ -612,6 +622,7 @@ email-link:hover {
 .order-offer-btn {
   background: var(--warning, #ff9800);
   color: #fff;
+  font-family: var(--font-inter-tight);
   padding: 12px 24px;
   border-radius: 4px;
   text-decoration: none;
@@ -642,8 +653,9 @@ email-link:hover {
   padding: 12px 16px;
   border: none;
   border-radius: 4px;
+  font-weight: 500;
   background: #e8e8e8;
-  font-size: 16px;
+  font-size: 18px;
   font-family: var(--font-inter-tight);
   color: #666;
   max-width: 370px;
@@ -661,6 +673,7 @@ email-link:hover {
 .offer-form .order-offer-btn {
   margin: 0;
   padding: 12px 32px;
+  font-size: 18px;
   white-space: nowrap;
 }
 

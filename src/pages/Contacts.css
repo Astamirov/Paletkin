@@ -17,7 +17,7 @@
 }
 
 .contacts-header p {
-  font-family: var(--font-inter-tigth);
+  font-family: var(--font-inter-tight);
   font-size: 18px;
   font-weight: normal;
   font-stretch: normal;
@@ -36,7 +36,7 @@
 }
 
 .contacts-item p{
-  font-family: var(--font-inter-tigth);
+  font-family: var(--font-inter-tight);
   font-size: 18px;
   line-height: 1.5;
   letter-spacing: -0.36px;
@@ -62,6 +62,34 @@
 
   vertical-align: middle;
 }
+.map-section-header {
+  margin-bottom: 24px;
+}
+
+.map-section-title {
+  font-family: var(--font-tilda);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1.12px;
+  color: #050200;
+  margin: 0 0 16px 0;
+}
+
+.map-address-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #FF9500;
+  color: #fff;
+  padding: 11px 30px;
+  border-radius: 100px;
+  font-family: var(--font-inter-tight);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .contacts-map-container {
   width: 100%;
   height: 500px;
@@ -78,49 +106,57 @@
 
 /* Map info block */
 .map-info-block {
+  display: flex;
   position: absolute;
   bottom: 20px;
   left: 20px;
   background: white;
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 8px;
+  padding: 24px;
+  align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  max-width: 250px;
+  /* max-width: 250px; */
   z-index: 400;
 }
 
 .info-block-header {
-  display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin: 0 0 12px 0;
+  margin-right: 24px;
+  /* align-items: center; */
+  /* margin: 0 0 12px 0; */
 }
 
 .info-block-header h3 {
   margin: 0;
-  font-size: 16px;
+  margin-bottom: 10px;
+  font-family: var(--font-inter-tight);
+  font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: #999;
+  white-space: nowrap;;
 }
 
 .distance {
-  font-size: 14px;
-  color: #999;
-  font-weight: 500;
+  font-size: 32px;
+  font-family: var(--font-tilda);
+  white-space: nowrap;;
+  font-weight: 600;
 }
 
 .route-button {
+  font-family: var(--font-inter-tight);
   width: 100%;
   padding: 10px 16px;
   background-color: #FF9500;
   color: white;
   border: none;
   border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  line-height: 150%;
+  font-size: 18px;
+  max-height: 48px;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  font-family: inherit;
 }
 
 .route-button:hover {
@@ -213,7 +249,7 @@
 }
 
 .work-title {
-  font-family: var(--font-inter-tigth);
+  font-family: var(--font-inter-tight);
   font-size: 18px;
   line-height: 1.5;
   letter-spacing: -0.36px;
@@ -240,9 +276,6 @@
   .contacts-header h2 {
     font-size: 48px;
   }
-  .contacts-header p {
-    font-size: 16px;
-  }
   .contacts-links {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -250,7 +283,7 @@
     gap: 48px;
   }
   .contacts-item a {
-    font-size: 38px;
+    font-size: 32px;
   }
   .work-info {
     font-size: 38px;
@@ -268,12 +301,12 @@
     gap: 16px;
   }
 
-  .contacts-header h2 {
-    font-size: 36px;
+  .map-section-title {
+    font-size: 48px;
   }
 
-  .contacts-header p {
-    font-size: 14px;
+  .contacts-header h2 {
+    font-size: 36px;
   }
 
   .contacts-links {
@@ -305,7 +338,7 @@
   }
 
   .work-info {
-    font-size: 36px;
+    font-size: 32px;
   }
 }
 
@@ -314,8 +347,17 @@
     padding: 32px 0;
   }
 
+  .info-block-header {
+    display: flex;
+    margin-bottom: 16px;
+  }
+
   .contacts-header h2 {
     font-size: 28px;
+  }
+
+  .map-section-title {
+    font-size: 32px;
   }
 
   .contacts-links {
@@ -324,8 +366,17 @@
     grid-template-columns: 1fr;
   }
 
+  .info-block-header h3,
+  .map-address-badge {
+    font-size: 16px;
+  }
+
+  .distance {
+    font-size: 24px;
+  }
+
   .contacts-item a {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .contacts-item p {
@@ -336,21 +387,28 @@
     height: 280px;
   }
 
+  .contacts-header p {
+    font-size: 16px;
+  }
+
   .map-info-block {
+    display: block;
+    text-align: center;
     bottom: 10px;
     left: 10px;
     right: 10px;
     max-width: none;
-    padding: 12px;
+    padding: 16px;
   }
 
   .route-button {
     padding: 8px 12px;
-    font-size: 13px;
+    font-size: 16px;
   }
 
   .work-info {
     font-size: 24px;
+    display: block;
   }
 }
 
@@ -359,6 +417,16 @@
     padding: 0;
   }
   .work-info {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .info-block-header {
+    margin-bottom: 12px;
+  }
+
+  .distance {
     font-size: 18px;
   }
 }

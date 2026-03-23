@@ -223,16 +223,16 @@
 .cars-name {
   margin-top: auto;
   font-family: var(--font-inter-tight);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   color: #050200;
   text-align: left;
 }
 
 .cars-price {
   font-family: var(--font-inter-tight);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 500;
   color: #050200;
   text-align: left;
 }

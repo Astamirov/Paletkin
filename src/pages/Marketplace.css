@@ -94,7 +94,7 @@
 .regular-supplies__market-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   margin-bottom: 14px;
 }
 

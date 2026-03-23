@@ -10,6 +10,11 @@
   height: 36px;
   width: auto;
   display: block;
+  transition: filter 0.2s ease;
+}
+
+.logo img:hover {
+  filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
 }
 
 .logo-compact {
@@ -52,9 +57,14 @@
 }
 
 .dropdown-toggle.active,
-.nav-link.active {
+.main-nav a.nav-link.active {
   color: #f87f07;
   border-color: transparent;
+  font-family: var(--font-inter-tight);
+}
+
+.main-nav a:not(.order-btn):hover {
+  color: #f87f07;
 }
 
 .dropdown-toggle:focus,
@@ -63,6 +73,7 @@
   box-shadow: none;
   border-color: transparent;
 }
+
 
 .has-dropdown .dropdown-toggle:hover {
   color: #f87f07;
@@ -303,9 +314,14 @@
 }
 
 .phone-icon {
-  width: 14px;
-  height: 14px;
+  width: 19px;
+  height: 19px;
   display: block;
+  transition: filter 0.2s ease;
+}
+
+.phone:hover .phone-icon {
+  filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
 }
 
 .order-btn {
@@ -322,6 +338,7 @@
 }
 
 .order-btn-text {
+  font-family: var(--font-inter-tight);
   display: inline;
 }
 
