@@ -5,6 +5,8 @@ import blogImg1 from '../assets/image/blog/img-container.png'
 import blogImg2 from '../assets/image/blog/img-container-1.png'
 import blogImg3 from '../assets/image/blog/img-container-2.png'
 import blogImg4 from '../assets/image/blog/img-container-3.png'
+import arrowLeft from '../assets/image/icons/arrow-left.svg'
+import arrowRight from '../assets/image/icons/arrow-right.svg'
 import SliderBase from './SliderBase'
 
 const defaultPosts = [
@@ -51,14 +53,14 @@ export default function BlogSection({
                 className="slider-btn prev"
                 disabled={step === 0}
               >
-                ❮
+                <img src={arrowLeft} alt="Previous" />
               </button>
               <button
                 onClick={() => goTo(step + 1)}
                 className="slider-btn next"
                 disabled={step >= maxStep}
               >
-                ❯
+                <img src={arrowRight} alt="Next" />
               </button>
             </div>
           </div>

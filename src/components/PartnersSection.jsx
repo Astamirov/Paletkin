@@ -11,22 +11,14 @@ const partnerLogos = [ozon, lamoda, megam, paletkin, sdek]
 function PartnersSection() {
   return (
     <section className="partners-section">
-      <div className="container">
-        <h2 className="partners-title">С нами работают лучшие</h2>
-        <div className="partners-band">
-          <div className="partners-track">
-            {[...partnerLogos, ...partnerLogos].map((logo, i) => (
-              <div key={i} className="partners-logo">
-                <img src={logo} alt="" />
-              </div>
-            ))}
-
-            {[...partnerLogos, ...partnerLogos].map((logo, i) => (
-              <div key={i} className="partners-logo">
-                <img src={logo} alt="" />
-              </div>
-            ))}
-          </div>
+      <h2 className="partners-title">С нами работают лучшие</h2>
+      <div className="partners-band">
+        <div className="partners-track">
+          {[...partnerLogos, ...partnerLogos, ...partnerLogos, ...partnerLogos].map((logo, i) => (
+            <div key={i} className="partners-logo">
+              <img src={logo} alt="" />
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,13 +1,25 @@
 import { useEffect } from 'react'
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 import './Contacts.css'
 
 import link from "../assets/image/icons/link.svg"
+import mapMarker from "../assets/image/map/vector.png"
+
 
 import OfferSection from '../components/OfferSection'
 import TopDesc from '../components/TopDesc'
 import Breadcrumbs from '../components/Breadcrumbs'
+
+function ResizeMap() {
+  const map = useMap()
+  useEffect(() => {
+    const timer = setTimeout(() => map.invalidateSize(), 100)
+    return () => clearTimeout(timer)
+  }, [map])
+  return null
+}
 
 
 function Contacts() {
@@ -86,6 +98,13 @@ function Contacts() {
               </a>
             </div>
           </div>
+          <div className="map-section-header">
+            <h2 className="map-section-title">Где мы находимся?</h2>
+            <div className="map-address-badge">
+              <img src={mapMarker} alt="mapMarker" />
+              <span>105118, г. Москва, ул. Вольная д. 25, офис 2027</span>
+            </div>
+          </div>
           <div className="contacts-map-container">
             <MapContainer 
               center={moscowPosition} 
@@ -93,6 +112,7 @@ function Contacts() {
               scrollWheelZoom={true}
               className="contacts-map"
             >
+              <ResizeMap />
               <TileLayer
                 attribution='&copy; <a href="https://www.tile.openstreetmap.org/copyright">OpenStreetMap</a>'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

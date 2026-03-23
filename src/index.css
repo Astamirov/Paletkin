@@ -126,7 +126,7 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font-family: var(--font-inter-tight);
 }
 
 /* Scrollbar Styling */
