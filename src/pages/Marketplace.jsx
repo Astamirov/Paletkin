@@ -553,10 +553,10 @@ function Marketplace() {
         </section>
       </div>
       <section className="marketplace-related-services">
-        <div className="container">
-          <SliderBase items={relatedServiceSlides}>
-            {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
-              <>
+        <SliderBase items={relatedServiceSlides}>
+          {({ step, maxStep, goTo, sliderRef, trackRef, trackStyle, swipeHandlers, progressRef, progressStyle, onProgressClick }) => (
+            <>
+              <div className="container">
                 <div className="marketplace-related-services__top">
                   <h2>Сопутствующие услуги</h2>
                   <div className="marketplace-related-services__buttons">
@@ -578,32 +578,34 @@ function Marketplace() {
                     </button>
                   </div>
                 </div>
+              </div>
 
-                <div className="marketplace-related-services__slider" ref={sliderRef}>
-                  <div
-                    className="marketplace-related-services__track"
-                    ref={trackRef}
-                    style={trackStyle}
-                    {...swipeHandlers}
-                  >
-                    {relatedServiceSlides.map((item) => (
-                      <article key={item.title} className="marketplace-related-services__card">
-                        {item.isPopular && (
-                          <span className="marketplace-related-services__popular">Популярное</span>
-                        )}
-                        <img
-                          src={item.icon}
-                          alt={item.title}
-                          className="marketplace-related-services__icon"
-                        />
-                        <h3>{item.title}</h3>
-                        <p>{item.description}</p>
-                        <button type="button">{item.buttonLabel}</button>
-                      </article>
-                    ))}
-                  </div>
+              <div className="marketplace-related-services__slider" ref={sliderRef}>
+                <div
+                  className="marketplace-related-services__track"
+                  ref={trackRef}
+                  style={trackStyle}
+                  {...swipeHandlers}
+                >
+                  {relatedServiceSlides.map((item) => (
+                    <article key={item.title} className="marketplace-related-services__card">
+                      {item.isPopular && (
+                        <span className="marketplace-related-services__popular">Популярное</span>
+                      )}
+                      <img
+                        src={item.icon}
+                        alt={item.title}
+                        className="marketplace-related-services__icon"
+                      />
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                      <button type="button">{item.buttonLabel}</button>
+                    </article>
+                  ))}
                 </div>
+              </div>
 
+              <div className="container">
                 <div className="slider-progress" onClick={onProgressClick}>
                   <div className="slider-progress-thumb" ref={progressRef} style={progressStyle} />
                 </div>
@@ -611,10 +613,10 @@ function Marketplace() {
                 <button type="button" className="marketplace-related-services__all-btn">
                   Смотреть все услуги
                 </button>
-              </>
-            )}
-          </SliderBase>
-        </div>
+              </div>
+            </>
+          )}
+        </SliderBase>
       </section>
 
       <div className="marketplace-tariff">

@@ -86,6 +86,7 @@ function Header() {
             <li>
               <Link to="/" className="logo">
                 <img src={logo} alt="Paletkin" className="logo-default" />
+                <img src={logo} alt="" className="logo-hover" aria-hidden="true" />
                 <img src={logoCompact} alt="Paletkin" className="logo-compact" />
               </Link>
             </li>
@@ -121,7 +122,10 @@ function Header() {
             <li>
               <div className="header-actions">
                 <a href="tel:+79933430444" className="phone">
-                  <img src={phoneIcon} alt="" className="phone-icon" />
+                  <span className="phone-icon-wrap">
+                    <img src={phoneIcon} alt="" className="phone-icon phone-icon-default" />
+                    <img src={phoneIcon} alt="" className="phone-icon phone-icon-hover" aria-hidden="true" />
+                  </span>
                   +7 (993) 343‑04‑44
                 </a>
                 <Link to="/checkout" className="order-btn">
@@ -153,13 +157,17 @@ function Header() {
               <ul>
                 {servicesMenuItems.map((item) => (
                   <li key={item.title}>
-                    <Link to={item.to} onClick={() => setMenuOpen(false)}>
+                    <NavLink
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      className={({ isActive }) => isActive ? 'active' : ''}
+                    >
                       <img src={item.icon} alt="" />
                       <div className="text">
                         <span className="title">{item.title}</span>
                         <span className="desc">{item.description}</span>
                       </div>
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
@@ -167,10 +175,10 @@ function Header() {
 
             <div className="featured-blocks">
               {featuredBlocks.map((block) => (
-                <Link
+                <NavLink
                   key={block.title}
                   to={block.to}
-                  className="featured-block"
+                  className={({ isActive }) => `featured-block${isActive ? ' featured-block--active' : ''}`}
                   onClick={() => setMenuOpen(false)}
                   style={{ backgroundImage: `url(${block.image})` }}
                 >
@@ -181,7 +189,7 @@ function Header() {
                   <span className="featured-arrow">
                     <span className="featured-arrow-icon" aria-hidden="true" />
                   </span>
-                </Link>
+                </NavLink>
               ))}
             </div>
           </div>

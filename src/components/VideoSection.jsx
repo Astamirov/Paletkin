@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './VideoSection.css'
 
 import logoPlaceholder from '../assets/image/logo/orange-logo.svg'
+import mediaButton from '../assets/image/icons/media-button.svg'
 
 
 
@@ -11,6 +12,8 @@ export default function VideoSection({
   extra = 'В этом видео рассказываем, как мы упаковываем товары по строгим регламентам площадок, как контролируем сохранность груза в пути и решаем спорные вопросы при приемке. Узнайте, кто стоит за доставкой ваших заказов и почему нам доверяют тысячи селлеров.',
   videoSrc = null
 }) {
+  const [playing, setPlaying] = useState(false)
+
   return (
     <section className="video-section">
       <div className="video-section-content">
@@ -20,13 +23,20 @@ export default function VideoSection({
           {extra && <p className="video-section-desc">{extra}</p>}
         </div>
         <div className="video-section-player">
-          {videoSrc ? (
-            <video controls className="video-section-video">
+          {playing && videoSrc ? (
+            <video controls autoPlay className="video-section-video">
               <source src={videoSrc} />
             </video>
           ) : (
-            <div className="video-section-placeholder">
-              <img src={logoPlaceholder} alt="Палеткин" />
+            <div
+              className="video-section-placeholder"
+              onClick={() => videoSrc && setPlaying(true)}
+              style={{ cursor: videoSrc ? 'pointer' : 'default' }}
+            >
+              <img src={logoPlaceholder} alt="Палеткин" className="video-placeholder-logo" />
+              <div className="video-overlay">
+                <img src={mediaButton} alt="" className="video-play-btn" />
+              </div>
             </div>
           )}
         </div>

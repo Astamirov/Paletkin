@@ -53,14 +53,46 @@
   letter-spacing: -1.12px;
   text-align: left;
   color: #050200;
+  text-decoration: none;
+  transition: color 0.25s ease;
 }
 
-.contacts-item a img {
+.contacts-item a:hover {
+  color: #f87f07;
+}
+
+.contacts-item__icon-wrap {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
   margin-left: 7px;
   margin-bottom: 17px;
-  padding: 12px;
+}
 
-  vertical-align: middle;
+.contacts-item__icon {
+  padding: 12px;
+  display: block;
+}
+
+.contacts-item__icon-default {
+  transition: opacity 0.25s ease;
+}
+
+.contacts-item a:hover .contacts-item__icon-default {
+  opacity: 0;
+}
+
+.contacts-item__icon-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.contacts-item a:hover .contacts-item__icon-hover {
+  opacity: 1;
 }
 .map-section-header {
   margin-bottom: 24px;
@@ -94,7 +126,6 @@
   width: 100%;
   height: 500px;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   position: relative;
 }
@@ -102,6 +133,47 @@
 .contacts-map {
   width: 100% !important;
   height: 100% !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Map entrance photo card */
+.map-entrance-card {
+  width: 464px;
+  height: 341px;
+  position: absolute;
+  bottom: -100px;
+  right: 0px;
+  background: white;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transform: rotate(5.7deg);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.map-entrance-label {
+  font-family: var(--font-inter-tight);
+  font-size: 18px;
+  font-weight: 500;
+  color: #888;
+  padding-left: 9px;
+}
+
+.map-entrance-img-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.map-entrance-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
 }
 
 /* Map info block */
