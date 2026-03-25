@@ -38,6 +38,7 @@ function Home() {
               <div className="home-banner__boxes-wrap">
                 <img src={boxes} alt="Коробки" className="home-banner__boxes" />
               </div>
+              <div className="home-banner__boxes-wrap"></div>
               <img src={logo3d} alt="Paletkin" className="home-banner__logo" />
             </div>
           </div>

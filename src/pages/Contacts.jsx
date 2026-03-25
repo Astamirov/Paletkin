@@ -6,6 +6,7 @@ import './Contacts.css'
 
 import link from "../assets/image/icons/link.svg"
 import mapMarker from "../assets/image/map/vector.png"
+import imgMap from "../assets/image/map/img-map.png"
 
 
 import OfferSection from '../components/OfferSection'
@@ -70,31 +71,46 @@ function Contacts() {
             <div className="contacts-item">
               <p>Номер телефона</p>
               <a href="tel:+79933430444">+7 (993) 343-04-44
-                <img src={link} alt="link" />
+                <span className="contacts-item__icon-wrap">
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-default" aria-hidden="true" />
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-hover" aria-hidden="true" />
+                </span>
               </a>
             </div>
             <div className="contacts-item">
               <p>Эл. почта</p>
               <a href="mailto:logistic@paletkin.pro">logistic@paletkin.pro
-                <img src={link} alt="link" />
+                <span className="contacts-item__icon-wrap">
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-default" aria-hidden="true" />
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-hover" aria-hidden="true" />
+                </span>
               </a>
             </div>
             <div className="contacts-item">
               <p>Telegram</p>
               <a href="https://t.me/Paletkin" target="_blank" rel="noopener noreferrer">@Paletkin
-                <img src={link} alt="link" />
+                <span className="contacts-item__icon-wrap">
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-default" aria-hidden="true" />
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-hover" aria-hidden="true" />
+                </span>
               </a>
             </div>
             <div className="contacts-item">
               <p>Telegram-новостник</p>
               <a href="mailto:logistic@paletkin.pro" target="_blank" rel="noopener noreferrer">logistic@paletkin.pro
-                <img src={link} alt="link" />
+                <span className="contacts-item__icon-wrap">
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-default" aria-hidden="true" />
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-hover" aria-hidden="true" />
+                </span>
               </a>
             </div>
             <div className="contacts-item">
               <p>Telegram-bot</p>
               <a href="https://t.me/Paletkin_bot" target="_blank" rel="noopener noreferrer">@Paletkin_bot
-                <img src={link} alt="link" />
+                <span className="contacts-item__icon-wrap">
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-default" aria-hidden="true" />
+                  <img src={link} alt="" className="contacts-item__icon contacts-item__icon-hover" aria-hidden="true" />
+                </span>
               </a>
             </div>
           </div>
@@ -133,6 +149,14 @@ function Contacts() {
                 <span className="distance">320 м</span>
               </div>
               <button className="route-button">Проложить маршрут</button>
+            </div>
+
+            <div className="map-entrance-card">
+              <span className="map-entrance-label">Фото входа</span>
+              <div className="map-entrance-img-wrap">
+                {/* Замените src на реальное фото входа */}
+                <img src={imgMap} alt="Фото входа" className="map-entrance-img" />
+              </div>
             </div>
           </div>
            <div className="work-time">

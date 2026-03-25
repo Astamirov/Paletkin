@@ -13,7 +13,10 @@ function DocumentsCtaSection() {
             </p>
             <a href="mailto:logistic@paletkin.pro" className="email-link">
               <span>logistic@paletkin.pro</span>
-              <img src={linkIcon} alt="" className="email-link__icon" aria-hidden="true" />
+              <span className="email-link__icon-wrap">
+                <img src={linkIcon} alt="" className="email-link__icon email-link__icon-default" aria-hidden="true" />
+                <img src={linkIcon} alt="" className="email-link__icon email-link__icon-hover" aria-hidden="true" />
+              </span>
             </a>
           </div>
 

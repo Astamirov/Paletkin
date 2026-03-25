@@ -81,8 +81,7 @@
 }
 
 .tab-btn:hover {
-  /* background: #ff9800;
-  color: #fff; */
+  background: #F87F0726;
 }
 
 /* Documents Grid */
@@ -383,15 +382,39 @@
   gap: 10px;
 }
 
-.email-link__icon {
+.email-link__icon-wrap {
+  position: relative;
+  display: inline-block;
   width: 13px;
   height: 13px;
   flex-shrink: 0;
-  transition: filter 0.3s ease;
 }
 
-.email-link:hover .email-link__icon {
-  filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
+.email-link__icon {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.email-link__icon-default {
+  transition: opacity 0.25s ease;
+}
+
+.email-link:hover .email-link__icon-default {
+  opacity: 0;
+}
+
+.email-link__icon-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: brightness(0) saturate(100%) invert(59%) sepia(60%) saturate(3697%) hue-rotate(359deg) brightness(99%) contrast(97%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.email-link:hover .email-link__icon-hover {
+  opacity: 1;
 }
 
 .email-link:hover {

@@ -1284,7 +1284,10 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
 
         <div className="payments">
           <div className="payment-options">
-            <div className="payment">
+            <div
+              className={`payment${paymentMethod === 'nds22' ? ' active' : ''}`}
+              onClick={() => setPaymentMethod('nds22')}
+            >
               <div className="payment-image">
                 <img src={nds22} alt="НДС 22%" />
               </div>
@@ -1294,7 +1297,10 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                 <div className="details">НДС 22%</div>
               </div>
             </div>
-            <div className="payment">
+            <div
+              className={`payment${paymentMethod === 'nds0' ? ' active' : ''}`}
+              onClick={() => setPaymentMethod('nds0')}
+            >
               <div className="payment-image">
                 <img src={nds0} alt="Без НДС" />
               </div>
@@ -1303,7 +1309,10 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
                 <div className="details">Без НДС</div>
               </div>
             </div>
-            <div className="payment">
+            <div
+              className={`payment${paymentMethod === 'cash' ? ' active' : ''}`}
+              onClick={() => setPaymentMethod('cash')}
+            >
               <div className="payment-image">
                 <img src={cash} alt="Наличные" />
               </div>

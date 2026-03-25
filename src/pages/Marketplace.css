@@ -605,6 +605,7 @@
   gap: 8px;
   background: #e4e4e4;
   border-radius: 1000px;
+  padding: 5px 6px;
 }
 
 .scheme-tabs__item {
@@ -786,6 +787,7 @@
 }
 
 .marketplace-related-services {
+  overflow: hidden;
 }
 
 .marketplace-related-services__top {
@@ -827,13 +829,17 @@
 }
 
 .marketplace-related-services__slider {
-  overflow: hidden;
+  overflow: visible;
+  width: 100%;
 }
 
 .marketplace-related-services__track {
   display: flex;
   gap: 12px;
   transition: transform 0.35s ease;
+  padding-left: 48px;
+  padding-right: 48px;
+  box-sizing: border-box;
 }
 
 
@@ -848,6 +854,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  border: 2px solid transparent;
+  transition: border-color 0.7s;
+}
+
+.marketplace-related-services__card:hover {
+  border-color: #f87f07;
 }
 
 .marketplace-related-services__popular {

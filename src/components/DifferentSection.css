@@ -130,12 +130,13 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   width: 580px;
   height: 363px;
+  border: 2px solid transparent;
+  transition: all 0.3s;
   flex-shrink: 0;
 }
 
 .different .feature-card:hover {
-  /* transform: translateY(-5px); */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  border-color: #f87f07;
 }
 
 .card-icon {
