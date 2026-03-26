@@ -114,7 +114,6 @@ a {
   text-decoration: none;
 }
 
-/* Изображения не выходят за ширину контейнера */
 .main-content img,
 .footer img {
   max-width: 100%;
