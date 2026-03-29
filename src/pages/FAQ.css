@@ -68,7 +68,7 @@
 
 @media (max-width: 1024px) {
   .faq-section {
-    padding: 32px 24px;
+    padding: 0;
   }
   .faq-page .faq-grid {
     padding: 32px 24px;
@@ -89,7 +89,7 @@
 /* 960px–768px */
 @media (max-width: 960px) {
   .faq-section {
-    padding: 28px 24px;
+    padding: 0;
   }
   .faq-page .faq-grid {
     padding: 28px 24px;

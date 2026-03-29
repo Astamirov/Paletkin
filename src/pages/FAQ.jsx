@@ -50,7 +50,7 @@ function FAQ() {
 
         </div>
         <FaqSection
-            title="Ответы на вопросы"
+            title="Общие вопросы"
             subtitle="Если вы все еще имеете вопросы о документах и сервисах"
           />
       </section>

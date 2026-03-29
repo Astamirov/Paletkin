@@ -131,9 +131,6 @@
   .service-all {
     padding: 80px 0;
   }
-  .service-all-body {
-    padding: 32px 24px;
-  }
   .service-body {
     gap: 12px;
   }
@@ -153,9 +150,6 @@
   }
   .service-all h2 {
   font-size: 32px;
-}
-  .service-all-body {
-    padding: 24px 16px;
   }
   .service-body-top {
     flex-direction: column;
@@ -181,13 +175,26 @@
   }
 }
 
+@media (max-width: 590px) {
+  .service-body {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .service-body-item {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 20px 16px;
+    gap: 16px;
+  }
+  .service-body-item img {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}
+
 /* 480px и уже: одна колонка, карточки на всю ширину */
 @media (max-width: 480px) {
   .service-all {
     padding: 40px 0;
-  }
-  .service-all-body {
-    padding: 20px 16px;
   }
   .service-body-top {
     margin-bottom: 20px;
@@ -202,5 +209,37 @@
   }
   .service-body-item img {
     height: 36px;
+  }
+  .service-item-text h3 {
+    font-size: 24px;
+  }
+  .service-item-text p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .service-all {
+    padding: 40px 0;
+  }
+  .service-body-top {
+    margin-bottom: 20px;
+  }
+  .service-body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .service-body-item {
+    padding: 12px;
+    gap: 16px;
+  }
+  .service-body-item img {
+    height: 36px;
+  }
+  .service-item-text h3 {
+    font-size: 18px;
+  }
+  .service-item-text p {
+    font-size: 16px;
   }
 }

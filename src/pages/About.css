@@ -130,7 +130,7 @@
   font-style: normal;
   line-height: 1;
   letter-spacing: -1.12px;
-  text-align: left;
+  text-align: center;
   color: #050200;
 }
 
@@ -559,7 +559,7 @@
   min-width: 0;
   display: flex;
   gap: 64px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .steps-heading {
@@ -620,7 +620,7 @@ email-link:hover {
 }
 
 .order-offer-btn {
-  background: var(--warning, #ff9800);
+  background: #f87f07;
   color: #fff;
   font-family: var(--font-inter-tight);
   padding: 12px 24px;
@@ -770,6 +770,9 @@ email-link:hover {
 }
 
 @media (max-width: 768px) {
+  .steps-timeline {
+    width: 100%;
+  }
   .different-buttons,
   .specialist-controls {
     display: none;
@@ -820,11 +823,16 @@ email-link:hover {
     margin-bottom: 56px;
   }
 
+  .steps-number {
+    font-size: 18px;
+  }
+
   .steps-heading {
     font-size: 20px;
   }
 
   .steps-text {
+    width: 190px;
     font-size: 15px;
   }
 
@@ -987,4 +995,9 @@ email-link:hover {
   }
 }
 
-
+@media (max-width: 360px) {
+  .steps-body {
+    flex-wrap: wrap;
+    gap: 0 !important;
+  }
+}

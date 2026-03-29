@@ -777,6 +777,7 @@
   padding: 12px 24px;
   border-radius: 1000px;
   border: none;
+  height: 48px;
   font-size: 18px;
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
@@ -818,7 +819,6 @@
   text-align: left;
   gap: 12px;
   flex: 1 1 200px;
-  min-width: 0;
   max-width: 240px;
   border: 2px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -1196,6 +1196,7 @@
   .calculator-component {
     flex-direction: column;
     gap: 32px;
+    padding: 32px;
   }
   .calc-map-wrapper {
     position: relative;
@@ -1254,7 +1255,6 @@
 
   .payment {
     flex: 1 1 auto;
-    min-width: 200px;
     max-width: 280px;
   }
 
@@ -1263,7 +1263,7 @@
   }
 
   .payment-text .details {
-    font-size: 20px;
+    font-size: 18px;
   }
 
   .payment-image {
@@ -1279,9 +1279,16 @@
     font-size: 48px;
     padding-bottom: 4px;
   }
-
-  
 }
+
+@media (max-width: 755px) {
+  .payment {
+    display: flex;
+    flex-direction: column;
+    flex: auto
+  }
+}
+
 
 @media (max-width: 650px) { 
   .calculator-cta-btn {

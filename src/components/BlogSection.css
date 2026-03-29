@@ -203,35 +203,41 @@
 
 /* Adaptive */
 
+@media (max-width: 980px) {
+  .blog-section-tg-btn {
+    font-size: 18px;
+  }
+}
+
 @media (max-width: 768px) {
   .blog-section-buttons {
     display: none;
   }
 
   .blog-section-title {
-    font-size: 32px;
+    font-size: 48px;
   }
 
   .blog-card {
-    width: 260px;
-  }
-
-  .blog-card-image {
-    height: 160px;
+    width: 414px;
   }
 
   .blog-card-title {
-    font-size: 20px;
+    font-size: 32px;
   }
 
   .blog-card-text {
-    font-size: 14px;
+    font-size: 18px;
   }
 }
 
 @media (max-width: 480px) {
   .blog-section {
     gap: 24px;
+  }
+
+  .blog-section-title {
+    font-size: 32px;
   }
 
   .blog-section-top {
@@ -241,6 +247,23 @@
   }
 
   .blog-card {
-    width: 240px;
+    width: 309px;
+    height: 378px;
+    gap: 12px;
+  }
+
+  .blog-card-title {
+    font-size: 24px;
+  }
+
+  .blog-card-text {
+    font-size: 16px;
+  }
+
+  .blog-section-tg-btn {
+    font-size: 16px;
+    width: 100%;
+    text-align: center;
+    font-weight: 500;
   }
 }

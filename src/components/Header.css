@@ -750,7 +750,7 @@
 @media (max-width: 480px) {
   .main-nav ul {
     gap: 8px;
-    padding: 8px 0;
+    padding: 16px 0;
   }
 
   .logo-default {
@@ -759,11 +759,15 @@
 
   .logo-compact {
     display: block !important;
-    height: 20px !important;
+    height: 36px !important;
+  }
+
+  .home-pupi {
+    gap: 24px !important;
   }
 
   .header-actions {
-    gap: 6px;
+    gap: 14px;
   }
 
   .header-actions .phone {

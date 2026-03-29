@@ -4,6 +4,7 @@ import './Footer.css'
 
 import logo from '../assets/image/logo/logo.svg';
 import big_logo from '../assets/image/logo/big-logo.svg';
+import logo_orange from '../assets/image/logo/orange-logo/logo-orange.svg';
 
 
 import icon_fb from '../assets/image/icons/social/fb.svg';
@@ -138,8 +139,10 @@ function Footer() {
       </div>
 
       {/* Logo Bottom */}
-      
-      <img src={big_logo} alt="Paletkin Logo" className="footer-logo-bottom"/>
+      <div className="footer-logo-bottom-wrap">
+        <img src={big_logo} alt="Paletkin Logo" className="footer-logo-bottom"/>
+        <img src={logo_orange} alt="Paletkin Logo" className="footer-logo-bottom-small"/>
+      </div>
       
     </div>
     </footer>

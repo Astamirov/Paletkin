@@ -187,7 +187,7 @@
   }
 
   .different .feature-card {    
-    width: 100%;
+    width: 414px;
     height: auto;
     min-height: 320px;
     padding: 32px 28px;
@@ -249,7 +249,7 @@
   }
 
   .different-title {
-    font-size: 28px;
+    font-size: 32px;
   }
 
   .different-cards {
@@ -263,6 +263,26 @@
   }
 
   .different-title {
-    font-size: 24px;
+    font-size: 32px;
   }
+
+  .different .feature-card {
+    width: 309px;
+    min-height: 233px;
+    padding: 22px 16px;
+  }
+
+  .different .card-image {
+    width: 71px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+    .different .feature-card {
+        min-height: 226px;
+    }
+    .different .feature-card h3 {
+      font-size: 18px;
+    }
 }
