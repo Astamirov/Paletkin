@@ -489,6 +489,12 @@
     display: block !important;
     height: 24px !important;
   }
+  .logo-hover {
+    display: none;
+  }
+  .logo:hover .logo-hover {
+    display: none;
+  }
 }
 
 @media (max-width: 960px) {
@@ -593,6 +599,13 @@
     display: none !important;
   }
 
+  .logo-hover {
+    display: block;
+  }
+  .logo:hover .logo-hover {
+    display: block;
+  }
+
   .header-actions {
     gap: 16px;
   }
@@ -641,7 +654,7 @@
     display: block;
   }
 
-  .mobile-menu-phone {
+  /* .mobile-menu-phone {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -650,7 +663,7 @@
     font-weight: 500;
     color: #050200;
     margin-bottom: 18px;
-  }
+  } */
 
   .mobile-nav-links {
     display: flex;
@@ -677,9 +690,9 @@
   }
 
   .mobile-menu .services-list ul {
-    display: flex;
+    display: grid;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 16px;
   }
 
   .mobile-menu .services-list li {
@@ -732,19 +745,6 @@
     font-size: 12px;
   }
 
-  .mobile-menu-order-btn {
-    display: block;
-    width: 100%;
-    margin-top: 16px;
-    text-align: center;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: #f87f07;
-    color: #fff;
-    font-family: var(--font-inter-tight);
-    font-size: 16px;
-    font-weight: 500;
-  }
 }
 
 @media (max-width: 480px) {
@@ -919,6 +919,20 @@
 
   .mobile-featured-blocks .featured-block p {
     font-size: 11px;
+  }
+  
+  .mobile-menu-order-btn {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    text-align: center;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f87f07;
+    color: #fff;
+    font-family: var(--font-inter-tight);
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .mobile-menu-order-btn {

@@ -8,11 +8,17 @@
     border-radius: 8px;
 }
 
+.faq-top_container {
+  background: #f9f9f9;
+  padding: 40px;
+}
+
 .faq-top {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
     width: 100%;
-    justify-content: space-between;
     padding: 32px;
+    gap: 40px;
     border-radius: 8px;
     background-color: #ededed;
 }
@@ -36,6 +42,7 @@
   flex-wrap: wrap;
   gap: 14px;
   align-items: flex-start;
+  align-content: flex-start;
 }
 
 /* Базовая капсула */
@@ -49,7 +56,7 @@
   background-color: rgba(248, 127, 7, 0.1);
   color: #eb7300;
   border: none;
-  font-size: 14px;
+  font-size: 16px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
@@ -68,16 +75,16 @@
 
 @media (max-width: 1024px) {
   .faq-section {
-    padding: 0;
+    padding: 15px;
   }
-  .faq-page .faq-grid {
+  /* .faq-page .faq-grid {
     padding: 32px 24px;
-  }
-  .faq-top {
+  } */
+  /* .faq-top {
     flex-direction: column;
     align-items: flex-start;
     padding: 24px;
-  }
+  } */
   .faq-top-left h2 {
     font-size: 40px;
   }
@@ -92,16 +99,22 @@
     padding: 0;
   }
   .faq-page .faq-grid {
-    padding: 28px 24px;
+    grid-template-columns: 1fr;
+    padding: 32px;
+    gap: 24px;
+  }
+  .faq-top_container {
+    padding: 32px;
   }
   .faq-top {
-    padding: 22px 20px;
+    grid-template-columns: 1fr;
+    padding: 24px;
   }
   .faq-top-left h2 {
-    font-size: 36px;
+    font-size: 56px;
   }
   .faq-top-left p {
-    font-size: 15px;
+    font-size: 18px;
   }
   .faq-top-right {
     gap: 10px;
@@ -116,18 +129,17 @@
   .faq-section {
     padding: 24px 16px;
   }
-  .faq-page .faq-grid {
-    padding: 24px 16px;
-  }
   .faq-top {
     padding: 20px 16px;
   }
+  .faq-intro h2,
   .faq-top-left h2 {
-    font-size: 28px;
+    font-size: 32px;
   }
   .faq-top-left p {
-    font-size: 14px;
+    font-size: 18px;
   }
+
   .faq-top-right {
     width: 100%;
   }
@@ -135,7 +147,10 @@
 
 @media (max-width: 480px) {
   .faq-top-left h2 {
-    font-size: 24px;
+    font-size: 32px;
+  }
+  .faq-top-left p {
+    font-size: 16px;
   }
   .faq-top-item {
     font-size: 13px;
@@ -143,5 +158,9 @@
   }
   .faq-section {
     padding: 24px 0;
+  }
+  .faq-top-items {
+    width: 100%;
+    text-align: center;
   }
 }

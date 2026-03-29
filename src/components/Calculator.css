@@ -71,7 +71,7 @@
   z-index: 1000;
 }
 .map-tools .add-stop-btn {
-  background: #FF9500;
+  background: #f87f07;
   border: none;
   color: white;
   padding: 12px 24px;
@@ -639,7 +639,7 @@
 .vehicle-carousel .vehicles {
   display: flex;
   overflow-x: auto;
-  padding-top: 24px;
+  /* padding-top: 24px; */
   gap: 16px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -647,6 +647,10 @@
 }
 .vehicle-carousel .vehicles::-webkit-scrollbar {
   display: none;
+}
+
+.vehicles {
+  padding-left: 0 !important;
 }
 
 .vehicle-card {
@@ -718,7 +722,7 @@
   background: transparent;
   height: 4px;
   
-  padding: 0 24px;
+  padding: 0;
 }
 
 .vehicle-slider-range:focus {
@@ -1181,6 +1185,11 @@
   background: #e67306;
 }
 
+.calc-map-cover,
+.calc-map-cover__btn {
+  display: none;
+}
+
 @media (max-width: 1280px) {
   .calc-map-wrapper {
     position: relative;
@@ -1279,6 +1288,10 @@
     font-size: 48px;
     padding-bottom: 4px;
   }
+  /* .vehicle-card {
+    min-width: 136px !important;
+    width: 136px !important;
+  } */
 }
 
 @media (max-width: 755px) {
@@ -1308,7 +1321,91 @@
     padding: 16px 12px;
   }
   .calc-map-wrapper {
-    height: 280px;
+    min-height: 188px;
+  }
+  .calc-map-cover__title,
+  .calc-map-cover__subtitle {
+    color: #050200;
+  }
+
+  /* Mobile map cover card */
+  .calc-map-cover {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    top: 0;
+    /* background: rgba(5, 2, 0, 0.35); */
+    border-radius: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    /* justify-content: flex-end; */
+    padding: 20px;
+    gap: 0;
+  }
+
+  .calc-map-cover__content {
+    /* display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px; */
+  }
+
+  .calc-map-cover__title {
+    font-size: 32px;
+    margin-bottom: 12px;
+    font-family: var(--font-tilda);
+    font-weight: 600;
+    /* font-family: var(--font-tilda);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.8px;
+    color: #fff;
+    margin: 0; */
+  }
+
+  .calc-map-cover__subtitle {
+    font-family: var(--font-inter-tight);
+    font-size: 16px;
+    line-height: 1.35;
+    margin: 0 0 16px;
+  }
+
+  .calc-map-cover__btn {
+    display: block;
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: 92%;
+    padding: 14px 0;
+    background: #f87f07;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: var(--font-inter-tight);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .calc-map-cover__btn:hover {
+    background: #e67306;
+  }
+
+  .map-tools .add-stop-btn,
+  .map-hint,
+  .zoom-controls-overlay {
+    display: none;
+  }
+
+  .calc-map-cover__icon {
+    width: 100px;
+    position: absolute;
+    right: 0;
+    top: 0;
   }
 
   .field-input {
@@ -1403,7 +1500,29 @@
   .form-header h2 {
     font-size: 32px;
     padding-bottom: 4px;
+  }
+  .payment-text .method {
+    font-size: 14px;
+  }
+  .vehicle-card {
+
+  }
+  
 }
+
+@media (max-width: 360px) {
+  .calc-map-cover__title {
+    width: min-content;
+  }
+  .calc-map-wrapper {
+    min-height: 288px !important;
+  }
+  .calc-map-2gis {
+    min-height: 288px !important;
+  }
+  .Map2GIS {
+    min-height: 288px !important;
+  }
 }
 
 @media (max-width: 320px) {

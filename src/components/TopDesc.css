@@ -46,7 +46,10 @@
 
 @media (max-width: 360px) {
     .top-text h1 {
-        font-size: 36px;
+        font-size: 32px;
+    }
+    .contacts-item p {
+        font-size: 16px;
     }
     .top-text p {
         font-size: 16px;

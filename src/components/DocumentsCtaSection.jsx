@@ -3,7 +3,7 @@ import linkIcon from '../assets/image/icons/link.svg'
 function DocumentsCtaSection() {
   return (
     <section className="bottom-ctas">
-      <div className="container">
+      <div className="bottom-ctas__container">
         <div className="cta-grid">
           <div className="cta-card left-card">
             <h3>Нужны другие документы?</h3>
