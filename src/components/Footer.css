@@ -295,14 +295,24 @@
 }
 
 /* Logo Bottom */
+.footer-logo-bottom-wrap {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 0;
+  /* big-logo.svg: 1792×239 → half height = 239/1792/2 × 100 ≈ 6.67% of width */
+  padding-bottom: 6.67%;
+  margin-top: 32px;
+}
+
 .footer-logo-bottom {
-  /* keep a little space above the image */
-  margin: 32px auto 0;
-  /* eliminate any default inline-image gap and bottom margin */
-  display: block;
-  margin-bottom: 0;
-  max-width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: auto;
+  margin: 0;
+  display: block;
 }
 
 
@@ -413,11 +423,8 @@
   .footer-newsletter {
     padding: 25px 15px;
   }
-  .footer-logo-bottom {
-    padding: 20px 15px;
-    /* ensure logo scales down on tiny devices */
-    max-width: 80%;
-    margin: 24px auto 0;
+  .footer-logo-bottom-wrap {
+    margin-top: 24px;
   }
 
   .footer-main {
@@ -427,10 +434,6 @@
   .footer-bottom {
     padding: 20px 15px;
     margin-top: 32px;
-  }
-
-  .footer-logo-bottom {
-    padding: 20px 15px;
   }
 
   .social-links {
@@ -647,7 +650,7 @@
   line-height: 1.2;
 }
 
-.footer-logo-bottom {
+.footer-logo-bottom-wrap {
   margin-top: 28px;
 }
 
@@ -730,7 +733,7 @@
   }
 
   .newsletter-content p {
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1.35;
   }
 
@@ -750,7 +753,7 @@
   }
 
   .footer-main {
-    padding-top: 24px;
+    padding-top: 0;
   }
 
   .footer-content {
@@ -787,6 +790,11 @@
   .footer-links-grid {
     grid-template-columns: 1fr 1fr;
     gap: 16px;
+    width: 100%;
+  }
+
+  .footer-bottom-content {
+    display: flex;
   }
 
   .footer-legal {
@@ -805,12 +813,18 @@
     font-size: 12px;
   }
 
-  .footer-logo-bottom {
+  .footer-logo-bottom-wrap {
     margin-top: 20px;
-    width: min(640px, 100%);
     margin-left: -10%;
-    max-width: none;
+    width: 110%;
+    padding-bottom: 7.34%; /* 6.67% / (1 - 0.1) adjusted for -10% margin */
   }
+}
+
+
+/* Hide small logo by default, show big logo */
+.footer-logo-bottom-small {
+  display: none;
 }
 
 @media (max-width: 480px) {
@@ -841,4 +855,27 @@
     max-width: 100%;
     width: 100%;
   }
+
+  .footer-logo-bottom {
+    display: none;
+  }
+
+  .footer-logo-bottom-wrap {
+    margin-left: 0;
+    width: 100%;
+    /* logo-orange: 154×154 square → half = 50% of width */
+    padding-bottom: 50%;
+  }
+
+  .footer-logo-bottom-small {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    filter: brightness(0) invert(1);
+  }
 }
+

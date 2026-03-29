@@ -7,6 +7,7 @@ import './Contacts.css'
 import link from "../assets/image/icons/link.svg"
 import mapMarker from "../assets/image/map/vector.png"
 import imgMap from "../assets/image/map/img-map.png"
+import imgEntranceMap from "../assets/image/map/img-entrance.png"
 
 
 import OfferSection from '../components/OfferSection'
@@ -154,7 +155,6 @@ function Contacts() {
             <div className="map-entrance-card">
               <span className="map-entrance-label">Фото входа</span>
               <div className="map-entrance-img-wrap">
-                {/* Замените src на реальное фото входа */}
                 <img src={imgMap} alt="Фото входа" className="map-entrance-img" />
               </div>
             </div>
@@ -163,6 +163,12 @@ function Contacts() {
               <div className="work-title">Время работы</div>
               <div className="work-info">
                 Пн-Сб: 9:00-18:00 <span>Вс: выходной</span>
+              </div>
+          </div>
+          <div className="block-map-entrance-card">
+              <h4 className="block-map-entrance-label">Фото входа</h4>
+              <div className="block-map-entrance-img-wrap">
+                <img src={imgEntranceMap} alt="Фото входа" className="block-map-entrance-img" />
               </div>
           </div>
         

@@ -53,9 +53,6 @@
 
 /* Адаптив DeliverySection */
 @media (max-width: 1024px) {
-  .delivery-section {
-    padding: 80px 0;
-  }
   .delivery-title {
     font-size: 40px;
   }
@@ -69,16 +66,12 @@
 }
 
 @media (max-width: 768px) {
-  .delivery-section {
-    padding: 56px 0;
-  }
   .delivery-title {
     font-size: 32px;
     text-align: center;
   }
   .delivery-subtitle {
     font-size: 14px;
-    margin-bottom: 32px;
   }
   .delivery-track {
     gap: 40px;
@@ -90,9 +83,6 @@
 }
 
 @media (max-width: 480px) {
-  .delivery-section {
-    padding: 40px 0;
-  }
   .delivery-title {
     font-size: 26px;
   }
@@ -102,5 +92,17 @@
   .delivery-logo img {
     height: 32px;
     max-width: 100px;
+  }
+}
+
+@media (max-width: 360px) {
+  .delivery-title {
+    text-align: center;
+  }
+  .delivery-section-text {
+    margin-bottom: 0;
+  }
+  .delivery-subtitle {
+    margin-bottom: 24px;
   }
 }

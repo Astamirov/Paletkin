@@ -194,7 +194,7 @@ function CarsSection() {
                             {cars.map((car) => (
                               <div
                                 key={car.id}
-                                className="cars-item cars-item--slide"
+                                className={`cars-item cars-item--slide${car.id === step ? ' cars-item--active' : ''}`}
                                 style={{ backgroundImage: `url(${car.bg})` }}
                               >
                                 <div className="cars-weight">{car.weight}</div>

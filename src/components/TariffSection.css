@@ -251,18 +251,9 @@
   }
 
   .tariff-section-header {
-    padding: 0 0 24px;
+    padding: 24px;
     gap: 20px;
     margin-bottom: 24px;
-  }
-
-  .tariff-section-title {
-    font-size: 44px;
-    letter-spacing: -0.88px;
-  }
-
-  .tariff-section-subtitle {
-    font-size: 17px;
   }
 
   .tariff-section-marketplaces {
@@ -286,7 +277,6 @@
   }
 
   .tariff-section-block-title {
-    font-size: 17px;
     margin-bottom: 12px;
   }
 
@@ -298,10 +288,6 @@
     padding: 20px 28px;
   }
 
-  .tariff-section-prices-col-title {
-    font-size: 15px;
-  }
-
   .tariff-section-prices-list {
     padding: 0 28px 24px;
   }
@@ -309,15 +295,11 @@
   .tariff-section-price-row {
     padding: 20px 0;
   }
-
-  .tariff-section-price-quantity {
-    font-size: 17px;
-  }
 }
 
 @media (max-width: 768px) {
   .tariff-section {
-    padding: 24px 0;
+    padding: 24px;
   }
 
   .tariff-section-inner {
@@ -326,16 +308,16 @@
   }
 
   .tariff-section-title {
-    font-size: 24px;
+    font-size: 48px;
   }
 
   .tariff-section-subtitle {
-    font-size: 14px;
+    font-size: 18px;
   }
 
   .tariff-section-marketplace-tag {
-    font-size: 13px;
-    padding: 8px 14px;
+    font-size: 16px;
+    padding: 8px 16px;
   }
 
   .tariff-section-prices-header {
@@ -350,15 +332,22 @@
     padding: 0 24px 20px;
   }
 
-  .tariff-section-block-title,
+  .tariff-section-block-title {
+    font-size: 18px;
+  }
+
   .tariff-section-prices-col-title {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .tariff-section-warehouse-tag,
   .tariff-section-price-quantity,
   .tariff-section-price-pill {
     font-size: 13px;
+  }
+
+  .tariff-section-price-quantity {
+    font-size: 18px;
   }
 
   .tariff-section-price-row {
@@ -368,23 +357,41 @@
 
 @media (max-width: 480px) {
   .tariff-section {
-    padding: 16px 0;
+    padding: 16px;
   }
   .tariff-section-header {
-    padding: 20px 16px;
+    padding: 16px;
     gap: 16px;
   }
   .tariff-section-title {
-    font-size: 20px;
+    font-size: 32px;
   }
-  .tariff-section-subtitle {
-    font-size: 13px;
-  }
-  .tariff-section-warehouses,
-  .tariff-section-prices-header {
-    padding: 16px;
+  .tariff-section-subtitle,
+  .tariff-section-block-title,
+  .tariff-section-price-quantity {
+    font-size: 16px;
   }
   .tariff-section-price-row {
     padding: 10px 0;
+  }
+
+  .tariff-section-prices-header,
+  .tariff-section-price-row {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 360px) {
+  .tariff-section-marketplaces {
+    display: grid;
+  }
+  
+  .tariff-section-prices-header,
+  .tariff-section-prices-list {
+    padding: 12px;
+  }
+  .tariff-section-price-pill .marketplace-tag {
+    font-weight: 500;
   }
 }

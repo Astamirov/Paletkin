@@ -18,7 +18,7 @@ function FAQ() {
     <div className="faq-page">
       <section className="faq-section">
         <div className="container">
-          <div className="faq-top">
+          {/* <div className="faq-top">
             <div className="faq-top-left">
               <h2>Ответы на вопросы</h2>
               <p>Всё, что нужно знать о доставке с Paletkin, в одном месте</p>
@@ -46,12 +46,13 @@ function FAQ() {
                 Решение проблем
               </div>
             </div>
-          </div>
+          </div> */}
 
         </div>
         <FaqSection
-            title="Ответы на вопросы"
+            title="Общие вопросы"
             subtitle="Если вы все еще имеете вопросы о документах и сервисах"
+            showTopContainer={true}
           />
       </section>
     </div>

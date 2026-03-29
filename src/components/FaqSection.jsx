@@ -6,7 +6,8 @@ function FaqSection({
   subtitle,
   linkTo,
   linkText,
-  className = ''
+  className = '',
+  showTopContainer = false
 }) {
   const [expandedIndex, setExpandedIndex] = useState(0)
 
@@ -39,6 +40,38 @@ function FaqSection({
 
   return (
     <section className={`faq-section ${className}`}>
+      {showTopContainer && <div className="faq-top_container">
+        <div className="faq-top">
+
+            <div className="faq-top-left">
+              <h2>Ответы на вопросы</h2>
+              <p>Всё, что нужно знать о доставке с Paletkin, в одном месте</p>
+            </div>
+            <div className="faq-top-right">
+              <div className="faq-top-items">
+                Общие вопросы
+              </div>
+              <div className="faq-top-items">
+                Доставка и сроки
+              </div>
+              <div className="faq-top-items">
+                Типы грузов
+              </div>
+              <div className="faq-top-items">
+                Цена и оплата
+              </div>
+              <div className="faq-top-items">
+                Страхование
+              </div>
+              <div className="faq-top-items">
+                Документация
+              </div>
+              <div className="faq-top-items">
+                Решение проблем
+              </div>
+        </div>
+            </div>
+      </div>}
       <div className="faq-grid">
         <div className="faq-intro">
           <h2>{title}</h2>

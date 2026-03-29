@@ -313,10 +313,10 @@
   .home-blocks-image {
     width: 76px;
     padding: 7px;
+    height: 76px;
   }
   .home-blocks-image img {
     max-width: 100%;
-    height: auto;
   }
   .home-blocks-text {
     font-size: 18px;
@@ -337,9 +337,9 @@
   .home-offer-text p {
     font-size: 16px;
   }
-  .home-offer-blocks {
+  /* .home-offer-blocks {
     grid-template-columns: 1fr;
-  }
+  } */
   .home-blocks-item {
     flex-direction: row;
   }
@@ -382,7 +382,7 @@
     height: 376px;
   }
   .home-banner {
-    flex-direction: column;
+    /* flex-direction: column; */
     justify-content: space-between;
     align-items: flex-start;
     gap: 0;
@@ -392,31 +392,34 @@
   }
   .home-banner__logo {
     position: absolute;
-    right: 0;
-    top: 0;
-    margin-left: auto;
-    max-width: 55%;
-    max-height: 55%;
-    width: auto;
+    right: -60px;
+    bottom: 0;
+    max-width: 65%;
+    max-height: 72%;
+    width: 249px;
     object-fit: contain;
-    object-position: right top;
+    object-position: right bottom;
     z-index: 1;
   }
   .home-banner__boxes-wrap {
-    align-self: flex-start;
-    max-width: 55%;
-    flex: 1;
-    min-height: 0;
+    align-self: flex-end;
+    max-width: 80%;
+    flex: 0 0 auto;
     display: flex;
-    align-items: flex-end;
-    transform: rotate(-4deg);
+    align-items: flex-start;
+    transform: rotate(-50deg);
     transform-origin: left bottom;
-    margin-right: -40px;
-    margin-bottom: 0;
-    z-index: 0;
+    margin-left: 56px;
+    margin-bottom: 40px;
+    z-index: 2;
   }
+
+  .home-offer-blocks {
+    grid-template-columns: 1fr;
+  }
+
   .home-banner__boxes {
-    max-height: 200px;
+    max-height: 220px;
     width: auto;
     object-fit: contain;
     object-position: left bottom;
@@ -443,7 +446,7 @@
   .home-blocks-text {
     font-size: 14px;
   }
-  .home-calculator,
+  /* .home-calculator,
   .home-services,
   .home-tariff,
   .home-video,
@@ -456,14 +459,13 @@
   .home-faq {
     padding-top: 32px;
     padding-bottom: 32px;
-  }
+  } */
 }
 
 /* 420px: поворот левой картинки усиливается */
-@media (max-width: 420px) {
+@media (max-width: 390px) {
   .home-banner__boxes-wrap {
-    transform: rotate(-8deg);
-    margin-right: -50px;
+    margin-bottom: 80px;
   }
 }
 
@@ -484,8 +486,8 @@
   }
   .home-banner__logo {
     position: absolute;
-    right: 0;
-    top: 0;
+    /* right: 0;
+    top: 0; */
     margin-left: auto;
     max-width: 58%;
     max-height: 50%;
@@ -495,24 +497,18 @@
     object-position: right top;
   }
   .home-banner__boxes-wrap {
-    overflow: hidden;
-    max-width: 50%;
-    align-self: flex-start;
     z-index: 1;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: flex-end;
-    transform: rotate(-12deg);
-    transform-origin: left bottom;
-    margin-right: -45px;
+    margin-left: 108px;
   }
   .home-banner__boxes {
     object-position: 35% bottom;
     max-height: 180px;
     width: auto;
-    min-width: 240%;
-    margin-left: -70%;
+    min-width: 100%;
+    margin-left: 0%;
+    margin-bottom: 20%;
+
+
     object-fit: contain;
   }
 }

@@ -146,7 +146,7 @@
 
 .car-descr {
   font-family: var(--font-inter-tight);
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.6;
   letter-spacing: -0.32px;
   color: #353332;
@@ -154,7 +154,7 @@
 
 .car-spec {
   display: flex;
-  gap: 40px;
+  gap: 32px;
   flex-wrap: wrap;
 }
 
@@ -164,6 +164,7 @@
   font-weight: 500;
   color: #353332;
   margin-bottom: 4px;
+  letter-spacing: -2%;
 }
 
 .car-spec-item p:last-child {
@@ -171,6 +172,7 @@
   font-size: 24px;
   font-weight: 500;
   color: #050200;
+  letter-spacing: -2%;
 }
 
 .cars-rigth {
@@ -202,10 +204,21 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.cars-item--slide {
+  background-color: #fff;
+  border-color: #e5e5e5;
+}
+
 .cars-item--active {
   background-color: #F87F0740;
   border-color: #f87f07;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cars-item:hover {
+  background-color: rgba(248, 127, 7, 0.15);
+  border-color: rgba(248, 127, 7, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .cars-weight {
@@ -239,39 +252,6 @@
 
 /* Адаптив */
 @media (max-width: 1024px) {
-  .cars {
-    padding: 96px 0;
-  }
-  .cars-text h2 {
-    font-size: 44px;
-  }
-  .cars-text p {
-    font-size: 17px;
-  }
-  .cars-title span:first-child {
-    font-size: 28px;
-  }
-  .cars-title span:last-child {
-    font-size: 15px;
-  }
-  .car-descr {
-    font-size: 15px;
-  }
-  .car-spec-item p:first-child {
-    font-size: 13px;
-  }
-  .car-spec-item p:last-child {
-    font-size: 15px;
-  }
-  .cars-weight {
-    font-size: 10px;
-  }
-  .cars-name {
-    font-size: 13px;
-  }
-  .cars-price {
-    font-size: 15px;
-  }
 
   .cars-view--grid {
     flex-direction: column;
@@ -284,7 +264,10 @@
 
 @media (max-width: 768px) {
   .cars {
-    padding: 64px 0;
+    padding: 0;
+  }
+  .cars-body {
+    padding: 24px;
   }
   .cars-text h2 {
     font-size: 32px;
@@ -293,21 +276,11 @@
   .cars-text p {
     font-size: 16px;
   }
-  .cars-title span:first-child {
-    font-size: 24px;
-  }
-  .cars-title span:last-child {
-    font-size: 14px;
-    padding: 6px 14px;
-  }
-  .car-descr {
-    font-size: 14px;
-  }
   .car-spec-item p:first-child {
-    font-size: 12px;
+    font-size: 16px;
   }
   .car-spec-item p:last-child {
-    font-size: 14px;
+    font-size: 22px;
   }
   .cars-left {
     padding: 0;
@@ -318,56 +291,82 @@
   .cars-main {
     padding: 16px 16px 0;
   }
-  .cars-weight {
+  /* .cars-weight {
     font-size: 10px;
-  }
-  .cars-name {
+  } */
+  /* .cars-name {
     font-size: 12px;
-  }
-  .cars-price {
+  } */
+  /* .cars-price {
     font-size: 14px;
-  }
+  } */
   .cars-item {
     min-width: 109px;
     max-width: 136px;
   }
 }
 
+@media (max-width: 600px) {
+  .cars-slider {
+    position: relative;
+  }
+  .cars-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -15px;
+    width: 110px;
+    height: 100%;
+    background: linear-gradient(to left, #f5f5f5 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .cars-item--active {
+    background-color: #F87F0740;
+    border-color: #f87f07;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+  
+}
+
 @media (max-width: 480px) {
   .cars {
-    padding: 40px 0;
-  }
-  .cars-text h2 {
-    font-size: 26px;
-    letter-spacing: -0.52px;
-  }
-  .cars-text p {
-    font-size: 15px;
+    padding: 0;
   }
   .cars-title span:first-child {
-    font-size: 20px;
+    font-size: 24px;
+    width: 100%;
+    text-align: left;
   }
   .cars-title span:last-child {
-    font-size: 13px;
-    padding: 6px 12px;
+    font-size: 14px;
+    width: 100%;
+    text-align: center;
+  }
+  .cars-title {
+    flex-direction: column-reverse;
   }
   .car-descr {
-    font-size: 13px;
+    font-size: 16px;
+  }
+  .car-spec {
+    display: grid;
+    gap: 12px;
   }
   .car-spec-item p:first-child {
-    font-size: 11px;
+    font-size: 14px;
   }
   .car-spec-item p:last-child {
-    font-size: 13px;
+    font-size: 16px;
   }
-  .cars-weight {
+  /* .cars-weight {
     font-size: 9px;
-  }
+  } */
   .cars-name {
-    font-size: 11px;
+    font-size: 16px;
   }
   .cars-price {
-    font-size: 13px;
+    font-size: 18px;
   }
 
   .cars-rigth {
@@ -387,4 +386,13 @@
     transition: transform 0.3s ease;
   }
 
+}
+
+@media (max-width: 360px) {
+  .cars-body {
+    padding: 16px;
+  }
+  .cars-item {
+    max-width: 109px;
+  }
 }

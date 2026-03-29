@@ -34,7 +34,7 @@ import am_pallet from '../assets/image/pallet/amer-pallet.svg'
 
 import pen from '../assets/image/icons/pen.svg'
 import mapMarker from '../assets/image/map/vector.png'
-
+import mapDefaultMarker from '../assets/image/map/default.svg'
 
 // import shared CTA form
 // import CtaFormBlock from './CtaFormBlock'
@@ -199,6 +199,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [addingStop, setAddingStop] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(10)
+  const [mapCoverVisible, setMapCoverVisible] = useState(true)
 
   // additional form state
   const [companyName, setCompanyName] = useState('')
@@ -557,6 +558,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
           style={{ width: '100%', height: '100%' }}
         />
         <Map2GIS
+          className='Map2GIS'
           containerId={mapContainerIdRef.current}
           mapRef={mapRef}
           center={defaultPosition}
@@ -576,6 +578,12 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
             <span>Укажите точку на карте или в форме</span>
           )}
         </div>
+        <div className='calc-map-cover'>
+          <h3 className="calc-map-cover__title">Открыть карту</h3>
+          <p className="calc-map-cover__subtitle">Укажите точку погрузки<br/>и отгрузки за пару секунд</p>
+          <img src={mapDefaultMarker} alt="" className="calc-map-cover__icon" />
+        </div>
+        
         {/* overlay tools */}
         <div className="map-tools">
           <button
@@ -588,7 +596,15 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
           >
             Указать доп. точку
           </button>
+          
         </div>
+        <button
+                type="button"
+                className="calc-map-cover__btn"
+                onClick={(e) => { e.stopPropagation(); setMapCoverVisible(false) }}
+              >
+                Открыть карту
+        </button>
         <div className="zoom-controls-overlay">
           <button
             type="button"
@@ -615,8 +631,7 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
             <img src={iconMinus} alt="" className="iconPlus" />
           </button>
           <span className="zoom-level">{zoomLevel * 10}%</span>
-        </div>
-      </div>
+        </div></div>
 
       <div className="calc-form-wrapper">
         <div className="form-header">

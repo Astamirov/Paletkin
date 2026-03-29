@@ -58,11 +58,8 @@
 }
 
 @media (max-width: 480px) {
-  .partners-section {
-    padding: 48px 0 64px;
-  }
   .partners-title {
-    font-size: 28px;
+    font-size: 16px;
     margin-bottom: 32px;
   }
   .partners-band {
