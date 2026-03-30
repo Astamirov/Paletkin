@@ -469,12 +469,10 @@
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 .cargo-type button:hover {
-  transform: scale(1.02);
 }
 .cargo-type button.active {
   background-color: #f87f07;
   color: #fff;
-  transform: scale(1.02);
 }
 
 .vehicle-carousel {
