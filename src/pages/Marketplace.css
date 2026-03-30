@@ -427,6 +427,7 @@
 .general-block {
   background: #f5f5f5 url('../assets/image/logo/logo-bg.png') no-repeat right top / auto 100%;
   padding: 48px;
+  overflow-x: clip;
 }
 
 .general-block-body {
@@ -519,7 +520,7 @@
 }
 
 .general-block-slider {
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   width: 100%;
   max-width: 100%;
@@ -538,7 +539,7 @@
 }
 
 .general-block-card-accent {
-  display: block;
+  display: none;
   width: 40px;
   height: 3px;
   background: #f87f07;
@@ -1464,6 +1465,7 @@
   .marketplace-schemes-block,
   .general-block {
     padding: 32px 20px;
+    overflow-x: clip;
   }
 
   .general-block-body {
@@ -1518,7 +1520,7 @@
   }
 
   .marketplace-delivery .delivery-section {
-    padding-bottom: 48px;
+    padding-bottom: 0;
   }
 
   .marketplace-sections {
@@ -1614,6 +1616,10 @@
 
 /* ≤480 */
 @media (max-width: 480px) {
+  .marketplace-delivery .delivery-subtitle {
+    margin-bottom: 0;
+    text-align-last: left;
+  }
   .marketplace-page {
     gap: 64px;
   }
@@ -1651,6 +1657,9 @@
   .regular-supplies__market-dot,
   .regular-supplies__market-count {
     font-size: 18px;
+  }
+  .marketplace-info-card__icon {
+    width: 38px;
   }
   .general-block-card img {
     height: 80px;
@@ -1739,7 +1748,7 @@
   }
 
   .focus-clients {
-    margin: 64px 0;
+    margin: 0 0;
   }
 
   .marketplace-card-block,
@@ -1750,7 +1759,8 @@
 
   .marketplace-info-card,
   .marketplace-media-card {
-    padding: 20px 16px;
+    padding: 12px;
+    gap: 12px;
   }
 
   .scheme-grid {
@@ -1762,6 +1772,13 @@
   }
   .focus-clients__badge {
     width: 37px;
+  }
+  .marketplace-info-card h3 {
+    margin-top: 5px;
+    margin-bottom: 0;
+  }
+  .marketplace-card-block {
+    padding: 0 !important;
   }
 }
 
@@ -1827,6 +1844,9 @@
     order: 3;
     align-self: stretch;
     width: 100%;
+  }
+  .delivery-logo-name {
+    font-size: 24px;
   }
 }
 

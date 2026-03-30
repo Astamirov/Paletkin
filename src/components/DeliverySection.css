@@ -44,11 +44,22 @@
 
 .delivery-logo {
   flex-shrink: 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  letter-spacing: -2%;
 }
 
 .delivery-logo img {
   height: 48px;
   object-fit: contain;
+}
+
+.delivery-logo-name {
+  font-size: 56px;
+  font-weight: 600;
+  font-family: var(--font-tilda);
+  color: #898989;
 }
 
 /* Адаптив DeliverySection */
@@ -62,6 +73,18 @@
   .delivery-logo img {
     height: 44px;
     max-width: 140px;
+  }
+}
+
+@media (max-width: 960px) {
+  .delivery-logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+  }
+  
+  .delivery-logo-name {
+    font-size: 32px;
   }
 }
 

@@ -799,7 +799,7 @@
   }
 
   .mobile-nav-links a {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .mobile-menu .services-list ul {
@@ -818,7 +818,7 @@
   }
 
   .mobile-menu .services-list .desc {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.2;
   }
 
@@ -837,7 +837,11 @@
   }
 
   .mobile-featured-blocks .featured-block p {
-    font-size: 11px;
+    font-size: 15px;
+  }
+  
+  .services-list a {
+    padding: 10px;
   }
 }
 
@@ -873,8 +877,17 @@
   }
 
   .mobile-menu-phone {
-    font-size: 12px;
-    margin-bottom: 12px;
+    display: flex;
+    gap: 10px;
+    font-size: 16px;
+    margin-bottom: 16px;
+    white-space: nowrap;
+  }
+
+  .mobile-menu-phone .phone-icon {
+    width: 19px;
+    height: 19px;
+
   }
 
   .header-actions .phone {
@@ -883,12 +896,12 @@
 
 
   .mobile-nav-links {
-    gap: 10px;
+    gap: 16px;
     margin-bottom: 12px;
   }
 
   .mobile-nav-links a {
-    font-size: 10px;
+    font-size: 16px;
   }
 
   .mobile-menu .services-list ul {
@@ -914,11 +927,11 @@
   }
 
   .mobile-featured-blocks .featured-block h3 {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .mobile-featured-blocks .featured-block p {
-    font-size: 11px;
+    font-size: 14px;
   }
   
   .mobile-menu-order-btn {

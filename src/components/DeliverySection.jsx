@@ -1,12 +1,21 @@
 import './DeliverySection.css'
 
 import yamrket from '../assets/image/delivery/yamrket.svg'
-import lamoda from '../assets/image/delivery/lamoda.png'
+import lamoda from '../assets/image/delivery/lamoda.svg'
 import megam from '../assets/image/delivery/sbermega.svg'
 import magnit from '../assets/image/delivery/magnit.svg'
 import detmir from '../assets/image/delivery/detmir.svg'
 
-const partnerLogos = [yamrket, lamoda, megam, magnit, detmir]
+const partnerLogos = [
+  { src: yamrket, name: 'Яндекс Маркет' },
+  { src: lamoda, name: 'Lamoda' },
+  { src: megam, name: 'СберМегаМаркет' },
+  { src: magnit, name: 'Магнит маркет' },
+  { src: detmir, name: 'Детский мир' },
+];
+
+const doubleLogos = [...partnerLogos, ...partnerLogos];
+
 
 
 
@@ -20,9 +29,23 @@ function DeliverySection({ title, subtitle, text_align='center' }) {
         </div>
         <div className="delivery-band">
           <div className="delivery-track">
-            {[...partnerLogos, ...partnerLogos].map((logo, i) => (
+            {doubleLogos.map((item, i) => (
+              <div key={i} className="delivery-logo">
+                <img src={item.src} alt={item.name} />
+                <span className="delivery-logo-name">{item.name}</span>
+              </div>
+            ))}
+            {doubleLogos.map((item, i) => (
+              <div key={i} className="delivery-logo">
+                <img src={item.src} alt={item.name} />
+                <span className="delivery-logo-name">{item.name}</span>
+              </div>
+            ))}
+
+            {/* {doubleLogos.map((logo, i) => (
               <div key={i} className="delivery-logo">
                 <img src={logo} alt="" />
+                
               </div>
             ))}
 
@@ -30,7 +53,7 @@ function DeliverySection({ title, subtitle, text_align='center' }) {
               <div key={i} className="delivery-logo">
                 <img src={logo} alt="" />
               </div>
-            ))}
+            ))} */}
           </div>
         </div>
       </div>
