@@ -544,7 +544,6 @@
 .pallet-card.active {
   border-color: rgba(248, 127, 7, 1);
   background: rgba(248, 127, 7, 0.25);
-  transform: scale(1.02);
 }
 .pallet-card .pallet-name {
   font-family: var(--font-inter-tight);
@@ -1335,8 +1334,10 @@
   .calc-map-cover {
     display: flex;
     position: absolute;
+    background: rgb(0 0 0 / 19%);
+    z-index: 0;
     inset: 0;
-    z-index: 10;
+    /* z-index: 10; */
     top: 0;
     /* background: rgba(5, 2, 0, 0.35); */
     border-radius: 12px;
