@@ -96,6 +96,7 @@
 }
 .service-item-text h3 {
   font-family: var(--font-tilda);
+  color: #050200;
   font-size: 32px;
   font-weight: 600;
   line-height: 1.2;
@@ -142,6 +143,9 @@
     height: 44px;
     margin-bottom: 0;
   }
+  .service-all-body {
+    padding: 24px !important;
+  }
 }
 
 @media (max-width: 768px) {
@@ -179,12 +183,12 @@
   .service-body {
     grid-template-columns: repeat(1, 1fr);
   }
-  .service-body-item {
+  /* .service-body-item {
     flex-direction: row;
     align-items: flex-start;
     padding: 20px 16px;
     gap: 16px;
-  }
+  } */
   .service-body-item img {
     margin-bottom: 0;
     flex-shrink: 0;
@@ -216,6 +220,9 @@
   .service-item-text p {
     font-size: 16px;
   }
+  .service-all-body {
+    padding: 16px !important;
+  }
 }
 
 @media (max-width: 360px) {
@@ -241,5 +248,8 @@
   }
   .service-item-text p {
     font-size: 16px;
+  }
+  .service-all-body {
+    padding: 12px !important;
   }
 }

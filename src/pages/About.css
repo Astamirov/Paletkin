@@ -864,11 +864,11 @@ email-link:hover {
   }
 
   .intro-section h1 {
-    font-size: 32px;
+    font-size: 48px;
   }
 
   .intro-section p {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .partner-about-title {
@@ -941,6 +941,10 @@ email-link:hover {
     gap: 64px;
   }
 
+  .partner-about-title img {
+    margin-bottom: -16px;
+  }
+
   .specialist-item,
   .specialist-placeholder {
     flex: 0 0 90%;
@@ -965,11 +969,7 @@ email-link:hover {
   }
 
   .intro-section {
-    padding: 40px 0;
-  }
-
-  .intro-section h1 {
-    font-size: 36px;
+    padding: 0;
   }
 
   .delivery-body img {
@@ -980,7 +980,7 @@ email-link:hover {
 
   .partner-about-content {
     flex-direction: column;
-    gap: 40px;
+    gap: 0;
   }
 
   .partner-about {

@@ -1317,6 +1317,9 @@
 }
 
 @media (max-width: 480px) {
+  .address-block {
+    padding: 16px;
+  }
   .calculator-component {
     padding: 16px 12px;
   }
@@ -1506,6 +1509,19 @@
   }
   .vehicle-card {
 
+  }
+  .pallet-selector {
+    min-height: 248px;
+  }
+  .cargo-type button {
+    padding: 6px 16px;
+  }
+  .pallet-card .pallet-coeff {
+    font-size: 20px;
+  }
+
+  .service-buttons button {
+    align-items: center;
   }
   
 }
