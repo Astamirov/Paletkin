@@ -16,6 +16,7 @@
   letter-spacing: -1.12px;
   color: #050200;
   margin: 0 0 12px;
+  text-align: left;
 }
 .delivery-subtitle {
   font-family: var(--font-inter-tight);

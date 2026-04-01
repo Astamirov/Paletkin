@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import './Breadcrumbs.css'
-import homeIcon from '../assets/image/icons/home.svg'
 import vectorIcon from '../assets/image/icons/vector.svg'
 
 /**
@@ -23,7 +22,7 @@ function Breadcrumbs({ items = [] }) {
             )}
             {isFirst ? (
               <Link to={item.to || '/'} className="breadcrumbs__link breadcrumbs__link--home">
-                <img src={homeIcon} alt="" className="breadcrumbs__home-icon" aria-hidden />
+                <span className="breadcrumbs__home-icon" aria-hidden />
                 <span>{item.label}</span>
               </Link>
             ) : isLast ? (

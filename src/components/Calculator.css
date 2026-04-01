@@ -30,6 +30,16 @@
   min-height: 100%;
 }
 
+.calc-map-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background-color: #dfe6e9;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: cover;
+}
+
 .map-hint {
   position: absolute;
   top: 24px;
@@ -202,6 +212,10 @@
   letter-spacing: -0.32px;
   color: #eb7300;
   cursor: pointer;
+}
+
+.address-city-tag:hover {
+  background: #F87F0726;
 }
 
 .field-input {
@@ -468,8 +482,6 @@
   white-space: nowrap;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
-.cargo-type button:hover {
-}
 .cargo-type button.active {
   background-color: #f87f07;
   color: #fff;
@@ -521,23 +533,30 @@
 .pallet-card {
   flex-shrink: 0;
   min-width: 164px;
+  position: relative;
+  width: 164px;
+  height: 197px;
   border: 1px solid;
   border-radius: 8px;
   background-color: rgba(5, 2, 0, 0.03);
-  padding-bottom: 12px;
-  padding-left: 12px;
+  padding: 0 0 12px 12px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   border-color: rgba(5, 2, 0, 0.03);
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
   cursor: pointer;
 }
-.pallet-card:hover {
-  /* transform: scale(1.02); */
-}
 .pallet-card img {
+  position: absolute;
+  top: 0;
   border-radius: 8px;
+  width: 80%;
+  height: 105px;
+  object-fit: contain;
+  object-position: right top;
+  display: block;
+  align-self: flex-end;
 }
 .pallet-card.active {
   border-color: rgba(248, 127, 7, 1);
@@ -546,25 +565,34 @@
 .pallet-card .pallet-name {
   font-family: var(--font-inter-tight);
   font-size: 18px;
+  line-height: 1.1;
   letter-spacing: -0.36px;
   text-align: left;
   color: #353332;
-  margin: 8px 0;
+  margin: 8px 0 6px;
 }
 .pallet-card .pallet-dims {
   font-family: var(--font-inter-tight);
   font-size: 14px;
+  line-height: 1.2;
   letter-spacing: -0.28px;
   text-align: left;
   color: #898989;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 
 }
 .pallet-card .pallet-coeff {
   font-family: var(--font-inter-tight);
   font-size: 24px;
+  line-height: 1;
   text-align: left;
   color: #050200;
+}
+
+.pallet-card-text {
+  display: flex;
+  flex-direction: column;
+  min-height: 74px;
 }
 .manual-dims-btn {
   background: none;
@@ -656,7 +684,7 @@
   min-width: 167px;
   height: 197px;
   padding: 14px;
-  border-radius: 16px;
+  border-radius: 8px;
   background-color: rgba(5, 2, 0, 0.03);
   background-position: left calc(100% - 62px);
   background-size: auto auto;
@@ -790,6 +818,7 @@
 }
 .service-buttons button:hover {
   /* transform: scale(1.03); */
+  background: #F87F0726;
   cursor: pointer;
 }
 .service-buttons button img {
@@ -802,12 +831,10 @@
   transform: scale(1.03);
 }
 .payment-options {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  justify-content: space-between;
+  width: 100%;
 }
 
 .payment {
@@ -819,8 +846,8 @@
   align-items: center;
   text-align: left;
   gap: 12px;
-  flex: 1 1 200px;
-  max-width: 240px;
+  width: 100%;
+  max-width: none;
   border: 2px solid transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
@@ -951,6 +978,10 @@
   justify-content: center;
   font-size: 16px;
   flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+.modal-nav-btn:hover {
+  background: #F87F0726;
 }
 .modal-header-right,
 .modal-header-left {
@@ -1018,6 +1049,10 @@
   color: #eb7300;
   font-size: 14px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.modal-quick button:hover {
+  background: #F87F0726;
 }
 .modal-time label {
   display: block;
@@ -1182,9 +1217,13 @@
   background: #e67306;
 }
 
-.calc-map-cover,
-.calc-map-cover__btn {
+.calc-map-cover {
   display: none;
+}
+
+.calc-map-cover--hidden {
+  display: none !important;
+  pointer-events: none;
 }
 
 @media (max-width: 1280px) {
@@ -1255,13 +1294,13 @@
   }
 
   .payment-options {
-    flex-direction: row;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .payment {
-    flex: 1 1 auto;
-    max-width: 280px;
+    padding: 10px;
+    gap: 8px;
   }
 
   .payment-text .method {
@@ -1273,12 +1312,12 @@
   }
 
   .payment-image {
-  min-width: 55px;
-  min-height: 55px;
-}
+    min-width: 55px;
+    min-height: 55px;
+  }
 
   .payment-image img {
-    width: 44px;
+    width: 36px;
   }
 
   .form-header h2 {
@@ -1290,15 +1329,6 @@
     width: 136px !important;
   } */
 }
-
-@media (max-width: 755px) {
-  .payment {
-    display: flex;
-    flex-direction: column;
-    flex: auto
-  }
-}
-
 
 @media (max-width: 650px) { 
   .calculator-cta-btn {
@@ -1319,78 +1349,120 @@
   }
   .calculator-component {
     padding: 16px 12px;
+    gap: 52px;
   }
   .calc-map-wrapper {
+    height: 188px;
     min-height: 188px;
+    max-height: 188px;
+  }
+
+  .calc-map-2gis,
+  .Map2GIS {
+    min-height: 188px !important;
+    height: 188px !important;
+    max-height: 188px !important;
+  }
+
+  .calc-map-preview {
+    background-position: center top;
+    background-size: 100% auto;
   }
   .calc-map-cover__title,
   .calc-map-cover__subtitle {
     color: #050200;
   }
 
-  /* Mobile map cover card */
+  /* Mobile map cover: компактная карточка поверх карты */
   .calc-map-cover {
     display: flex;
-    position: absolute;
-    background: rgb(0 0 0 / 19%);
-    z-index: 0;
-    inset: 0;
-    /* z-index: 10; */
-    top: 0;
-    /* background: rgba(5, 2, 0, 0.35); */
-    border-radius: 12px;
     flex-direction: column;
     align-items: stretch;
-    /* justify-content: flex-end; */
-    padding: 20px;
+    justify-content: flex-start;
     gap: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    z-index: 3;
+    border-radius: 8px;
+    padding: 16px;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: 0 2px 10px rgba(5, 2, 0, 0.1);
+    overflow: hidden;
   }
 
   .calc-map-cover__content {
-    /* display: flex;
+    width: 100%;
+    height: 188px;
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px; */
+    gap: 8px;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+  }
+
+  .calc-map-cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(239, 239, 239, 0.92) 0%,
+      rgba(239, 239, 239, 0.72) 44%,
+      rgba(239, 239, 239, 0.18) 76%,
+      rgba(239, 239, 239, 0) 100%
+    );
+    z-index: 0;
   }
 
   .calc-map-cover__title {
     font-size: 32px;
-    margin-bottom: 12px;
+    line-height: 1.1;
+    margin: 0;
     font-family: var(--font-tilda);
     font-weight: 600;
-    /* font-family: var(--font-tilda);
-    font-size: 40px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.8px;
-    color: #fff;
-    margin: 0; */
+    letter-spacing: -0.36px;
+    max-width: calc(100% - 68px);
   }
 
   .calc-map-cover__subtitle {
     font-family: var(--font-inter-tight);
     font-size: 16px;
     line-height: 1.35;
-    margin: 0 0 16px;
+    letter-spacing: -0.18px;
+    margin: 0;
+    color: #353332;
+    max-width: calc(100% - 68px);
   }
 
   .calc-map-cover__btn {
-    display: block;
-    position: absolute;
-    bottom: 12px;
-    left: 12px;
-    right: 12px;
-    width: 92%;
-    padding: 14px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 22px;
+    padding: 10px 24px;
     background: #f87f07;
     color: #fff;
     border: none;
     border-radius: 8px;
     font-family: var(--font-inter-tight);
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 500;
     cursor: pointer;
     transition: background 0.2s ease;
+    position: absolute;
+    bottom: 30px;
+    left: 0;
+    right: 16px;
   }
 
   .calc-map-cover__btn:hover {
@@ -1404,10 +1476,14 @@
   }
 
   .calc-map-cover__icon {
-    width: 100px;
+    width: 96px;
+    height: auto;
     position: absolute;
-    right: 0;
-    top: 0;
+    top: -6px;
+    right: -6px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .field-input {
@@ -1442,7 +1518,26 @@
   }
 
   .payment {
-    max-width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+
+  .payment-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .payment-image {
+    min-width: 55px;
+    min-height: 55px;
+    /* border-radius: 6px; */
+  }
+
+  .payment-image img {
+    width: 28px;
   }
   
   .modal-actions {
@@ -1504,10 +1599,13 @@
     padding-bottom: 4px;
   }
   .payment-text .method {
-    font-size: 14px;
+    font-size: 12px;
+    line-height: 1.2;
   }
-  .vehicle-card {
 
+  .payment-text .details {
+    font-size: 16px;
+    line-height: 1.2;
   }
   .pallet-selector {
     min-height: 248px;
@@ -1529,14 +1627,47 @@
   .calc-map-cover__title {
     width: min-content;
   }
+  
   .calc-map-wrapper {
-    min-height: 288px !important;
+    height: 216px !important;
+    min-height: 216px !important;
+    max-height: 216px !important;
   }
-  .calc-map-2gis {
-    min-height: 288px !important;
-  }
+  .calc-map-2gis,
   .Map2GIS {
-    min-height: 288px !important;
+    min-height: 216px !important;
+    height: 216px !important;
+    max-height: 216px !important;
+  }
+
+   .calc-map-cover__content {
+    height: 216px !important;
+   }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .payment {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 8px;
+  }
+
+  .payment-image img {
+    width: 30px;
+  }
+
+  .payment-text .method {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .payment-text .details {
+    font-size: 16px;
+    line-height: 1.2;
   }
 }
 

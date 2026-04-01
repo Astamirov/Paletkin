@@ -1,7 +1,5 @@
 import './About.css'
 
-import logo from '../assets/image/logo/orange-logo.svg'
-import patner from '../assets/image/icons/partner.svg'
 import deliveryFull from '../assets/image/delivery.png'
 import deliveryShort from '../assets/image/delivery-short.png'
 
@@ -81,12 +79,9 @@ function About() {
           <div className="partner-about-content">
             <div className="partner-about-text">
               <p className="partner-about-title">
-                Надёжный партнёр <br/> по транспортной и логистической доставке для <span className="highlight">B2B и маркетплейсов <br/> в России и СНГ</span>
-                <img src={patner} alt="partner-about Icon" />
+                Надёжный партнёр по транспортной и логистической доставке для{' '}
+                <span className="highlight">B2B и маркетплейсов в России и СНГ</span>
               </p>
-            </div>
-            <div className="partner-about-image">
-              <img src={logo} alt="Paletkin Logo" />
             </div>
           </div>
         </div>

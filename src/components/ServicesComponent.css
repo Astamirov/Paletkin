@@ -48,6 +48,10 @@
   letter-spacing: -0.32px;
   text-align: left;
   color: #eb7300;
+  transition: background-color 0.2s ease;
+}
+.service-body-top button:hover {
+  background: #F87F0726;
 }
 
 .service-body-top .active {

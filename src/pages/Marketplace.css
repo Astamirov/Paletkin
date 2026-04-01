@@ -722,8 +722,9 @@
 .marketplace-double-cta__card {
   min-height: 220px;
   max-height: 290px;
+  height: 290px;
   border-radius: 8px;
-  padding: 28px 28px 28px 32px;
+  padding: 28px 28px 0 32px;
   background-color: #f5f5f5;
   background-image: url('../assets/image/logo/logo-bg.png');
   background-repeat: no-repeat;
@@ -766,7 +767,10 @@
   object-fit: contain;
   object-position: right center;
   z-index: 1;
-  margin-bottom: 8px;
+}
+
+.marketplace-double-cta__card:last-child .marketplace-double-cta__card-img {
+  margin-bottom: -10px;
 }
 
 .marketplace-double-cta__card button {
@@ -1088,6 +1092,7 @@
   .marketplace-double-cta__card {
     min-height: 220px;
     max-height: 240px;
+    height: auto;
     padding: 24px 24px 28px;
   }
   .marketplace-double-cta__card h3 {
@@ -1095,6 +1100,8 @@
   }
   .marketplace-double-cta__card-img {
     height: 140px;
+    margin-bottom: 8px;
+    z-index: 0;
   }
 }
 

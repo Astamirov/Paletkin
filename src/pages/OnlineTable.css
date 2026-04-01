@@ -30,7 +30,9 @@
   padding: 48px;
   margin-bottom: 32px;
   background-color: #f5f5f5;
-  background: #f5f5f5 url("../assets/image/logo/logo-bg.png") no-repeat right top / 55% 100%;
+  background: #f5f5f5 url("../assets/image/logo/logo-bg.png") no-repeat right top / auto 10%;
+  background-size: auto 33%, 100% 100%;
+  background-position: right top, center;
   width: 100%;
 }
 
@@ -102,6 +104,7 @@
   margin: 0 17px;
 }
 
+.popular-route:not(.popular-route--active):hover,
 .popular-route--active {
   color: #f87f07;
 }
@@ -110,6 +113,7 @@
   white-space: nowrap;
 }
 
+.popular-route:not(.popular-route--active):hover span img,
 .popular-route--active span img {
   fill: #f87f07;
   filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
@@ -187,6 +191,11 @@
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.status-tag:not(.status-tag--active):hover {
+  background: #F87F0726;
 }
 
 .status-tag--active {
@@ -229,6 +238,7 @@
   justify-content: center;
   flex-shrink: 0;
   position: relative;
+  padding: 0;
 }
 
 .shipments-filter-badge {
@@ -577,6 +587,11 @@
   font-family: var(--font-inter-tight);
   font-size: 13px;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.filter-chip:hover {
+  background: #F87F0726;
 }
 
 .filter-chip--active {
@@ -1024,7 +1039,8 @@
 
   .online-table-popular {
     padding: 18px 14px;
-    background-size: 70% 100%;
+    background-size: auto 82%;
+    background-position: right center;
   }
 
   .popular-header h2 {
