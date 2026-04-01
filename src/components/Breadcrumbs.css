@@ -36,24 +36,24 @@
 }
 
 .breadcrumbs__link:hover {
-  color: #eb7300;
-}
-
-.breadcrumbs__link--home:hover .breadcrumbs__home-icon {
-  filter: brightness(0) saturate(100%) invert(59%) sepia(60%) saturate(3697%) hue-rotate(359deg) brightness(99%) contrast(97%);
+  color: #f87f07;
 }
 
 .breadcrumbs__link--home {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  transition: color 0.2s ease;
 }
 
 .breadcrumbs__home-icon {
   width: 20px;
   height: 19px;
   flex-shrink: 0;
-  transition: filter 0.2s;
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: url('../assets/image/icons/home.svg') no-repeat center / contain;
+  mask: url('../assets/image/icons/home.svg') no-repeat center / contain;
 }
 
 .breadcrumbs__current {
@@ -64,6 +64,6 @@
 /* Адаптив */
 @media (max-width: 768px) {
   .page__breadcrumbs {
-    padding: 20px 0 0;
+    padding: 20px 0;
   }
 }

@@ -35,6 +35,7 @@ import am_pallet from '../assets/image/pallet/amer-pallet.svg'
 import pen from '../assets/image/icons/pen.svg'
 import mapMarker from '../assets/image/map/vector.png'
 import mapDefaultMarker from '../assets/image/map/default.svg'
+import mapPreviewBg from '../assets/image/map/map-back-img.png'
 
 // import shared CTA form
 // import CtaFormBlock from './CtaFormBlock'
@@ -200,6 +201,9 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
   const [addingStop, setAddingStop] = useState(false)
   const [zoomLevel, setZoomLevel] = useState(10)
   const [mapCoverVisible, setMapCoverVisible] = useState(true)
+  const [isMobileMapPreview, setIsMobileMapPreview] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 480 : false
+  )
 
   // additional form state
   const [companyName, setCompanyName] = useState('')
@@ -255,6 +259,20 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
     durationMin: 0,
     coordinates: [],
   })
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (typeof window === 'undefined') return
+      setIsMobileMapPreview(window.innerWidth < 480)
+    }
+
+    handleResize()
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
 
   useEffect(() => {
     const coords = stops.map((s) => s.coords).filter(Boolean)
@@ -552,86 +570,122 @@ export default function CalculatorComponent({ mode = 'estimate' }) {
   return (
     <div className="calculator-component">
       <div className="calc-map-wrapper">
+        {mapCoverVisible && isMobileMapPreview ? (
+          <div
+            className="calc-map-preview"
+            style={{
+              backgroundImage: `linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)), url(${mapPreviewBg})`,
+            }}
+            aria-hidden
+          />
+        ) : (
+          <>
+            <div
+              id={mapContainerIdRef.current}
+              className="calc-map-2gis"
+              style={{ width: '100%', height: '100%' }}
+            />
+            <Map2GIS
+              className="Map2GIS"
+              containerId={mapContainerIdRef.current}
+              mapRef={mapRef}
+              center={defaultPosition}
+              zoom={10}
+              stops={stops}
+              onMapClick={handleMapClick}
+              markerIcons={markerIcons}
+              routeCoords={routeData.coordinates}
+            />
+            <div className="map-hint">
+              <img src={mapMarker} alt="" className="map-hint-icon" />
+              {routeData.distanceKm > 0 ? (
+                <span>Расстояние: {routeData.distanceKm.toFixed(1)} км · В пути ≈ {formatDuration(routeData.durationMin)}</span>
+              ) : addingStop ? (
+                <span>Кликните, чтобы добавить дополнительную точку</span>
+              ) : (
+                <span>Укажите точку на карте или в форме</span>
+              )}
+            </div>
+          </>
+        )}
         <div
-          id={mapContainerIdRef.current}
-          className="calc-map-2gis"
-          style={{ width: '100%', height: '100%' }}
-        />
-        <Map2GIS
-          className='Map2GIS'
-          containerId={mapContainerIdRef.current}
-          mapRef={mapRef}
-          center={defaultPosition}
-          zoom={10}
-          stops={stops}
-          onMapClick={handleMapClick}
-          markerIcons={markerIcons}
-          routeCoords={routeData.coordinates}
-        />
-        <div className="map-hint">
-          <img src={mapMarker} alt="" className="map-hint-icon" />
-          {routeData.distanceKm > 0 ? (
-            <span>Расстояние: {routeData.distanceKm.toFixed(1)} км · В пути ≈ {formatDuration(routeData.durationMin)}</span>
-          ) : addingStop ? (
-            <span>Кликните, чтобы добавить дополнительную точку</span>
-          ) : (
-            <span>Укажите точку на карте или в форме</span>
-          )}
+          className={`calc-map-cover${mapCoverVisible ? '' : ' calc-map-cover--hidden'}`}
+          aria-hidden={!mapCoverVisible}
+          style={
+            mapCoverVisible && isMobileMapPreview
+              ? {
+                  backgroundImage: `linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)), url(${mapPreviewBg})`,
+                  backgroundRepeat: 'no-repeat',
+                  backgroundPosition: 'center top',
+                  backgroundSize: '100% auto',
+                }
+              : undefined
+          }
+        >
+          <div className="calc-map-cover__content">
+            <h3 className="calc-map-cover__title">Открыть карту</h3>
+            <p className="calc-map-cover__subtitle">
+              Укажите точку погрузки и отгрузки за пару секунд
+            </p>
+            <button
+              type="button"
+              className="calc-map-cover__btn"
+              onClick={(e) => {
+                e.stopPropagation()
+                setMapCoverVisible(false)
+              }}
+            >
+              Открыть карту
+            </button>
+          </div>
+          <img src={mapDefaultMarker} alt="" className="calc-map-cover__icon" aria-hidden />
         </div>
-        <div className='calc-map-cover'>
-          <h3 className="calc-map-cover__title">Открыть карту</h3>
-          <p className="calc-map-cover__subtitle">Укажите точку погрузки<br/>и отгрузки за пару секунд</p>
-          <img src={mapDefaultMarker} alt="" className="calc-map-cover__icon" />
-        </div>
-        
+
         {/* overlay tools */}
-        <div className="map-tools">
-          <button
-            type="button"
-            className="add-stop-btn"
-            onClick={() => {
-              if (stops.length >= 5) return
-              setAddingStop(true)
-            }}
-          >
-            Указать доп. точку
-          </button>
-          
-        </div>
-        <button
+        {(!isMobileMapPreview || !mapCoverVisible) && (
+          <>
+            <div className="map-tools">
+              <button
                 type="button"
-                className="calc-map-cover__btn"
-                onClick={(e) => { e.stopPropagation(); setMapCoverVisible(false) }}
+                className="add-stop-btn"
+                onClick={() => {
+                  if (stops.length >= 5) return
+                  setAddingStop(true)
+                }}
               >
-                Открыть карту
-        </button>
-        <div className="zoom-controls-overlay">
-          <button
-            type="button"
-            title="Приблизить"
-            onClick={() => {
-              if (mapRef.current) {
-                mapRef.current.setZoom(mapRef.current.getZoom() + 1)
-                setZoomLevel(Math.round(mapRef.current.getZoom()))
-              }
-            }}
-          >
-            <img src={iconPlus} alt="" className="iconPlus" />
-          </button>
-          <button
-            type="button"
-            title="Отдалить"
-            onClick={() => {
-              if (mapRef.current) {
-                mapRef.current.setZoom(mapRef.current.getZoom() - 1)
-                setZoomLevel(Math.round(mapRef.current.getZoom()))
-              }
-            }}
-          >
-            <img src={iconMinus} alt="" className="iconPlus" />
-          </button>
-          <span className="zoom-level">{zoomLevel * 10}%</span>
-        </div></div>
+                Указать доп. точку
+              </button>
+            </div>
+            <div className="zoom-controls-overlay">
+              <button
+                type="button"
+                title="Приблизить"
+                onClick={() => {
+                  if (mapRef.current) {
+                    mapRef.current.setZoom(mapRef.current.getZoom() + 1)
+                    setZoomLevel(Math.round(mapRef.current.getZoom()))
+                  }
+                }}
+              >
+                <img src={iconPlus} alt="" className="iconPlus" />
+              </button>
+              <button
+                type="button"
+                title="Отдалить"
+                onClick={() => {
+                  if (mapRef.current) {
+                    mapRef.current.setZoom(mapRef.current.getZoom() - 1)
+                    setZoomLevel(Math.round(mapRef.current.getZoom()))
+                  }
+                }}
+              >
+                <img src={iconMinus} alt="" className="iconPlus" />
+              </button>
+              <span className="zoom-level">{zoomLevel * 10}%</span>
+            </div>
+          </>
+        )}
+      </div>
 
       <div className="calc-form-wrapper">
         <div className="form-header">

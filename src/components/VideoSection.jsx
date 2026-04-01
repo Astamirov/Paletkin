@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import './VideoSection.css'
 
-import logoPlaceholder from '../assets/image/logo/orange-logo.svg'
 import mediaButton from '../assets/image/icons/media-button.svg'
 
 
@@ -33,7 +32,6 @@ export default function VideoSection({
               onClick={() => videoSrc && setPlaying(true)}
               style={{ cursor: videoSrc ? 'pointer' : 'default' }}
             >
-              <img src={logoPlaceholder} alt="Палеткин" className="video-placeholder-logo" />
               <div className="video-overlay">
                 <img src={mediaButton} alt="" className="video-play-btn" />
               </div>

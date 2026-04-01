@@ -535,7 +535,7 @@
 
 @media (max-width: 480px) {
   .contacts {
-    padding: 0;
+    padding: 0 0 40px 0;
   }
   .work-info {
     font-size: 18px;

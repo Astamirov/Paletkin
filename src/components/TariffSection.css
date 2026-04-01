@@ -69,6 +69,10 @@
   white-space: nowrap;
 }
 
+.marketplace-tag:hover {
+  background: #F87F0726;
+}
+
 .tariff-section-marketplace-tag:hover {
   /* background: #ddd; */
 }
