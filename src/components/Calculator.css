@@ -229,7 +229,7 @@
 }
 
 .field-input {
-  padding: 12px;
+  padding: 10px 12px;
   border-radius: 8px;
   background-color: rgba(5, 2, 0, 0.03);
   border: none;
@@ -238,6 +238,12 @@
   min-width: 0;
   outline-color: #e07a00;
   caret-color: #e07a00;
+  transition: background-color 0.2s ease;
+  font-family: var(--font-inter-tight);
+}
+
+.field-input:hover {
+  background-color: #D8D8D8;
 }
 
 .field-input::placeholder {
