@@ -224,6 +224,7 @@
   color: #fff;
   border: none;
   font-size: 20px;
+  padding: 0;
 }
 
 .slider-btn:hover {
@@ -710,7 +711,7 @@ email-link:hover {
   }
 
   .delivery-title {
-    text-align: left;
+    text-align: center;
   }
 
   .delivery-idea {
