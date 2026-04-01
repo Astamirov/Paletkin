@@ -131,7 +131,7 @@
 }
 
 .zoom-controls-overlay button:active {
-  transform: scale(0.95);
+  /* transform: scale(0.95); */
 }
 
 .zoom-controls-overlay button svg {
