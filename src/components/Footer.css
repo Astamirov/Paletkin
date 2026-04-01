@@ -103,10 +103,20 @@
   backdrop-filter: blur(32px);
   background-color: rgba(255, 255, 255, 0.1);
   border: none;
+  transition: background-color 0.2s ease;
+}
+
+.newsletter-form input:hover {
+  background: rgba(255, 255, 255, 0.181);
+  cursor: pointer;
 }
 
 .newsletter-form input::placeholder {
   color: #F9E2CB;
+}
+
+.newsletter-form input:focus-visible {
+  outline-color: #fff;
 }
 
 .newsletter-form button {

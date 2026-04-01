@@ -442,10 +442,6 @@
   transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
-.calendar-btn:hover {
-  transform: scale(1.05);
-}
-
 .calendar-btn img {
   padding: 3px;
   line-height: 0;
@@ -459,27 +455,30 @@
 }
 
 .quick-dates button {
-  padding: 16px;
+  padding: 8px 18px;
   border-radius: 1000px;
   -webkit-backdrop-filter: blur(32px);
   backdrop-filter: blur(32px);
   background-color: rgba(248, 127, 7, 0.1);
-  line-height: 0;
+  line-height: 1.2;
   border: none;
   font-family: var(--font-inter-tight);
   color: #eb7300;
   font-size: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
 }
 
 .quick-dates button:hover {
-  transform: scale(1.05);
+  background: #F87F0726;
+  cursor: pointer;
 }
 
 .quick-dates .active {
   background-color: #f87f07;
   color: #fff;
-  transform: scale(1.05);
+  /* transform: scale(1.05); */
 }
 
 .transportation {
@@ -581,6 +580,10 @@
   border-color: rgba(5, 2, 0, 0.03);
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
   cursor: pointer;
+}
+
+.pallet-card:not(.pallet-card.active):hover {
+  background-color: #F87F0726;
 }
 
 .pallet-card img {
@@ -741,6 +744,10 @@
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vehicle-card:not(.vehicle-card--active):hover {
+  background-color: #F87F0726;
 }
 
 .vehicle-card--active {
@@ -1606,6 +1613,9 @@
   .quick-dates button {
     padding: 10px 14px;
     font-size: 14px;
+    white-space: nowrap;
+    min-width: fit-content;
+    flex: 0 0 auto;
   }
 
   .service-buttons button {

@@ -79,9 +79,8 @@
   color: #fff;
 }
 
-.tab-btn:hover {
-  background: #f87f07;
-  color: #fff;
+.tab-btn:not(.tab-btn.active):hover {
+  background: #F87F0726;
 }
 
 /* Documents Grid */
@@ -461,6 +460,12 @@
   font-family: var(--font-inter-tight);
   color: #666;
   max-width: 370px;
+  transition: background-color 0.2s ease;
+}
+
+.cta-input:hover {
+  background: #D8D8D8;
+  cursor: pointer;
 }
 
 .cta-input::placeholder {

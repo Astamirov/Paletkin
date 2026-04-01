@@ -653,6 +653,12 @@ email-link:hover {
   font-family: var(--font-inter-tight);
   color: #666;
   max-width: 370px;
+  transition: background-color 0.2s ease;
+}
+
+.offer-input:hover {
+  background: #D8D8D8;
+  cursor: pointer;
 }
 
 .offer-input::placeholder {
