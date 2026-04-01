@@ -1,15 +1,15 @@
-
 .faq-section {
-    /* padding: 48px; */
+  /* padding: 48px; */
 }
+
 .faq-page .faq-grid {
-    background: #f9f9f9 url('../assets/image/cta-vector/vector.svg') no-repeat left bottom;
-    padding: 48px;
-    border-radius: 8px;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 40px;
-    align-items: start;
+  background: #f9f9f9 url('../assets/image/cta-vector/vector.svg') no-repeat left bottom;
+  padding: 48px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+  align-items: start;
 }
 
 .faq-top_container {
@@ -21,28 +21,28 @@
 }
 
 .faq-top {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    width: 100%;
-    padding: 32px;
-    gap: 40px;
-    border-radius: 8px;
-    background-color: #ededed;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  width: 100%;
+  padding: 32px;
+  gap: 40px;
+  border-radius: 8px;
+  background-color: #ededed;
+  align-items: start;
 }
 
 .faq-top-left h2 {
-    font-family: var(--font-tilda);
-    font-size: 56px;
-    font-weight: 600;
+  font-family: var(--font-tilda);
+  font-size: 56px;
+  font-weight: 600;
 }
 
 .faq-top-left p {
-    font-family: var(--font-inter-tight);
-    font-size: 18px;
-    color: #353332;
-    line-height: 1.6;
-    margin-top: 12px;
+  font-family: var(--font-inter-tight);
+  font-size: 18px;
+  color: #353332;
+  line-height: 1.6;
+  margin-top: 12px;
 }
 
 .faq-top-right {
@@ -88,6 +88,7 @@
   .faq-section {
     /* padding: 15px; */
   }
+
   /* .faq-page .faq-grid {
     padding: 32px 24px;
   } */
@@ -99,6 +100,7 @@
   .faq-top-left h2 {
     font-size: 40px;
   }
+
   .faq-top-left p {
     font-size: 16px;
   }
@@ -109,27 +111,34 @@
   .faq-section {
     padding: 0;
   }
+
   .faq-page .faq-grid {
     grid-template-columns: 1fr;
     padding: 32px;
     gap: 24px;
   }
+
   .faq-top_container {
     padding: 0;
   }
+
   .faq-top {
     grid-template-columns: 1fr;
     padding: 32px;
   }
+
   .faq-top-left h2 {
     font-size: 56px;
   }
+
   .faq-top-left p {
     font-size: 18px;
   }
+
   .faq-top-right {
     gap: 10px;
   }
+
   .faq-top-item {
     font-size: 13px;
     padding: 9px 16px;
@@ -140,13 +149,16 @@
   .faq-section {
     padding: 24px 16px;
   }
+
   .faq-top {
     padding: 20px 16px;
   }
+
   .faq-intro h2,
   .faq-top-left h2 {
     font-size: 32px;
   }
+
   .faq-top-left p {
     font-size: 18px;
   }
@@ -160,16 +172,20 @@
   .faq-top-left h2 {
     font-size: 32px;
   }
+
   .faq-top-left p {
     font-size: 16px;
   }
+
   .faq-top-item {
     font-size: 13px;
     padding: 8px 14px;
   }
+
   .faq-section {
     padding: 24px 0;
   }
+
   .faq-top-items {
     width: 100%;
     text-align: center;
