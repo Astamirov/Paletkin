@@ -887,7 +887,6 @@
 .service-buttons button.active {
   background-color: #f87f07;
   color: #fff;
-  transform: scale(1.03);
 }
 
 .payment-options {
