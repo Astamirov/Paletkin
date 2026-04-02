@@ -111,6 +111,12 @@
   }
 }
 
+@media (max-width: 960px) {
+  .video-section {
+    background-image: none;
+  }
+
+}
 @media (max-width: 768px) {
   .video-section {
     padding: 24px;

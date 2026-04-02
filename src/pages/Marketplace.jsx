@@ -162,7 +162,7 @@ function Marketplace() {
 
   const [useCtaFullImage, setUseCtaFullImage] = useState(false)
   useEffect(() => {
-    const check = () => setUseCtaFullImage(window.innerWidth <= 360)
+    const check = () => setUseCtaFullImage(window.innerWidth <= 480)
     check()
     window.addEventListener('resize', check)
     return () => window.removeEventListener('resize', check)

@@ -113,6 +113,7 @@
   }
 
   .faq-page .faq-grid {
+    background-image: none;
     grid-template-columns: 1fr;
     padding: 32px;
     gap: 24px;
