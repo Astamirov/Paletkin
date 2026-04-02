@@ -37,8 +37,37 @@
   opacity: 1;
 }
 
+.logo.active .logo-default {
+  opacity: 0;
+}
+
+.logo.active .logo-hover {
+  opacity: 1;
+}
+
+.logo:active .logo-default {
+  opacity: 0;
+}
+
+.logo:active .logo-hover {
+  opacity: 1;
+}
+
 .logo-compact {
   display: none !important;
+}
+
+.logo-compact-default {
+  transition: opacity 0.25s ease;
+}
+
+.logo-compact-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  filter: brightness(0) saturate(100%) invert(54%) sepia(94%) saturate(1500%) hue-rotate(357deg) brightness(102%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 .main-nav ul {
@@ -190,10 +219,6 @@
   box-shadow: 0 8px 18px rgba(5, 2, 0, 0.08); */
 }
 
-.services-list li:active {
-  /* transform: scale(0.985); */
-}
-
 .services-list li:last-child {
   margin-bottom: 0;
 }
@@ -290,10 +315,6 @@
   /* transform: translateY(-3px);
   box-shadow: 0 14px 26px rgba(5, 2, 0, 0.15);
   filter: saturate(1.03); */
-}
-
-.featured-block:active {
-  /* transform: scale(0.988); */
 }
 
 .featured-block:hover .featured-arrow {
@@ -468,10 +489,6 @@
 .order-btn:hover {
   background: #e67306;
   /* box-shadow: 0 8px 20px rgba(248, 127, 7, 0.35); */
-}
-
-.order-btn:active {
-  /* transform: scale(0.98); */
 }
 
 @media (max-width: 1150px) {
@@ -764,9 +781,31 @@
     display: none !important;
   }
 
+  .logo-hover {
+    display: none !important;
+  }
+
   .logo-compact {
     display: block !important;
     height: 36px !important;
+  }
+
+  /* Tap state on mobile: same logic as desktop hover */
+  .logo:active .logo-compact-default {
+    opacity: 0;
+  }
+
+  .logo:active .logo-compact-hover {
+    opacity: 1;
+  }
+
+  /* Active route (/) on mobile: keep compact logo orange */
+  .logo.active .logo-compact-default {
+    opacity: 0;
+  }
+
+  .logo.active .logo-compact-hover {
+    opacity: 1;
   }
 
   .home-pupi {
@@ -859,12 +898,12 @@
   }
 
   .logo-default {
-    display: block !important;
-    height: 22px !important;
+    display: none !important;
   }
 
   .logo-compact {
-    display: none !important;
+    display: block !important;
+    height: 32px !important;
   }
 
   .header-actions .phone,

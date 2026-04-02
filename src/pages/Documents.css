@@ -533,7 +533,10 @@
     grid-template-columns: 1fr;
     gap: 24px;
   }
-
+  .left-card,
+  .right-card {
+    background-image: none;
+  }
 }
 
 @media (max-width: 768px) {

@@ -212,6 +212,7 @@
     gap: 12px;
   }
   .service-body-item {
+    flex-direction: row;
     padding: 20px 16px;
     gap: 16px;
   }

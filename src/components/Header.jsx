@@ -72,23 +72,28 @@ function Header() {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
-  const isServicesActive = ['/services', '/marketplace', '/documents'].some((path) =>
+  const isServicesActive = ['/services', '/marketplace', '/documents', '/calculator', '/about'].some((path) =>
     location.pathname.startsWith(path)
   )
 
   return (
-    <header className="site-header">
+    <header className={`site-header${mobileMenuOpen ? ' site-header--mobile-open' : ''}`}>
       <div className="container">
 
         <nav className="main-nav">
           <ul>
 
             <li>
-              <Link to="/" className="logo">
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) => `logo${isActive ? ' active' : ''}`}
+              >
                 <img src={logo} alt="Paletkin" className="logo-default" />
                 <img src={logo} alt="" className="logo-hover" aria-hidden="true" />
-                <img src={logoCompact} alt="Paletkin" className="logo-compact" />
-              </Link>
+                <img src={logoCompact} alt="Paletkin" className="logo-compact logo-compact-default" />
+                <img src={logoCompact} alt="" className="logo-compact logo-compact-hover" aria-hidden="true" />
+              </NavLink>
             </li>
 
             <li className="has-dropdown" ref={dropdownRef}>
@@ -221,13 +226,17 @@ function Header() {
               <ul>
                 {servicesMenuItems.map((item) => (
                   <li key={`mobile-${item.title}`}>
-                    <Link to={item.to} onClick={() => setMobileMenuOpen(false)}>
+                    <NavLink
+                      to={item.to}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={({ isActive }) => (isActive ? 'active' : '')}
+                    >
                       <img src={item.icon} alt="" />
                       <div className="text">
                         <span className="title">{item.title}</span>
                         <span className="desc">{item.description}</span>
                       </div>
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
@@ -235,10 +244,10 @@ function Header() {
 
             <div className="featured-blocks mobile-featured-blocks">
               {featuredBlocks.map((block) => (
-                <Link
+                <NavLink
                   key={`mobile-featured-${block.title}`}
                   to={block.to}
-                  className="featured-block"
+                  className={({ isActive }) => `featured-block${isActive ? ' featured-block--active' : ''}`}
                   onClick={() => setMobileMenuOpen(false)}
                   style={{ backgroundImage: `url(${block.image})` }}
                 >
@@ -249,7 +258,7 @@ function Header() {
                   <span className="featured-arrow">
                     <span className="featured-arrow-icon" aria-hidden="true" />
                   </span>
-                </Link>
+                </NavLink>
               ))}
             </div>
           </div>
