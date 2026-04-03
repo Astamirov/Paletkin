@@ -502,22 +502,6 @@
     font-size: 15px;
   }
 
-  .logo-default {
-    display: none !important;
-  }
-
-  .logo-compact {
-    display: block !important;
-    height: 24px !important;
-  }
-
-  .logo-hover {
-    display: none;
-  }
-
-  .logo:hover .logo-hover {
-    display: none;
-  }
 }
 
 @media (max-width: 960px) {
