@@ -1729,6 +1729,9 @@
   .service-buttons button {
     align-items: center;
   }
+  .calc-map-cover__content {
+    gap: 5px;
+  }
 
 }
 

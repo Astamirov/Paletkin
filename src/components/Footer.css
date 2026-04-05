@@ -762,7 +762,7 @@
   }
 
   .footer-main {
-    padding-top: 0;
+    padding: 0;
   }
 
   .footer-content {
@@ -787,7 +787,7 @@
 
   .detail-block h4 {
     font-size: 14px;
-    margin-bottom: 4px;
+    margin-bottom: 10px;
   }
 
   .detail-block p,
@@ -886,6 +886,12 @@
     height: auto;
     margin: 0;
     filter: brightness(0) invert(1);
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-company {
+    flex-direction: column;
   }
 }
 
