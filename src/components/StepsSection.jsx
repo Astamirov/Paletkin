@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import '../pages/About.css'
 
 const stepsData = [
   {
@@ -110,7 +111,9 @@ function StepsSection() {
                   <span className="steps-number">{step.num}</span>
                 </div>
                 <div className="steps-body">
-                  <h3 className="steps-heading">{step.title}</h3>
+                  <h3 className="steps-heading" title={step.title}>
+                    {step.title}
+                  </h3>
                   <p className="steps-text">{step.text}</p>
                 </div>
               </div>

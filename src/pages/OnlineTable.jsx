@@ -471,9 +471,9 @@ function OnlineTable() {
                     route.label
                   ) : (
                     <span className="popular-route-inner">
-                      <span>{route.from}</span>
+                      <span title={route.from}>{route.from}</span>
                       <img src={arrowIcon} alt="" className="popular-route-arrow" />
-                      <span>{route.to}</span>
+                      <span title={route.to}>{route.to}</span>
                     </span>
                   )}
                 </button>
@@ -565,12 +565,26 @@ function OnlineTable() {
             </div>
             {pageItems.map((s) => (
               <div key={s.id} className={`shipments-row${s.status === 'Закрыт' ? ' shipments-row--closed' : ''}`}>
-                <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
+                <div className="shipments-row__meta">
+                  <div className="cell-deadline"><span className="deadline-pill">{s.deadline}</span></div>
+                  <div className="cell-code">{s.id}</div>
+                  <div className="cell-ship-date">{formatDateTimeHuman(s.dateTime)}</div>
+                  <div className="cell-status">
+                    <span
+                      className={`status-badge ${
+                        s.status === 'Почти заполнен'
+                          ? 'status-badge--мало-мест'
+                          : `status-badge--${s.status}`
+                      }`}
+                    >
+                      {s.status}
+                    </span>
+                  </div>
+                </div>
                 <div className="cell-vehicle">
                   <img src={s.img} alt="" className="cell-vehicle-icon" />
                   <span>{s.vehicle}</span>
                 </div>
-                <div className="cell-code">{s.id}</div>
                 <div className="cell-customer">
                   <div className="customer-name">{s.customer}</div>
                   <div className="customer-type">{s.customerType}</div>
@@ -593,18 +607,6 @@ function OnlineTable() {
                   </div>
                 </div>
                 <div className="cell-fill">{s.fillLevel}</div>
-                <div>{formatDateTimeHuman(s.dateTime)}</div>
-                <div className='cell-status'>
-                  <span
-                    className={`status-badge ${
-                      s.status === 'Почти заполнен'
-                        ? 'status-badge--мало-мест'
-                        : `status-badge--${s.status}`
-                    }`}
-                  >
-                    {s.status}
-                  </span>
-                </div>
               </div>
             ))}
             {filteredShipments.length === 0 && (

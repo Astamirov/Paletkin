@@ -84,6 +84,9 @@
   cursor: pointer;
   text-align: left;
   transition: color 0.2s ease;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .popular-route--all {
@@ -93,24 +96,32 @@
 }
 
 .popular-route-inner {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 6px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
+
+
 .popular-route-arrow {
+  flex-shrink: 0;
   width: 18px;
   height: auto;
   margin: 0 17px;
 }
 
+@media (max-width: 480px) {
+  .popular-route-arrow {
+    margin: 0 6px;
+  }
+}
+
 .popular-route:not(.popular-route--active):hover,
 .popular-route--active {
   color: #f87f07;
-}
-
-.popular-route span {
-  white-space: nowrap;
 }
 
 .popular-route:not(.popular-route--active):hover span img,
@@ -316,6 +327,12 @@
   border: none;
   overflow-x: auto;
   overflow-y: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.shipments-table::-webkit-scrollbar {
+  display: none;
 }
 
 .shipments-row {
@@ -340,6 +357,10 @@
 
 .shipments-row:last-child {
   border-bottom: none;
+}
+
+.shipments-row__meta {
+  display: contents;
 }
 
 .cell-code {
@@ -448,6 +469,10 @@
 
 .cell-fill {
   font-size: 13px;
+}
+
+.cell-ship-date {
+  font-family: var(--font-inter-tight);
 }
 
 .cell-status {
@@ -800,21 +825,21 @@
   }
 
   /* Ряд 1: дедлайн · ID · дата отправки · статус */
-  .shipments-row > :nth-child(1) { order: 1; } /* deadline */
-  .shipments-row > :nth-child(3) { order: 2; } /* code */
-  .shipments-row > :nth-child(7) { order: 3; } /* datetime */
-  .shipments-row > :nth-child(8) { order: 4; justify-self: end; align-self: center; } /* status */
+  .shipments-row .cell-deadline { order: 1; }
+  .shipments-row .cell-code { order: 2; }
+  .shipments-row .cell-ship-date { order: 3; }
+  .shipments-row .cell-status { order: 4; justify-self: end; align-self: center; }
 
   /* Ряд 2: тип авто · заказчик · направление · заполненность */
-  .shipments-row > :nth-child(2) { order: 5; } /* vehicle */
-  .shipments-row > :nth-child(4) { order: 6; } /* customer */
-  .shipments-row > :nth-child(5) { order: 7; } /* route */
-  .shipments-row > :nth-child(6) { order: 8; } /* fill */
+  .shipments-row .cell-vehicle { order: 5; }
+  .shipments-row .cell-customer { order: 6; }
+  .shipments-row .cell-route { order: 7; }
+  .shipments-row .cell-fill { order: 8; }
 
   /* Лейблы сверху для ряда 1 */
-  .shipments-row > :nth-child(1)::before,
-  .shipments-row > :nth-child(3)::before,
-  .shipments-row > :nth-child(7)::before {
+  .shipments-row .cell-deadline::before,
+  .shipments-row .cell-code::before,
+  .shipments-row .cell-ship-date::before {
     display: block;
     font-size: 16px;
     font-weight: 500;
@@ -822,9 +847,9 @@
     margin-bottom: 6px;
   }
 
-  .shipments-row > :nth-child(1)::before { content: 'Дедлайн'; }
-  .shipments-row > :nth-child(3)::before { content: 'ID Заказа'; }
-  .shipments-row > :nth-child(7)::before { content: 'Дата отправки'; }
+  .shipments-row .cell-deadline::before { content: 'Дедлайн'; }
+  .shipments-row .cell-code::before { content: 'ID Заказа'; }
+  .shipments-row .cell-ship-date::before { content: 'Дата отправки'; }
 
 }
 
@@ -856,12 +881,10 @@
     align-items: center;
   }
 
-  /* Скрыть шапку таблицы */
   .shipments-row--head {
     display: none !important;
   }
   
-  /* Дедлайн — оранжевый пилл только для времени */
   .cell-deadline {
     background: none;
     color: inherit;
@@ -884,9 +907,9 @@
   }
 
   .shipments-footer {
-  justify-content: space-between;
-  position: ;
-}
+    justify-content: space-between;
+    position: static;
+  }
 
 .shipments-pagination {
   position: static;
@@ -912,6 +935,81 @@
   .online-table-popular {
     background-image: none;
   }
+
+  .shipments-table {
+    overflow-x: visible;
+  }
+
+  .shipments-row {
+    grid-template-columns: 1fr 1fr 1fr;
+    row-gap: 10px;
+    column-gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .shipments-row .cell-status {
+    order: unset;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: stretch;
+    align-self: start;
+  }
+
+  .shipments-row .cell-deadline {
+    order: unset;
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .shipments-row .cell-code {
+    order: unset;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .shipments-row .cell-ship-date {
+    order: unset;
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .shipments-row > .cell-vehicle {
+    order: unset;
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .shipments-row > .cell-route {
+    order: unset;
+    grid-column: 2 / 4;
+    grid-row: 3;
+  }
+
+  .shipments-row > .cell-customer {
+    order: unset;
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .shipments-row > .cell-fill {
+    order: unset;
+    grid-column: 2 / 4;
+    grid-row: 4;
+  }
+
+  .shipments-row .cell-status .status-badge {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cell-status {
+    text-align: center;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -935,9 +1033,7 @@
     margin: 32px 0 24px;
   }
 
-  /* Карточки продолжают выглядеть как на 960px */
   .shipments-row {
-    grid-template-columns: 1.2fr 1fr 2fr 1.2fr;
     padding: 20px 16px;
   }
 
@@ -949,64 +1045,39 @@
     font-size: 13px;
     padding: 4px 12px;
   }
-  .shipments-row > :nth-child(2) { order: unset; grid-column: 1; grid-row: 3; }
-  .shipments-row > :nth-child(5) { order: unset; grid-column: 2 / 4; grid-row: 3; }
-
-  .shipments-row > :nth-child(4) { order: unset; grid-column: 1; grid-row: 4; }
-  .shipments-row > :nth-child(6) { order: unset; grid-column: 2 / 4; grid-row: 4; }
-
-  .shipments-row > :nth-child(8) .status-badge {
-    width: 100%;
-  }
 }
 
-@media (max-width: 665px) { 
+@media (max-width: 665px) {
   .shipments-row {
-    grid-template-columns: 1fr 1fr 1fr;
-    row-gap: 10px;
     padding: 16px 0;
   }
 
   .shipments-footer {
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 
   .shipments-page-jump {
     justify-self: center;
   }
 
-  .shipments-row > :nth-child(8) { order: unset; grid-column: 1 / -1; grid-row: 1; justify-self: stretch; align-self: start; }
-
-  .shipments-row > :nth-child(1) { order: unset; grid-column: 1; grid-row: 2; align-self: start; }
-  .shipments-row > :nth-child(3) { order: unset; grid-column: 2; grid-row: 2; align-self: start; }
-  .shipments-row > :nth-child(7) { order: unset; grid-column: 3; grid-row: 2; align-self: start; }
-
-  .shipments-row > :nth-child(1),
-  .shipments-row > :nth-child(3),
-  .shipments-row > :nth-child(7) {
+  .shipments-row .cell-deadline,
+  .shipments-row .cell-code,
+  .shipments-row .cell-ship-date {
     padding: 10px 10px;
     margin-top: 0;
   }
-  .shipments-row > :nth-child(1) {
+
+  .shipments-row .cell-deadline {
     border-radius: 10px 0 0 10px;
     padding-left: 12px;
   }
-  .shipments-row > :nth-child(7) {
+
+  .shipments-row .cell-ship-date {
     border-radius: 0 10px 10px 0;
     padding-right: 12px;
     font-size: 11px;
   }
-
-  /* .shipments-row > :nth-child(2) { order: unset; grid-column: 1; grid-row: 3; }
-  .shipments-row > :nth-child(5) { order: unset; grid-column: 2 / 4; grid-row: 3; }
-
-  .shipments-row > :nth-child(4) { order: unset; grid-column: 1; grid-row: 4; }
-  .shipments-row > :nth-child(6) { order: unset; grid-column: 2 / 4; grid-row: 4; }
-
-  .shipments-row > :nth-child(8) .status-badge {
-    width: 100%;
-  } */
 }
 
 @media (max-width: 480px) {
@@ -1049,6 +1120,13 @@
     padding: 18px 14px;
     background-size: auto 82%;
     background-position: right center;
+  }
+
+  .popular-route-inner > span {
+    min-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .popular-header h2 {
@@ -1132,14 +1210,131 @@
 }
 
 @media (max-width: 360px) {
-    .shipments-status-tags {
-      display: grid;
-      justify-content: normal;
-      width: 100%;
-    }
-    .status-tag {
-      width: 100%;
-    }
+  .shipments-row {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+    column-gap: 12px;
+    padding: 16px 0;
+  }
+
+  .shipments-row__meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+    row-gap: 12px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+
+  .cell-vehicle {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .shipments-row__meta .cell-deadline,
+  .shipments-row__meta .cell-code,
+  .shipments-row__meta .cell-ship-date {
+    padding: 0;
+    border-radius: 0;
+    margin-top: 0;
+  }
+
+  .shipments-row__meta .cell-ship-date {
+    font-size: 14px;
+  }
+
+  .shipments-row__meta .cell-status {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    justify-self: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .shipments-row__meta .cell-deadline {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .shipments-row__meta .cell-code {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .shipments-row__meta .cell-ship-date {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    color: #050200;
+    font-weight: 500;
+  }
+
+  .shipments-row > .cell-vehicle {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .shipments-row > .cell-route {
+    grid-column: 1 / -1;
+  }
+
+  .shipments-row > .cell-customer {
+    grid-column: 1;
+    grid-row: auto;
+    align-self: start;
+  }
+
+  .shipments-row > .cell-fill {
+    grid-column: 2;
+    grid-row: auto;
+    align-self: start;
+    /* text-align: right; */
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .shipments-status-tags {
+    display: grid;
+    justify-content: normal;
+    width: 100%;
+  }
+
+  .status-tag {
+    width: 100%;
+  }
+
+  /* Figma mobile ~360px: шапка — вертикальный стек (фильтр + расписание) */
+  .shipments-header-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .shipments-filter-icon-btn {
+    align-self: flex-start;
+  }
+
+  .shipments-date-control {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Заказчик и объёмы — одна строка  */
+  .shipments-row > .cell-customer,
+  .shipments-row > .cell-fill {
+    min-width: 0;
+  }
+
+  .shipments-row__meta .cell-deadline::before,
+  .shipments-row__meta .cell-code::before,
+  .shipments-row__meta .cell-ship-date::before {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
 }
 
 @media (max-width: 320px) {
@@ -1158,6 +1353,9 @@
   .shipments-filter-btn {
     padding: 8px 14px;
     font-size: 13px;
+  }
+  .popular-route-inner > span {
+    min-width: 70px;
   }
 }
 

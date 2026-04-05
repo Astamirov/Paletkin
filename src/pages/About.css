@@ -551,9 +551,11 @@
 
 .steps-body {
   min-width: 0;
-  display: flex;
-  gap: 64px;
-  flex-wrap: nowrap;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  column-gap: 64px;
+  align-items: start;
 }
 
 .steps-heading {
@@ -562,7 +564,9 @@
   font-weight: 600;
   color: #050200;
   letter-spacing: -2%;
-  margin: 0 0 12px;
+  margin: 0;
+  min-width: 0;
+  text-align: right;
 }
 
 .steps-text {
@@ -572,6 +576,7 @@
   color: #6b7280;
   margin: 0;
   max-width: 430px;
+  min-width: 0;
 }
 
 
@@ -762,7 +767,7 @@ email-link:hover {
   }
 
   .steps-body {
-    gap: 32px !important;
+    column-gap: 32px !important;
   }
 
 }
@@ -850,12 +855,16 @@ email-link:hover {
     font-size: 18px;
   }
 
+  .steps-body {
+    column-gap: 20px !important;
+  }
+
   .steps-heading {
     font-size: 20px;
   }
 
   .steps-text {
-    width: 190px;
+    max-width: none;
     font-size: 15px;
   }
 
@@ -1049,6 +1058,14 @@ email-link:hover {
     font-size: 16px;
   }
 
+  .steps-item {
+    gap: 10px;
+  }
+
+  .steps-heading {
+    font-size: 18px;
+  }
+
   .offer {
     padding: 24px 20px;
     background-size: auto 50%;
@@ -1078,11 +1095,6 @@ email-link:hover {
 }
 
 @media (max-width: 360px) {
-  .steps-body {
-    flex-wrap: wrap;
-    gap: 0 !important;
-  }
-
   .offer {
     background-size: auto 30%;
     background-position: top, center;
