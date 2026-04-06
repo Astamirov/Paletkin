@@ -106,13 +106,6 @@
   line-height: 1.2;
   letter-spacing: -0.48px;
 }
-.service-item-text p {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
 .service-item-text h3,
 .service-item-text p {
   margin: 0;
