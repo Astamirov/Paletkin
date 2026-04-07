@@ -430,6 +430,7 @@
   .home-offer-text h2 img {
     display: block;
     margin-top: 8px;
+    margin-left: -3px;
     max-width: 160px;
   }
   .home-offer-text p {
